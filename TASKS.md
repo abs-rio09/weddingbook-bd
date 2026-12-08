@@ -18,4 +18,13 @@
 | B02-07 | HLD | drafted |
 | B02-08 | LLD | drafted |
 | B02-09 | Stack proposal | drafted |
-Evidence: [architecture index](docs/architecture/README.md). Batch 03: ERD, schema, constraints/indexes, RLS, API, identity/guest/admin, payment, security. Pending. No implementation authorization.
+| B03-01 | ERD | drafted, structural check passed |
+| B03-02 | Logical schema | drafted, structural check passed |
+| B03-03 | Constraints/indexes/transactions | drafted |
+| B03-04 | RLS/grants/authorization | drafted |
+| B03-05 | API contracts | drafted, ID check passed |
+| B03-06 | Identity/guest/admin | drafted |
+| B03-07 | Payment/reconciliation | drafted |
+| B03-08 | Security/threat model | drafted |
+
+Evidence: [architecture index](docs/architecture/README.md), [data design index](docs/data/README.md), [validation](docs/data/VALIDATION.md). Batch 04: UI/UX design next. All eight Batch 03 design tasks complete as drafts; no runtime tests, coding or implementation authorization.

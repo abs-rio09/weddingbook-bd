@@ -26,4 +26,12 @@ Owner direction is confirmed; technical and business proposals remain reviewable
 | D-21 | Open | Product interpreted as bookable service for MVP; physical goods, inventory/rentals and delivery require separate scope if intended |
 | D-22 | Proposed | Guest can track, cancel/request cancellation and review own eligible booking with fresh verification; explicit verified account linking P1 |
 
+| D-23 | Proposed | Non-exposed app_private schema, 27 business tables, constrained server DB roles and narrow functions; RLS plus explicit object authorization; verify Supabase pooler/role compatibility before build |
+| D-24 | Proposed | One guest principal per booking; email OTP 8 digits, 10 minutes, five attempts, resend cooldown, scoped opaque grants and step-up for cancel/review; provider/cost/rates still to verify |
+| D-25 | Proposed | Durable worker/date slot row, consistent transactional lock order, server-side price/policy snapshot, one allocation per booking, durable idempotency |
+| D-26 | Proposed | Trusted operator provisions admin, AAL2, audited changes and sole-admin recovery; no hard admin cap; staff role changes controlled |
+| D-27 | Proposed | Private media and contact data; short-lived signed URLs, encrypted sensitive fields, minimized worker access, audited admin reveal |
+| D-28 | Proposed/open | Security/OTP/grant retention and backup targets are design defaults only; real-data retention, recovery plan, legal and merchant policy require approval |
+| D-29 | Proposed | Versioned REST API with 66 operation contracts, explicit errors and idempotency; OpenAPI generation and runtime verification later |
+
 Historical Batch 01 snapshot: a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Record changes with evidence and affected requirements. D-14 supersedes any earlier maximum-three proposal.
