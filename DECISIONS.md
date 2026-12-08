@@ -1,5 +1,5 @@
 # Decision log — 2026-12-08
-Owner direction is confirmed; technical and business proposals remain reviewable before implementation.
+Owner direction and reviewed local-demo defaults approved on 2026-12-08; production inputs and actual implementation verification remain open. D-43 is the approval overlay for earlier proposed design decisions.
 
 | ID | Status | Decision |
 |---|---|---|
@@ -46,7 +46,9 @@ Owner direction is confirmed; technical and business proposals remain reviewable
 | D-38 | Proposed | API-01–66 preserved; API-67–75 add admin detail/calendar/case, invite/MFA and consent/verification; 75 operation design, OpenAPI draft, same-city P0, no new tables |
 | D-39 | Proposed | Explicit allowed actions, cancellation/case evidence codes, scoped recovery, durable guest resend limits and provider-bound invite/MFA; runtime tests mandatory |
 | D-40 | Proposed | 24 implementation tasks across B06–08, least-privilege PR CI and test matrix; CI example inactive until scripts exist |
-| D-41 | Pending owner approval | Planning baseline review required before any application code; record approval and commit SHA, review stacked PRs, verify actual Codex access |
+| D-41 | Owner approved (local only) | Reviewed planning baseline integrated in main at 4f85f958f81e869b89f6ffc79c3070a544fc7724; B06 handoff authorized; actual Codex access and runtime checks remain unverified |
 | D-42 | Open release gate | Synthetic demo policy only; actual merchant, verification delivery, refund/settlement, worker consent, legal/privacy/help, assets and hosted cost approval pending |
+
+| D-43 | Owner-approved local-demo baseline | On 2026-12-08, owner approved reviewed design and proposed local defaults; reviewed head 8e3b9fc14470b2b145f882120609abe6f17beef1, integrated design SHA 4f85f958f81e869b89f6ffc79c3070a544fc7724. Approved B06 local-only handoff, no hosted/paid services, external delivery, live payment or deployment. See docs/dev/BASELINE_APPROVAL.md. Earlier proposed defaults apply for local demo only; open real-policy/provider/compensation inputs stay open. |
 
 Historical Batch 01 snapshot: a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Record changes with evidence and affected requirements. D-14 supersedes any earlier maximum-three proposal.
