@@ -34,4 +34,11 @@ Owner direction is confirmed; technical and business proposals remain reviewable
 | D-28 | Proposed/open | Security/OTP/grant retention and backup targets are design defaults only; real-data retention, recovery plan, legal and merchant policy require approval |
 | D-29 | Proposed | Versioned REST API with 66 operation contracts, explicit errors and idempotency; OpenAPI generation and runtime verification later |
 
+| D-30 | Proposed | Modern premium wedding brand: ivory, burgundy, restrained gold and charcoal; neutral staff workspaces; logo, photo assets and font choices pending review |
+| D-31 | Proposed | Mobile-first guest checkout in four stages (event, contact/proof, review/reserve, payment), optional sign-in secondary, no cart or signup gate |
+| D-32 | Proposed | 27 route/screen groups, role-specific navigation, explicit server-derived booking/payment states, no fake dashboard aggregates |
+| D-33 | Proposed | WCAG 2.2 AA target, 44px preferred touch controls, 320px reflow checks; actual rendered accessibility not yet tested |
+| D-34 | Proposed/open | EN/BN core copy supplied; full localization remains P1, no incomplete locale switch; approved policies, assets and provider-specific flows still required |
+| D-35 | Open | Nine UI-to-API/operational contract gaps in docs/ui/CONTRACT_GAPS.md to resolve before implementation; no silent contract changes |
+
 Historical Batch 01 snapshot: a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Record changes with evidence and affected requirements. D-14 supersedes any earlier maximum-three proposal.

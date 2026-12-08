@@ -3,12 +3,13 @@ import re
 root = Path(__file__).resolve().parents[1]
 paths = ["AGENTS.md","README.md","PROJECT_CONTEXT.md","DECISIONS.md","MASTER_PLAN.md","TASKS.md","PROGRESS.md","CHANGELOG.md","NEXT_BATCH_PROMPT.md","docs/PRD.md","docs/SRS.md","docs/architecture/README.md","docs/architecture/USE-CASES.md","docs/architecture/OPTIONS.md","docs/architecture/HLD.md","docs/architecture/LLD.md","docs/architecture/STACK.md","docs/architecture/TRACEABILITY.md","docs/architecture/VALIDATION.md","diagrams/use-case.puml","diagrams/activity.md","diagrams/sequence.md","diagrams/class.md","diagrams/state.md","diagrams/architecture.md"]
 paths += ["diagrams/erd.md"] + [f"docs/data/{x}.md" for x in ("README","SCHEMA","INVARIANTS","ACCESS","API","IDENTITY","PAYMENT","SECURITY","ACCEPTANCE","VALIDATION","REFERENCES")]
+paths += ["REVIEW.md"] + [f"docs/ui/{x}.md" for x in ("README","SITEMAP","CUSTOMER","WORKER","ADMIN","WIREFRAMES","DESIGN_SYSTEM","COPY_RESPONSIVE","ACCEPTANCE","CONTRACT_GAPS","VALIDATION")] + ["docs/ui/wireframes/README.md"] + [f"docs/ui/wireframes/{x}.svg" for x in ("01-public","02-checkout","03-workspaces","04-admin")]
 for p in paths:
     assert (root/p).is_file() and (root/p).stat().st_size, p
 trace = (root/"docs/architecture/TRACEABILITY.md").read_text()
 for filename,prefix,count in [("docs/PRD.md","FR",16),("docs/SRS.md","NFR",14)]:
     expected = [f"{prefix}-{i:02}" for i in range(1,count+1)]
-    for content in [(root/filename).read_text(),trace,(root/"docs/data/ACCEPTANCE.md").read_text()]:
+    for content in [(root/filename).read_text(),trace,(root/"docs/data/ACCEPTANCE.md").read_text(),(root/"docs/ui/ACCEPTANCE.md").read_text()]:
         assert re.findall(r"^\| ("+prefix+r"-\d{2}) \|",content,re.M)==expected
 for f in root.rglob("*.md"):
     for link in re.findall(r"\[[^\]]+\]\(([^)]+)\)", f.read_text()):
@@ -22,4 +23,13 @@ tables=re.findall(r"^\| ([a-z][a-z_]+) \|",schema,re.M)
 erd={v.lower() for pair in re.findall(r"^\s*([A-Z_]+)\s+[|}o{]+--[|}o{]+\s+([A-Z_]+)\s*:",entities,re.M) for v in pair if v!="AUTH_USERS"}
 assert len(tables)==27 and len(set(tables))==27 and set(tables)==erd
 assert re.findall(r"^\| (API-\d{2}) \|",(root/"docs/data/API.md").read_text(),re.M)==[f"API-{i:02}" for i in range(1,67)]
-print("PASS: planning structure, traceability, links, Batch 02/03 tasks, ERD and API IDs")
+assert re.findall(r"^\| B04-\d{2} \|",(root/"TASKS.md").read_text(),re.M)==[f"B04-{i:02}" for i in range(1,9)]
+assert re.findall(r"^\| (UI-\d{2}) \|",(root/"docs/ui/SITEMAP.md").read_text(),re.M)==[f"UI-{i:02}" for i in range(1,28)]
+import xml.etree.ElementTree as ET
+boards=list((root/"docs/ui/wireframes").glob("*.svg"))
+assert len(boards)==4
+assert sum(len(re.findall(r'<g transform="translate\(', f.read_text())) for f in boards)==28
+for f in boards:
+    ET.parse(f)
+    assert not re.search(r"<script|<foreignObject|href=|onload=",f.read_text())
+print("PASS: planning structure, traceability, links, Batch 02/03/04 tasks, ERD/API/UI IDs and SVG XML")
