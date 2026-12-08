@@ -1,8 +1,8 @@
 # Contribution and implementation workflow
 
-This public repository is an owner-managed project; public visibility does not grant implementation or deployment authority. No open-source license has been selected. See [AGENTS.md](AGENTS.md), [review](REVIEW.md), and [approval](docs/dev/BASELINE_APPROVAL.md).
+This public repository is an owner-managed project; public visibility does not grant implementation or deployment authority. No open-source license has been selected. See [AGENTS.md](../AGENTS.md), [review](REVIEW.md), and [approval](dev/BASELINE_APPROVAL.md).
 
-1. Read the current specs and identify an authorized task ID from the [backlog](docs/dev/BACKLOG.md).
+1. Read the current specs and identify an authorized task ID from the [backlog](dev/BACKLOG.md).
 2. Inspect current main, verify approved baseline ancestry and record the starting SHA. Use a focused branch: planning/ for design, docs/ or chore/ for housekeeping, impl/ for authorized implementation.
 3. Preserve guest account-free booking, individual worker accounts, trusted admin authorization, booking exclusivity and verified payment rules.
 4. Use fictional fixtures, local disposable resources and exact supported dependencies. No external services, actual personal data or secrets. Do not weaken tests or use forced dependency fixes.

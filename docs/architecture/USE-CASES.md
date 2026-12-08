@@ -1,5 +1,5 @@
 # Use cases
-Editable [PlantUML](../../diagrams/use-case.puml). Guest is an actor, not an account type.
+Editable [PlantUML](../diagrams/use-case.puml). Guest is an actor, not an account type.
 | Actor | Use cases | Preconditions and failures |
 |---|---|---|
 | Guest/customer | Search, compare, standalone hire | Published worker/offer; date advisory; conflict returns alternative |

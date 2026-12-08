@@ -22,4 +22,4 @@ Reviewed company/worker agreements/consent, real policy/privacy/retention and ca
 | PR integration and owner baseline approval | Complete — approved design SHA recorded; B06 local handoff |
 | Real branding, assets, legal/policy/merchant/email | Open; real launch gate |
 | Application implementation | Not started; B06 pending execution |
-See [review](../../REVIEW.md), [validation](VALIDATION.md), [handoff](HANDOFF.md). Do not confuse five planning batches with implemented software percentage.
+See [review](../REVIEW.md), [validation](VALIDATION.md), [handoff](HANDOFF.md). Do not confuse five planning batches with implemented software percentage.

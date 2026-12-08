@@ -1,5 +1,5 @@
 # Logical ERD — v0.3
-PostgreSQL; split into two readable diagrams. AUTH_USERS is managed by Supabase. All other named entities correspond to the 27 proposed app tables in [schema](../docs/data/SCHEMA.md). Cross-diagram entities share the same identity.
+PostgreSQL; split into two readable diagrams. AUTH_USERS is managed by Supabase. All other named entities correspond to the 27 proposed app tables in [schema](../data/SCHEMA.md). Cross-diagram entities share the same identity.
 
 ## Identity, catalog, guest and booking
 ```mermaid

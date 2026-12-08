@@ -3,7 +3,7 @@
 
 | Check actually performed | Result |
 |---|---|
-| Required Batch 04 artifacts (including REVIEW.md) | Pass — 17/17 present |
+| Required Batch 04 artifacts (including docs/REVIEW.md) | Pass — 17/17 present |
 | UI screen/route IDs | Pass — UI-01–UI-27 sequential, unique |
 | Batch task IDs and index | Pass — B04-01–08 in both |
 | Requirement coverage IDs | Pass — 16 FR + 14 NFR sequential, matched to design |
@@ -21,6 +21,6 @@ Verification used GitHub tree/blob read-back and structural JavaScript checks; c
 - SVG visual rendering and pixel inspection, browser UI, full Python repository checker, live accessibility/usability testing, API/security/CI/runtime tests not run.
 - No production services, database, payment or application code implemented.
 - Brand palette, logo/assets/font licensing, BN proofreading, policy text and OTP provider require review; full i18n remains P1.
-- Nine contract gaps in [CONTRACT_GAPS.md](CONTRACT_GAPS.md) require Batch 05 review; no silent API changes. See [acceptance scenarios](ACCEPTANCE.md), [owner review](../../REVIEW.md) and [decisions](../../DECISIONS.md).
+- Nine contract gaps in [CONTRACT_GAPS.md](CONTRACT_GAPS.md) require Batch 05 review; no silent API changes. See [acceptance scenarios](ACCEPTANCE.md), [owner review](../REVIEW.md) and [decisions](../DECISIONS.md).
 
 Proceed to Batch 05 planning only. Owner baseline approval required before coding. No merge/deployment authorized.
