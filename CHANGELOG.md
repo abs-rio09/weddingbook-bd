@@ -16,7 +16,7 @@
 ## Batch 04 — UI/UX design
 - Added role-specific sitemap, 27 screen/route groups, guest/customer/worker/admin journey specifications, component contracts, bilingual copy and responsive/accessibility rules.
 - Added four editable SVG boards (28 representative frames), 14 checked static token contrast pairs, requirement traceability and usability acceptance scenarios.
-- Recorded nine API/operational contract gaps without changing Batch 03 API IDs, and added REVIEW.md plus Batch 05 handoff. Static design only, no running prototype or runtime tests.
+- Recorded nine API/operational contract gaps without changing Batch 03 API IDs, and added docs/REVIEW.md plus Batch 05 handoff. Static design only, no running prototype or runtime tests.
 
 ## Batch 05 — Development automation and implementation readiness
 - Verified candidate Next.js/Node supported release families and official framework/Auth/CI guidance; exact pins deferred to approved bootstrap.
@@ -31,3 +31,9 @@
 ## Repository housekeeping — 2026-12-08
 - Organized README, documentation index, contribution/security guidance, PR and issue templates, and Batch 06 tracker; retained all approved planning files and historical branches.
 - Updated task navigation and local artifact ignores. No application code, active workflow, repository settings, hosted services or deployment. Administration limitations documented in docs/dev/REPOSITORY_MAINTENANCE.md.
+
+## Documentation consolidation — 2026-12-08
+- Consolidated project context and six short requirements notes in docs/PRODUCT.md; combined roadmap, progress and task register in docs/STATUS.md. Moved review, decisions, contributing and diagrams under docs/. Combined redundant next-batch and maintenance notes with existing implementation documents. Historical content remains in earlier commits.
+- Updated documentation links, agent entry point and planning checker. No change to approved product, API, schema, UI design, execution scope, application code or remote settings.
+
+- Consolidation source checks: 285 local links across 68 Markdown files resolved; 41 planning task IDs, 30 requirement IDs, 75 API operations, 810 OpenAPI references, 27 matching schema/ERD names and 24 pending implementation tasks retained. Python checker updated but not executed; no runtime tests.

@@ -1,2 +1,0 @@
-# Vision v0.2
-Make individual event service hiring accessible without requiring registration. Give a wedding company a workspace for each worker and a small admin team. Customers may hire a photographer alone, compare approved people and standalone services, and book as guest or registered customer. Pilot proposal: 30 fictional profiles, mobile discovery-to-sandbox-confirmation, worker job visibility and operational supervision. Measure completion, booking reliability and user comprehension; no traction claims. Not a payroll service or multi-company marketplace.

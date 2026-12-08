@@ -1,2 +1,0 @@
-# Problem v0.2
-Hypotheses to validate: bundled offers hinder standalone hiring; signup adds friction; manual schedules cause conflicts; workers lack individual job views. Address via fixed-price standalone offers, guest checkout, worker/date exclusivity and isolated dashboards. Observe guest and account checkout, worker calendar updates, admin onboarding and job completion. Interview prospective customers, workers and operators with consent; measure drop-off and support needs rather than asserting prevalence.

@@ -1,5 +1,5 @@
 # Payment architecture — SSLCommerz sandbox only
-FR-07,08,11,13; NFR-02,03,09,10,11,12. Proposed 30% advance, 15-minute hold, BDT only (D-02/03/04/18). No real payment, gateway account, commission, payroll, settlement or automated refund in this batch. [State diagram](../../diagrams/state.md), [invariants](INVARIANTS.md).
+FR-07,08,11,13; NFR-02,03,09,10,11,12. Proposed 30% advance, 15-minute hold, BDT only (D-02/03/04/18). No real payment, gateway account, commission, payroll, settlement or automated refund in this batch. [State diagram](../diagrams/state.md), [invariants](INVARIANTS.md).
 
 ## Amount and initiation
 - Quote is advisory; booking transaction computes total, advance and balance from approved offer/version. BDT 50,000 = 5,000,000 poisha, advance 1,500,000 poisha, balance 3,500,000. Store integers, convert to fixed 2-decimal BDT strings at gateway boundary, parse decimal responses exactly. No float, FX or EMI in MVP. Verify merchant min/max, required customer fields, payment methods, session lifetime and cancellation semantics in sandbox. The 70% balance is not verified collection.

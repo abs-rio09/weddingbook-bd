@@ -3,7 +3,7 @@
 
 | Check actually performed | Result |
 |---|---|
-| Required Batch 05 artifacts including REVIEW.md | Pass — 16/16 present |
+| Required Batch 05 artifacts including docs/REVIEW.md | Pass — 16/16 present |
 | Original API operation identity | Pass — 66/66 original ID, method, path and actor matched Batch 04 |
 | Amended API index and OpenAPI operation mapping | Pass — 75 sequential unique IDs and 75 matching method/path/actor operations |
 | OpenAPI JSON parsing and internal references | Pass — 64 reusable schemas, 810 internal references resolved |
@@ -26,6 +26,6 @@ GitHub tree/blob read-back and targeted JavaScript checks were used. OpenAPI che
 - Full Python repository checker, full OpenAPI 3.1 validator/codegen, YAML execution, package installs, lockfile, migrations, grants/RLS, actual local or hosted auth/OTP, fake or real sandbox integration, CI, lint/typecheck/build/unit/integration/E2E/accessibility/security runtime tests, SVG rendering or usability.
 - Codex session, model entitlement, repository checkout/write from Codex and container capability unverified. No autonomous dispatch configured.
 - No app code, production/preview provisioning, external email, money, credential, live data or main merge. 
-- Owner approval required before B06. Real sandbox/hosted costs and production separately gated; see [READINESS.md](READINESS.md), [REVIEW.md](../../REVIEW.md), [gap dispositions](../ui/CONTRACT_GAPS.md).
+- Owner approval required before B06. Real sandbox/hosted costs and production separately gated; see [READINESS.md](READINESS.md), [docs/REVIEW.md](../REVIEW.md), [gap dispositions](../ui/CONTRACT_GAPS.md).
 
 These checks establish design completeness at the stated scope, not implemented feature completeness. All planned implementation acceptance tests remain pending.

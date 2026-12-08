@@ -1,5 +1,5 @@
 # Batch 04 — UI/UX design v0.4 (draft)
-Baseline Batch 03 a435a645ecdaebb8d5f77d6339f9948cd00f86f4; [PRD](../PRD.md), [data contracts](../data/README.md), [decisions](../../DECISIONS.md). No application code, live data, external assets or deployment. Visual direction proposed; review before implementation.
+Baseline Batch 03 a435a645ecdaebb8d5f77d6339f9948cd00f86f4; [PRD](../PRD.md), [data contracts](../data/README.md), [decisions](../DECISIONS.md). No application code, live data, external assets or deployment. Visual direction proposed; review before implementation.
 
 | Task | Deliverable |
 |---|---|
@@ -12,4 +12,4 @@ Baseline Batch 03 a435a645ecdaebb8d5f77d6339f9948cd00f86f4; [PRD](../PRD.md), [d
 | B04-07 | [Bilingual copy and mobile UX](COPY_RESPONSIVE.md) |
 | B04-08 | [Acceptance checklist and implementation handoff](ACCEPTANCE.md) |
 
-Start with the standalone [review file](../../REVIEW.md). [Validation report](VALIDATION.md). Design artifacts are not a running prototype or accessibility certification.
+Start with the standalone [review file](../REVIEW.md). [Validation report](VALIDATION.md). Design artifacts are not a running prototype or accessibility certification.

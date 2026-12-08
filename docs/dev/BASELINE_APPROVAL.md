@@ -11,7 +11,7 @@ This is approval for the planning design and preparation of the Batch 06 local-o
 - Reviewed Batch 05 head: `8e3b9fc14470b2b145f882120609abe6f17beef1`.
 - Integrated design baseline on main: `4f85f958f81e869b89f6ffc79c3070a544fc7724`.
 - Identical Git tree at reviewed head and integrated baseline: `7859cdfe3927e80019cecd0cb370e1d98272fce3`.
-- Approval record is a subsequent docs-only change; start Codex from main containing this record, verify the approved baseline is its ancestor, and record the actual starting SHA. If main contains additional changes beyond this approval record, inspect before proceeding.
+- Approval record is a subsequent docs-only change; start Codex from main containing this record, verify the approved baseline is its ancestor, and record the actual starting SHA. Inspect subsequent documentation-only changes, including consolidation, and confirm approved design ancestry before proceeding.
 
 | PR | Scope | Main merge commit |
 |---|---|---|

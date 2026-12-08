@@ -31,4 +31,4 @@ One named worker per local date, not company-level capacity. Snapshot worker, se
 Public home, /services, /workers, /workers/[slug], /compare, /checkout/[offerId], /booking/track, /booking/result, /login, /register, policy/support pages. Registered /dashboard/bookings and profile. Worker /worker/dashboard, /worker/calendar, /worker/jobs/[id], /worker/profile. Admin /admin/workers, /admin/offers, /admin/bookings, /admin/payments, /admin/reviews, /admin/audit. Booking reference is not credential. API/UI next batches.
 
 ## Release
-Fictional profiles and sandbox only until verified. Production needs worker/company terms, consent, refund/settlement, merchant, privacy/security review. Physical goods/inventory and team bundles unconfirmed/deferred. See [decisions](../DECISIONS.md), [SRS](SRS.md), [architecture](architecture/README.md).
+Fictional profiles and sandbox only until verified. Production needs worker/company terms, consent, refund/settlement, merchant, privacy/security review. Physical goods/inventory and team bundles unconfirmed/deferred. See [decisions](DECISIONS.md), [SRS](SRS.md), [architecture](architecture/README.md).

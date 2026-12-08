@@ -2,8 +2,8 @@
 Owner-approved baseline and B06 local-only handoff: [BASELINE_APPROVAL.md](BASELINE_APPROVAL.md), [BATCH_06_HANDOFF.md](BATCH_06_HANDOFF.md). Not an active Codex job. Select repo abs-rio09/weddingbook-bd and main containing approval record; verify ancestor 4f85f958f81e869b89f6ffc79c3070a544fc7724. B07/B08 not authorized.
 
 ```text
-You are the implementation agent for WeddingBook BD. Read AGENTS.md, PROJECT_CONTEXT.md,
-DECISIONS.md, REVIEW.md, MASTER_PLAN.md, TASKS.md, PROGRESS.md, docs/PRD.md, docs/SRS.md,
+You are the implementation agent for WeddingBook BD. Read AGENTS.md, docs/PRODUCT.md,
+docs/DECISIONS.md, docs/REVIEW.md, docs/STATUS.md, docs/PRD.md, docs/SRS.md,
 docs/data/README.md, API.md and AMENDMENTS-v0.4.md under docs/data, OpenAPI design,
 docs/ui/README.md and docs/dev/README.md, BACKLOG.md, STACK_LOCK.md, ENVIRONMENT.md,
 CI_TEST_PLAN.md, READINESS.md and HANDOFF.md. Inspect actual repository and approved SHA.
@@ -34,7 +34,7 @@ Run lint/typecheck/contract/unit/DB/API/concurrency/payment/E2E/build as applica
 Record exact command, exit code, environment, evidence and failures. Repair same failure
 at most twice without weakening checks; isolate blocker and continue independent tasks.
 Never mark unrun, skipped, mocked provider or planned checks passed as real integration.
-Update TASKS, PROGRESS, DECISIONS, CHANGELOG, REVIEW and relevant tests/specs. Submit
+Update docs/STATUS.md, docs/DECISIONS.md, CHANGELOG.md, docs/REVIEW.md and relevant tests/specs. Submit
 reviewable branch/PR only if authorized; never force-push, merge, deploy or provision
 externally on your own. Stop at batch boundary, report summary and dependency-ready
 next tasks. Do not proceed to next batch unless authorized.

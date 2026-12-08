@@ -1,5 +1,5 @@
 # Batch 05 — Development automation and readiness (draft)
-Baseline Batch 04 commit bc6d8f49316084f3ee9c525d38cc1122065619c0. Owner-approved local-demo baseline, B06 local-only handoff ready; see [approval](BASELINE_APPROVAL.md) and [handoff](BATCH_06_HANDOFF.md). Read [owner review](../../REVIEW.md) first.
+Baseline Batch 04 commit bc6d8f49316084f3ee9c525d38cc1122065619c0. Owner-approved local-demo baseline, B06 local-only handoff ready; see [approval](BASELINE_APPROVAL.md) and [handoff](BATCH_06_HANDOFF.md). Read [owner review](../REVIEW.md) first.
 
 | ID | Deliverable |
 |---|---|
