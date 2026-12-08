@@ -13,3 +13,9 @@ coverage/
 .vercel/
 supabase/.temp/
 supabase/.branches/
+
+# Local TypeScript and browser-test output
+*.tsbuildinfo
+playwright-report/
+test-results/
+playwright/.cache/
