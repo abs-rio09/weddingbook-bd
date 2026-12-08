@@ -1,5 +1,5 @@
 # Batch 05 — Development automation and readiness (draft)
-Baseline Batch 04 commit bc6d8f49316084f3ee9c525d38cc1122065619c0. Owner approval required before application coding. Read [owner review](../../REVIEW.md) first.
+Baseline Batch 04 commit bc6d8f49316084f3ee9c525d38cc1122065619c0. Owner-approved local-demo baseline, B06 local-only handoff ready; see [approval](BASELINE_APPROVAL.md) and [handoff](BATCH_06_HANDOFF.md). Read [owner review](../../REVIEW.md) first.
 
 | ID | Deliverable |
 |---|---|
@@ -12,4 +12,4 @@ Baseline Batch 04 commit bc6d8f49316084f3ee9c525d38cc1122065619c0. Owner approva
 | B05-07 | [CI and testing](CI_TEST_PLAN.md), [planned workflow](ci.workflow.example.yml) |
 | B05-08 | [Readiness and release gates](READINESS.md), [validation](VALIDATION.md) |
 
-All eight are planning deliverables; no active workflow, installed package, app scaffold, provisioned DB/merchant or Codex execution. Version/API/security choices are proposed. Scope remains standalone worker hire, guest checkout, one admin sufficient with no cap.
+All eight are planning deliverables; no active workflow, installed package, app scaffold, provisioned DB/merchant or Codex execution. Local-demo design approved; exact versions and runtime security/API behavior remain to verify. Scope remains standalone worker hire, guest checkout, one admin sufficient with no cap.

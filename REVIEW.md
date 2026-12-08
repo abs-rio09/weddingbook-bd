@@ -1,5 +1,5 @@
 # WeddingBook BD — Consolidated owner review (Batch 01–05)
-**Status: planning drafts ready for owner approval; application implementation NOT started or authorized.** Date: 2026-12-08. Review branch: planning/batch-05. This file is the single entry point for reviewing the baseline.
+**Status: owner-approved local-demo baseline; planning PRs #1–4 merged; Batch 06 local-only handoff authorized; application implementation not started.** Date: 2026-12-08. Approved integrated design SHA: 4f85f958f81e869b89f6ffc79c3070a544fc7724. [Approval evidence](docs/dev/BASELINE_APPROVAL.md) · [Batch 06 handoff](docs/dev/BATCH_06_HANDOFF.md).
 
 ## 1. Confirmed owner requirements — no reconfirmation needed
 - Hire an individual photographer, designer, decorator or other available worker without buying a full wedding package.
@@ -15,7 +15,7 @@ Proposed single-company roster, not multi-vendor marketplace; physical goods/ren
 | 02 | 9 system design drafts | [Architecture](docs/architecture/README.md), [diagrams](diagrams/README.md), PR #1 |
 | 03 | 8 data/API/security drafts | [Data](docs/data/README.md), [27-table ERD](diagrams/erd.md), PR #2 |
 | 04 | 8 UI/UX drafts | [UI](docs/ui/README.md), [wireframes](docs/ui/wireframes/README.md), PR #3 |
-| 05 | 8 development-readiness drafts | [Development index](docs/dev/README.md), [validation](docs/dev/VALIDATION.md), Batch 05 PR |
+| 05 | 8 development-readiness drafts | [Development index](docs/dev/README.md), [validation](docs/dev/VALIDATION.md), PR #4 |
 Five of eight batches drafted (62.5% of batch count, NOT 62.5% implemented).
 
 | UI board | Review |
@@ -33,19 +33,18 @@ Proposed palette burgundy #70283D, ivory #F8F4ED, gold #B89559 decorative, charc
 - [Nine gap dispositions](docs/ui/CONTRACT_GAPS.md): design addressed, external provider and real policy remain open; no runtime implementation claim.
 - [24 implementation tasks](docs/dev/BACKLOG.md) (8 each B06–08), [Codex master prompt](docs/dev/CODEX_MASTER_PROMPT.md), [handoff](docs/dev/HANDOFF.md), [CI/test plan](docs/dev/CI_TEST_PLAN.md) and [readiness gates](docs/dev/READINESS.md).
 
-## 4. Owner decisions for baseline (unchecked = not explicitly approved)
-- [ ] Approve brand direction and landing copy for local demo (real logo/approved imagery can follow).
-- [ ] Confirm P0 single-company worker roster, standalone service, one worker/date, same-city pilot; physical product/rental/team bundle excluded or specify amendment.
-- [ ] Confirm proposed demo booking rules: 15-minute hold, 30% advance, 70% outstanding; actual cancellation/refund/settlement/compensation not decided.
-- [ ] Confirm email OTP/local capture for local demo; actual mail provider/cost not authorized.
-- [ ] Confirm Next.js 16/Node 24/Supabase stack direction and version pin procedure; exact patch, provider compatibility checked at B06.
-- [ ] Approve amended API/DB/security design and local fake/capture testing, no live services.
-- [ ] Approve reviewed commit SHA as planning baseline and authorize Batch 06 local implementation only; authorize planning PR integration separately or explicitly together.
+## 4. Owner-approved local-demo defaults (2026-12-08)
+- [x] Approve brand direction and landing copy for local demo (real logo/approved imagery can follow).
+- [x] Confirm P0 single-company worker roster, standalone service, one worker/date, same-city pilot; physical product/rental/team bundle excluded or specify amendment.
+- [x] Confirm proposed demo booking rules: 15-minute hold, 30% advance, 70% outstanding; actual cancellation/refund/settlement/compensation not decided.
+- [x] Confirm email OTP/local capture for local demo; actual mail provider/cost not authorized.
+- [x] Confirm Next.js 16/Node 24/Supabase stack direction and version pin procedure; exact patch, provider compatibility checked at B06.
+- [x] Approve amended API/DB/security design and local fake/capture testing, no live services.
+- [x] Approve reviewed commit SHA as planning baseline and authorize Batch 06 local implementation only; authorize planning PR integration separately or explicitly together.
 Real production policy, worker consent, reviewed legal/merchant agreement, support contacts, provider accounts, hosted spend and deployment remain separately gated. Confirmed role/guest/standalone requirements already recorded. Owner can review by saying what to change; no manual file edits necessary.
 
 ## 5. What is not done
 No installed package/lockfile, application source, database migration, active CI, actual runtime test, Codex execution, external email/payment, hosted project or deployment. Static source/ID/reference checks only; full OpenAPI validator/codegen, SVG rendering, actual accessibility/security and usability tests remain. See [validation](docs/dev/VALIDATION.md) and [decisions](DECISIONS.md). No actual real provider or payment verified. Exact stack patches and runner access must be checked at bootstrap.
 
 ## 6. Approval and handoff
-Review PR #1 -> #2 -> #3 -> Batch 05 PR in dependency order; preserve branch bases until reviewed and retarget as needed; no direct main change or automatic merge. Record final approved SHA, date and owner approval in decision log/review before implementation. Then authorize B06 and open Codex using [master prompt](docs/dev/CODEX_MASTER_PROMPT.md) and [next batch instructions](NEXT_BATCH_PROMPT.md). ChatGPT connector writes planning; actual Codex access/model/runner not verified; no autonomous dispatch configured.
-Suggested approval wording: "Approve the reviewed planning baseline and proposed local-demo defaults, authorize integration of the reviewed planning PRs and Batch 06 local implementation only. No hosted services, live payments or deployment." Modify any proposed choice before approving. This sentence is a suggested prompt, not an existing approval.
+Owner approved this reviewed baseline and local-demo defaults on 2026-12-08. PR #1 → #2 → #3 → #4 integrated into main in order; each resulting tree matched the reviewed source. Approved design commit: `4f85f958f81e869b89f6ffc79c3070a544fc7724`. See [immutable approval record](docs/dev/BASELINE_APPROVAL.md) for full authorization and merge evidence. No application coding started. Launch [Batch 06 handoff](docs/dev/BATCH_06_HANDOFF.md) in Codex from main containing approval record; verify actual checkout, baseline ancestry, model/runner access and local dependencies. Only local implementation B06-01–08; no external email, hosted/paid services, live payments, deployment or automatic next batch. Actual runtime tests remain pending. Real production decisions remain separate.

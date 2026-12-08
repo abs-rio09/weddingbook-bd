@@ -41,6 +41,6 @@
 | B05-05 | Ordered implementation backlog | drafted |
 | B05-06 | Codex instructions/handoff | drafted |
 | B05-07 | CI/test plan | drafted; not active |
-| B05-08 | Readiness and release gates | drafted; approval pending |
+| B05-08 | Readiness and release gates | owner-approved for local demo; runtime gate pending |
 
-Evidence: [architecture](docs/architecture/README.md), [data](docs/data/README.md), [UI](docs/ui/README.md), [development readiness](docs/dev/README.md), [review](REVIEW.md), [validation](docs/dev/VALIDATION.md). [Implementation backlog](docs/dev/BACKLOG.md) has 24 pending tasks, eight each B06–08. No application implementation authorization.
+Evidence: [architecture](docs/architecture/README.md), [data](docs/data/README.md), [UI](docs/ui/README.md), [development readiness](docs/dev/README.md), [review](REVIEW.md), [validation](docs/dev/VALIDATION.md). [Implementation backlog](docs/dev/BACKLOG.md) has 24 pending tasks, eight each B06–08. Planning baseline approved and PRs #1–4 merged; B06 local-only handoff authorized. All implementation tasks remain pending; B07/B08 not authorized. See [approval](docs/dev/BASELINE_APPROVAL.md).

@@ -1,5 +1,5 @@
-# Codex master prompt — copy after baseline approval
-This is a proposed execution instruction, not an active Codex job. Select repo abs-rio09/weddingbook-bd and approved main commit. Do not use this prompt to start application work until owner explicitly approves baseline and authorizes the target batch.
+# Codex master prompt — approved B06 local handoff
+Owner-approved baseline and B06 local-only handoff: [BASELINE_APPROVAL.md](BASELINE_APPROVAL.md), [BATCH_06_HANDOFF.md](BATCH_06_HANDOFF.md). Not an active Codex job. Select repo abs-rio09/weddingbook-bd and main containing approval record; verify ancestor 4f85f958f81e869b89f6ffc79c3070a544fc7724. B07/B08 not authorized.
 
 ```text
 You are the implementation agent for WeddingBook BD. Read AGENTS.md, PROJECT_CONTEXT.md,
@@ -44,4 +44,4 @@ test commands/results (including blocked and not run), contract amendments/assum
 risks, commit/PR if created, and consolidated next-batch prompt.
 ```
 
-Launch checklist: owner reviews [REVIEW](../../REVIEW.md), records approval with commit SHA, integrates reviewed planning PRs, opens Codex with repo access and chosen available model/effort. Model entitlement, execution sandbox, GitHub write permissions and local DB/container capability must be verified in actual Codex session, not assumed from ChatGPT connector. See [handoff](HANDOFF.md). No autonomous bridge configured; user can start one batch with a single prompt.
+Launch checklist: owner review, approval and PR integration completed; open Codex with repo access and chosen available model/effort. Model entitlement, execution sandbox, GitHub write permissions and local DB/container capability must be verified in actual Codex session, not assumed from ChatGPT connector. See [handoff](HANDOFF.md). No autonomous bridge configured; user can start one batch with a single prompt.

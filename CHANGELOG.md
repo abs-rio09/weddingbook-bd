@@ -23,3 +23,7 @@
 - Added repository conventions, environment contract and placeholder template, local fake/sandbox boundaries, synthetic demo policy.
 - Addressed nine UI/API gaps at design level; preserved API-01–66 paths/IDs, added API-67–75, OpenAPI draft, provider/MFA/guest/consent and schema clarifications; no new table.
 - Prepared 24 implementation tasks, Codex master prompt and handoff, CI/test plan and inactive workflow example, readiness gates and consolidated owner review. No application code, active workflow or runtime test.
+
+## Baseline approval — 2026-12-08
+- Owner approved reviewed planning baseline and local-demo defaults; integrated PRs #1–4 in order using merge commits; final approved design SHA 4f85f958f81e869b89f6ffc79c3070a544fc7724, identical tree to reviewed head.
+- Recorded approval, merge evidence, and local-only B06 handoff; aligned review/progress/decision/gate records. No application code, active CI, paid/hosted service, live payment or deployment.
