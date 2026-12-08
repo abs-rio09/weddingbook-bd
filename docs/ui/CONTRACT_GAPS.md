@@ -1,15 +1,15 @@
-# UI-to-API design review — gaps, not implemented
-No Batch 03 API ID changed. Resolve these at Batch 05 contract gate, not by fabricating UI data.
+# UI-to-API design review — Batch 05 dispositions
+Nine prior gaps addressed at design level in [amendments](../data/AMENDMENTS-v0.4.md). No runtime implementation or owner approval. Original Batch 04 file preserved in its commit.
 
-| Gap | Impact | Proposed resolution |
+| Gap | Design disposition | Remaining implementation / release gate |
 |---|---|---|
-| G-01 | Admin worker detail and calendar need readable scoped worker details/current date kinds; API-36 roster summary and API-41 catalog do not explicitly return all detail | Extend 36/41 contract with scoped detail or add reviewed admin GET routes; until then no detailed calendar preview, only explicit date block/unblock with server conflict |
-| G-02 | Admin payment case expanded detail/evidence and cancellation request need exact allowed actions, request ID/resolution code list | Specify redacted detail fields and permitted resolution choices in 49/50/53; add detail endpoint only if needed; never guess code or mark paid |
-| G-03 | OTP resend, auth callback/MFA/invite/reset exact provider flows and recent MFA for contact reveal not fully defined | Finalize response cooldown/retry and provider SSR flows in Batch 05; no invented provider screens or messages |
-| G-04 | City semantics for worker service area and event city not fully approved | Current quote contract checks eligible city; avoid promising travel/remote service, clarify policy |
-| G-05 | Real help channel, privacy/terms/cancellation text and production rates not approved | Sandbox fixtures only; no invented contact or production CTA; require reviewed policy before launch |
-| G-06 | Admin/worker dashboards have list endpoints, no aggregate counts or earnings | Use list previews and loaded counts only; no fake KPIs; aggregate endpoint only if approved |
-| G-07 | Portfolio remove/reorder and quote pending-checkout recovery not fully specified | No removal until contract approved; memory-only form and verified booking tracking; define safe resume behavior |
-| G-08 | Public compare selection and sort options, API error payload allowed actions, locale policy version not fully enumerated | Define in typed API/OpenAPI contract; use validated sort options and policy bundles, no hardcoded unsupported actions |
-| G-09 | Admin approval of worker invite/profile and activation transitions need clear server action flags | Define allowed transitions/role status per worker detail; no generic edit of role/payment |
-All are implementation contract review items, not blockers to UI draft. Preserve owner requirements and sandbox boundary. Record any API amendment in decision log and acceptance matrix.
+| G-01 | Add API-67 worker detail, API-68 calendar; scoped masked data and flags | Verify server DTO and role isolation |
+| G-02 | Add API-69 case detail; API-50/51/53/56 allowed resolution enums and evidence rules | Verify sandbox evidence, no invented refund/force-confirm |
+| G-03 | API-11 resend fields; API-70–74 invite/MFA; explicit provider exchange and fresh MFA design | Actual SSR, mail delivery, provider invite/MFA behavior test; cost approval before external email |
+| G-04 | P0 worker city must equal event city and be active; no remote/travel promise | Owner approval for city scope; future travel feature separate |
+| G-05 | Versioned fictional sandbox policy, honest help/status and no production CTA | Real reviewed terms/privacy/refund/merchant/help contacts and pricing required before launch |
+| G-06 | Queue/list previews only; loaded item count labeled, no aggregates/earnings | Aggregate feature deferred, no added endpoint |
+| G-07 | Removal/reorder deferred; memory-only quote form; safe resume existing scoped booking/idempotent retry | Verify refresh and lost response cases; no guest email-wide search |
+| G-08 | Enumerated sort/compare/allowedActions/errors, immutable locale bundle, OpenAPI typed design | Generate and validate types, response schemas and UI parity during implementation |
+| G-09 | Explicit invite/profile/account transitions, API-75 private consent/verification and server action flags; admin cannot set role/payment | Transaction/role tests, operator recovery |
+All nine have a documented design disposition; none is claimed verified at runtime. G-05 production legal/merchant inputs and G-03 external provider configuration remain real blockers for production; they are not silently assumed resolved. P0 remains guest-first standalone hire.

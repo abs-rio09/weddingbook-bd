@@ -13,3 +13,6 @@ Based on Batch 02 commit 593771c7b617f254fb9f709fb950f2decbb28326 and owner-appr
 | B03-08 | [Threat model and security](SECURITY.md) |
 
 [Acceptance and traceability](ACCEPTANCE.md), [validation report](VALIDATION.md), [decisions](../../DECISIONS.md). No migration, application, live DB, payment or external email in this batch.
+
+## Current contract update (Batch 05)
+Use [v0.4 API amendments](AMENDMENTS-v0.4.md), [API index](API.md) and [OpenAPI draft](openapi.v1.json) for implementation design; 75 proposed operations, original 66 paths and IDs preserved. 27 table names unchanged; schema clarifications in SCHEMA.md. Nine gap dispositions in [UI contract gaps](../ui/CONTRACT_GAPS.md). Historical Batch 03 validation describes v0.3 only; [Batch 05 validation](../dev/VALIDATION.md) covers amendments. No runtime implementation.

@@ -17,3 +17,9 @@
 - Added role-specific sitemap, 27 screen/route groups, guest/customer/worker/admin journey specifications, component contracts, bilingual copy and responsive/accessibility rules.
 - Added four editable SVG boards (28 representative frames), 14 checked static token contrast pairs, requirement traceability and usability acceptance scenarios.
 - Recorded nine API/operational contract gaps without changing Batch 03 API IDs, and added REVIEW.md plus Batch 05 handoff. Static design only, no running prototype or runtime tests.
+
+## Batch 05 — Development automation and implementation readiness
+- Verified candidate Next.js/Node supported release families and official framework/Auth/CI guidance; exact pins deferred to approved bootstrap.
+- Added repository conventions, environment contract and placeholder template, local fake/sandbox boundaries, synthetic demo policy.
+- Addressed nine UI/API gaps at design level; preserved API-01–66 paths/IDs, added API-67–75, OpenAPI draft, provider/MFA/guest/consent and schema clarifications; no new table.
+- Prepared 24 implementation tasks, Codex master prompt and handoff, CI/test plan and inactive workflow example, readiness gates and consolidated owner review. No application code, active workflow or runtime test.

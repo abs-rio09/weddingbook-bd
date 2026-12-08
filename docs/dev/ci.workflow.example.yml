@@ -1,0 +1,88 @@
+# PROPOSAL ONLY. Not an active workflow. Replace placeholders with verified full
+# action SHAs and exact Node version after owner approval; implement scripts first.
+name: implementation-ci-proposed
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@REVIEWED_FULL_COMMIT_SHA
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@REVIEWED_FULL_COMMIT_SHA
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: python3 scripts/check_planning.py
+      - run: npm ci
+      - run: npm run scan:secrets
+      - run: npm run test:contract
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm audit --audit-level=high
+      - run: npm run build
+        env:
+          WB_ENV: test
+          WB_PAYMENT_MODE: fake
+          WB_MAIL_MODE: capture
+          WB_MAIL_SEND_BUDGET: '0'
+  db-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      WB_ENV: test
+      WB_PAYMENT_MODE: fake
+      WB_MAIL_MODE: capture
+      WB_MAIL_SEND_BUDGET: '0'
+    steps:
+      - uses: actions/checkout@REVIEWED_FULL_COMMIT_SHA
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@REVIEWED_FULL_COMMIT_SHA
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run db:start
+      - run: npm run db:reset:local
+      - run: npm run test:db
+      - run: npm run test:integration
+      - if: always()
+        run: npm run db:stop
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      WB_ENV: test
+      WB_PAYMENT_MODE: fake
+      WB_MAIL_MODE: capture
+      WB_MAIL_SEND_BUDGET: '0'
+    steps:
+      - uses: actions/checkout@REVIEWED_FULL_COMMIT_SHA
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@REVIEWED_FULL_COMMIT_SHA
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm exec -- playwright install --with-deps chromium
+      - run: npm run db:start
+      - run: npm run db:reset:local
+      - run: npm run test:e2e
+      - if: always()
+        run: npm run db:stop
+# Local config generated securely by guarded scripts; not committed or echoed.
+# Add all jobs only when their real scripts exist; no fake pass or empty tests.
+# No external secrets, actual payment/email, deploy or write permission.

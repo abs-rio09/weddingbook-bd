@@ -20,3 +20,6 @@ Proposed email OTP (phone for event logistics; SMS channel later if approved). G
 ## Failure and privacy
 OTP expiry/reuse, wrong code, wrong reference, concurrent verification, lost cookie, outbox failure, resend, spoofed origin, expired grant, account with same email and tracking on second device must be tested. Generic 202 for start, generic 400 invalid/expired proof and 429 throttling; no PII in error. Grant digest lookup + live status/expiry/scope check for every request. Rate limit before external send. Contact HMAC is pseudonymous private data. Encrypted envelope/key management in SECURITY.md. Exact provider, rates and TTLs are proposals, not user-approved or configured.
 References: https://supabase.com/docs/guides/database/postgres/row-level-security ; https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html ; https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html .
+
+## Batch 05 amendment
+Provider SSR token exchange, invite acceptance, TOTP enrollment/challenge/verification, recent MFA, explicit session mode and resend rules are defined in [AMENDMENTS-v0.4.md](AMENDMENTS-v0.4.md). APIs 70–74 are staff/auth-only and do not create guest accounts. Actual provider behavior, callback templates and delivery adapter remain implementation tests.

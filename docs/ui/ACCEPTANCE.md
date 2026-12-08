@@ -54,3 +54,5 @@ Proposed usability pilot: 5 guest/customer participants + 3 workers + 1 operator
 ## Implementation handoff
 Batch 05: refine repo conventions, environment, supported dependency pins, component/test conventions, typed API contract and API gaps, Codex tasks, CI, release checklist. Break implementation into public catalog, identity/guest verification, booking/availability, sandbox payment, role workspaces and operational hardening. Use design tokens, route IDs, components and exact API IDs; review API amendments explicitly. No code until approved baseline. Source-controlled SVG boards are not final assets or HTML. Real photos, logo, font licenses, policy, translations and contact channel need review. Keep public repository fictional and credentials out.
 
+
+Batch 05: incorporate GAP-01–09 in [data acceptance](../data/ACCEPTANCE.md); read [amended contract](../data/AMENDMENTS-v0.4.md). Admin detail/calendar/cases use APIs 67–69; invite/MFA 70–74; UI shows only server-allowed actions and generic errors. No new UI route group, no scope expansion. Runtime tests still pending.
