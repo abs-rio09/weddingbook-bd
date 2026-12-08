@@ -34,5 +34,13 @@
 | B04-06 | Design system/accessibility | drafted; token contrast checked |
 | B04-07 | Bilingual copy/mobile UX | drafted |
 | B04-08 | Acceptance/handoff | drafted |
+| B05-01 | Repository structure/conventions | drafted |
+| B05-02 | Stack and dependency pin plan | drafted; support-family references verified |
+| B05-03 | Environment/secret contract | drafted |
+| B05-04 | API gap amendments/OpenAPI design | drafted |
+| B05-05 | Ordered implementation backlog | drafted |
+| B05-06 | Codex instructions/handoff | drafted |
+| B05-07 | CI/test plan | drafted; not active |
+| B05-08 | Readiness and release gates | drafted; approval pending |
 
-Evidence: [architecture](docs/architecture/README.md), [data design](docs/data/README.md), [UI design](docs/ui/README.md), [review](REVIEW.md), [UI validation](docs/ui/VALIDATION.md). Batch 05 development automation next; no application implementation authorization.
+Evidence: [architecture](docs/architecture/README.md), [data](docs/data/README.md), [UI](docs/ui/README.md), [development readiness](docs/dev/README.md), [review](REVIEW.md), [validation](docs/dev/VALIDATION.md). [Implementation backlog](docs/dev/BACKLOG.md) has 24 pending tasks, eight each B06–08. No application implementation authorization.

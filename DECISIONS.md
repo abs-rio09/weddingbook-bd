@@ -39,6 +39,14 @@ Owner direction is confirmed; technical and business proposals remain reviewable
 | D-32 | Proposed | 27 route/screen groups, role-specific navigation, explicit server-derived booking/payment states, no fake dashboard aggregates |
 | D-33 | Proposed | WCAG 2.2 AA target, 44px preferred touch controls, 320px reflow checks; actual rendered accessibility not yet tested |
 | D-34 | Proposed/open | EN/BN core copy supplied; full localization remains P1, no incomplete locale switch; approved policies, assets and provider-specific flows still required |
-| D-35 | Open | Nine UI-to-API/operational contract gaps in docs/ui/CONTRACT_GAPS.md to resolve before implementation; no silent contract changes |
+| D-35 | Design disposition drafted | G-01–09 addressed by Batch 05 amendments; actual provider/runtime/production inputs not verified; no silent contract changes |
+
+| D-36 | Proposed | Next.js 16 active LTS, Node 24 LTS, React 19 compatible, Tailwind v4, npm exact pins/lockfile; verify current patches and actual peer/runtime at B06 |
+| D-37 | Proposed | Local-first Docker/Supabase, local mail capture and clearly labeled fake gateway; separate owner-authorized real sandbox, no live or paid services |
+| D-38 | Proposed | API-01–66 preserved; API-67–75 add admin detail/calendar/case, invite/MFA and consent/verification; 75 operation design, OpenAPI draft, same-city P0, no new tables |
+| D-39 | Proposed | Explicit allowed actions, cancellation/case evidence codes, scoped recovery, durable guest resend limits and provider-bound invite/MFA; runtime tests mandatory |
+| D-40 | Proposed | 24 implementation tasks across B06–08, least-privilege PR CI and test matrix; CI example inactive until scripts exist |
+| D-41 | Pending owner approval | Planning baseline review required before any application code; record approval and commit SHA, review stacked PRs, verify actual Codex access |
+| D-42 | Open release gate | Synthetic demo policy only; actual merchant, verification delivery, refund/settlement, worker consent, legal/privacy/help, assets and hosted cost approval pending |
 
 Historical Batch 01 snapshot: a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Record changes with evidence and affected requirements. D-14 supersedes any earlier maximum-three proposal.

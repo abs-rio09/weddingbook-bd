@@ -68,3 +68,17 @@ All cases specified, not executed. Map original stable IDs to Batch 03 design an
 | E2E-02 | Registered hire and history | Own booking only; no guest account coercion |
 | E2E-03 | Admin invite/approve, worker complete, customer review | Role isolation and audit |
 All test IDs are design-level acceptance cases, not test code or results.
+
+## Batch 05 additions (design only)
+| Test ID | Contract | Expected |
+|---|---|---|
+| GAP-01 | API-67/68 | Admin AAL2 detail/calendar, no contact leak; other roles denied |
+| GAP-02 | API-50/51/69/56 | Server allowed resolution codes, evidence and no force-paid; invalid/stale code denied |
+| GAP-03 | API-11/70–74 | Resend invalidates old code without resetting budget; provider invite identity binding, AAL1 denied, signed recent TOTP required for reveal |
+| GAP-04 | API-14/15 | Worker/event city mismatch denied; same-city only |
+| GAP-05 | API-64 | Immutable synthetic policy bundle in demo; no unapproved production policy |
+| GAP-06 | API-36/49/53/57 | Loaded previews, no false aggregate |
+| GAP-07 | API-15/17/66 | Refresh and lost response recovery, no duplicate or auto-link |
+| GAP-08 | API-02/05/17 | Sort whitelist, compare uniqueness, response shape, allowedActions, error code parity |
+| GAP-09 | API-27/37–40/62/67/70/75 | Invite/approval transitions, stale version, suspension follow-up, no self elevation |
+See [amendments](AMENDMENTS-v0.4.md). All nine are planned tests, not executed.
