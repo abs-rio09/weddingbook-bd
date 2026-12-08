@@ -1,13 +1,2 @@
-# Progress — 2026-12-08
-
-| Milestone | Status |
-|---|---|
-| Master instructions and automation protocol | Drafted |
-| Batch 01 | 8/8 planning artifacts/tasks drafted; owner approval pending |
-| Batch 02–08 | Pending |
-
-## Evidence
-See `TASKS.md` for artifact mapping. Market analysis uses public competitor sites and does not establish TAM or actual traction. PRD preserved and explicitly marked draft. `python3 scripts/check_planning.py` passed: 18 required documents, 13 FR IDs, 12 NFR IDs, 8 task rows and Markdown links checked; no application implementation or runtime tests performed. No connected repository, active CI, or live merchant account verified.
-
-## Next gate
-Review proposed decisions D-01–D-11 at the applicable milestone; Batch 02 may draft alternatives without committing to implementation. Use `NEXT_BATCH_PROMPT.md` for consolidated handoff. Before application implementation, owner approves planning/design baseline, repository setup, and relevant rules. Production remains separately gated.
+# Progress — Batch 02
+Batch 01 original 19 files imported in commit a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Revised planning reflects owner direction: standalone worker hiring, guest checkout, individual worker accounts, one admin enough with no hard cap. Batch 01 8/8 revised drafts; Batch 02 9/9 design drafts. GitHub branch planning/batch-02. Review pending. Structural validation scope and limitations: [report](docs/architecture/VALIDATION.md). No code, renderer, integration or runtime tests. Next Batch 03 after design review. No production operations.

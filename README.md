@@ -1,5 +1,6 @@
-# WeddingBook BD — Planning workspace
+# WeddingBook BD
+Company-managed wedding and event services and workforce booking for Bangladesh. Hire a named worker or order a standalone service without creating an account.
 
-Start with `AGENTS.md`, `PROJECT_CONTEXT.md`, `MASTER_PLAN.md`, `PROGRESS.md` and `DECISIONS.md`. Detailed Batch 01 artifacts are under `docs/`. The original PRD remains a draft. `NEXT_BATCH_PROMPT.md` is a consolidated design handoff, not an implementation authorization.
+**Planning only.** Begin with [context](PROJECT_CONTEXT.md), [PRD](docs/PRD.md), [SRS](docs/SRS.md), [architecture](docs/architecture/README.md), [diagrams](diagrams/README.md), [decisions](DECISIONS.md), [progress](PROGRESS.md) and [next batch](NEXT_BATCH_PROMPT.md).
 
-This folder is a planning starter, not a running website. No Git remote or production service is configured. To use an existing repository, merge these files carefully instead of overwriting existing instructions or code. Review the milestone decisions first. The local planning check is `python3 scripts/check_planning.py`; this checks document structure, not software functionality or business validity.
+The original vendor-marketplace design is preserved in commit a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Use the current worker-centric requirements instead. Public repository: no real personal records, secrets, confidential business records or live payment payloads. No application implementation until planning approval.

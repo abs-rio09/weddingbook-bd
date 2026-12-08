@@ -1,16 +1,8 @@
-# WeddingBook BD — Agent instructions
+# Agent instructions
+Read PROJECT_CONTEXT.md, DECISIONS.md, MASTER_PLAN.md, TASKS.md, PROGRESS.md, docs/PRD.md, docs/SRS.md and relevant architecture/diagrams before changes. Current worker-centric design supersedes historical vendor draft; owner requirements take priority; do not silently resolve material contradictions.
 
-## Read first
-Read `PROJECT_CONTEXT.md`, `MASTER_PLAN.md`, `TASKS.md`, `PROGRESS.md`, `DECISIONS.md`, `docs/AUTOMATION_PROTOCOL.md`, and `docs/SRS.md` before changing files. Read relevant specifications and `docs/PRD.md` (legacy draft; not an approval). If specifications conflict, stop only affected work and record the conflict; do not silently choose a business rule. Owner-approved decisions take precedence over proposed documents.
+Execute 5–10 related tasks in dependency order; parallelize only independent edits. Record assumptions, acceptance evidence, blockers and status. Continue independent tasks when a dependency is blocked. Two bounded repair attempts per recurring failure, then report. Update TASKS, PROGRESS, DECISIONS and CHANGELOG. Use branch/PR; no direct main changes, merges, deployments, external spending or irreversible changes without authorization.
 
-## Batch execution
-- Work on the next authorized batch of 5–10 related tasks. Inspect actual repository state; never assume missing dependencies are installed.
-- Resolve ordinary implementation details independently, record material assumptions, and complete independent tasks even if another is blocked. Follow dependencies; use small reviewable changes and avoid unrelated refactors.
-- For each task, update status and evidence in `TASKS.md`; update `PROGRESS.md` and `CHANGELOG.md` at batch end. Use `DECISIONS.md` for proposed or approved changes. Never mark unrun checks as passed.
-- During planning, do not scaffold application code. Begin implementation only after owner approves the planning baseline and applicable design gates. When implementation begins, add tests with each feature.
-- Default checks when configured: lint, TypeScript typecheck, unit tests, database/RLS and integration tests, build, and relevant E2E. Run only commands defined by the repo; record exact command, exit status and limitations. Fix regressions within scope; after two unsuccessful repair attempts on the same failure, document it and continue independent work.
-- Never expose credentials, private customer data or live payment details. Never use real payments, irreversible database changes, external messages, pushes, production deployments, or destructive commands without explicit authorization. No automated production release.
-- Do not bypass approval, disable tests to get green results, or trust payment redirects as proof of capture. Enforce server-side authorization, atomic booking exclusivity, idempotent payments and test negative paths.
+Guest checkout must not create an auth account. Never authorize by a null account ID, reference or email alone. Workers have individual accounts and isolated jobs/calendar. Admin is a trusted role, one account sufficient, no hardcoded numeric cap or public admin registration. Worker/date exclusivity, verified payment and no mandatory bundle are core. No inventory/shipping or team checkout until approved.
 
-## Batch output
-Provide task statuses, changed files, evidence and checks, blockers, risks, proposed decisions, and the next dependency-ready batch. A planning artifact marked drafted is not owner-approved. Follow the handoff in `docs/AUTOMATION_PROTOCOL.md`.
+Planning only until baseline approval. During implementation run configured lint, typecheck, unit/integration/RLS/E2E/build checks; report exact results and unrun checks. Tests for guest isolation, role escalation, booking races, late/duplicate payments required. Never bypass checks or expose credentials, actual personal data or live payment information. No real payments until separate release gate.

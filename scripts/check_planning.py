@@ -1,18 +1,17 @@
 from pathlib import Path
 import re
 root = Path(__file__).resolve().parents[1]
-required = ["AGENTS.md", "PROJECT_CONTEXT.md", "MASTER_PLAN.md", "TASKS.md", "PROGRESS.md", "DECISIONS.md", "CHANGELOG.md", "NEXT_BATCH_PROMPT.md", "README.md", "docs/AUTOMATION_PROTOCOL.md", "docs/01-VISION.md", "docs/02-PROBLEM.md", "docs/03-MARKET-BUSINESS.md", "docs/04-STAKEHOLDERS.md", "docs/05-REQUIREMENTS.md", "docs/06-MVP-SCOPE.md", "docs/SRS.md", "docs/PRD.md"]
-for f in required:
-    assert (root / f).is_file() and (root / f).stat().st_size > 0, f
-prd = (root / "docs/PRD.md").read_text()
-srs = (root / "docs/SRS.md").read_text()
-tasks = (root / "TASKS.md").read_text()
-for text, prefix, count in [(prd, "FR", 13), (srs, "NFR", 12)]:
-    actual = re.findall(r"^\| (" + prefix + r"-\d{2}) \|", text, re.M)
-    assert actual == [f"{prefix}-{i:02}" for i in range(1, count+1)], actual
-assert len(re.findall(r"^\| B01-\d{2} \|", tasks, re.M)) == 8
+paths = ["AGENTS.md","README.md","PROJECT_CONTEXT.md","DECISIONS.md","MASTER_PLAN.md","TASKS.md","PROGRESS.md","CHANGELOG.md","NEXT_BATCH_PROMPT.md","docs/PRD.md","docs/SRS.md","docs/architecture/README.md","docs/architecture/USE-CASES.md","docs/architecture/OPTIONS.md","docs/architecture/HLD.md","docs/architecture/LLD.md","docs/architecture/STACK.md","docs/architecture/TRACEABILITY.md","docs/architecture/VALIDATION.md","diagrams/use-case.puml","diagrams/activity.md","diagrams/sequence.md","diagrams/class.md","diagrams/state.md","diagrams/architecture.md"]
+for p in paths:
+    assert (root/p).is_file() and (root/p).stat().st_size, p
+trace = (root/"docs/architecture/TRACEABILITY.md").read_text()
+for filename,prefix,count in [("docs/PRD.md","FR",16),("docs/SRS.md","NFR",14)]:
+    expected = [f"{prefix}-{i:02}" for i in range(1,count+1)]
+    for content in [(root/filename).read_text(),trace]:
+        assert re.findall(r"^\| ("+prefix+r"-\d{2}) \|",content,re.M)==expected
 for f in root.rglob("*.md"):
     for link in re.findall(r"\[[^\]]+\]\(([^)]+)\)", f.read_text()):
-        if not link.startswith(("https://", "http://", "#")):
-            assert (f.parent / link.split("#")[0]).exists(), (f, link)
-print(f"PASS: {len(required)} required documents, 13 FR IDs, 12 NFR IDs, 8 Batch 01 task rows, Markdown links checked.")
+        if not link.startswith(("https://","http://","#")):
+            assert (f.parent/link.split("#")[0]).exists(), (f,link)
+assert len(re.findall(r"^\| B02-\d{2} \|",(root/"TASKS.md").read_text(),re.M))==9
+print("PASS: planning structure, IDs, traceability, local links and nine Batch 02 rows")
