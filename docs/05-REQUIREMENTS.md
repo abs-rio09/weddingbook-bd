@@ -1,0 +1,2 @@
+# Requirements index v0.2
+Canonical FR-01–FR-16: [PRD](PRD.md). NFR-01–NFR-14: [SRS](SRS.md). [Traceability](architecture/TRACEABILITY.md). FR-01–13 preserve original intent, replacing external vendor ownership and mandatory login; FR-14 guest authorization, FR-15 trusted admin provisioning (no numeric cap), FR-16 standalone order/optional registration. All P0. P1: full i18n, notifications, favorites, account linking and team/group features subject to approval.

@@ -1,0 +1,2 @@
+# Editable UML and architecture diagrams
+Use Case (PlantUML), activity, sequence, class, state and context/container (Mermaid in Markdown). All are draft design sources. GitHub can preview Mermaid; use a local PlantUML renderer for .puml. Do not send private data to remote renderers. See [architecture](../docs/architecture/README.md).

@@ -1,0 +1,2 @@
+# Progress — Batch 02
+Batch 01 original 19 files imported in commit a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Revised planning reflects owner direction: standalone worker hiring, guest checkout, individual worker accounts, one admin enough with no hard cap. Batch 01 8/8 revised drafts; Batch 02 9/9 design drafts. GitHub branch planning/batch-02. Review pending. Structural validation scope and limitations: [report](docs/architecture/VALIDATION.md). No code, renderer, integration or runtime tests. Next Batch 03 after design review. No production operations.

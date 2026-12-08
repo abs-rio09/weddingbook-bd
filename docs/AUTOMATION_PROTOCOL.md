@@ -1,0 +1,4 @@
+# Automation protocol v0.2
+Read actual repo, context, decisions, tasks, progress and specs. Select 5–10 dependency-ready tasks; acceptance, execute, review, repair (max two retries per recurring failure), record. Parallelize only independent edits. Drafted != approved/tested. GitHub branch/PR available; no autonomous Codex bridge or CI configured. Owner reviews material business/security/cost/stack decisions at gates. No direct main merge or production action without authorization.
+
+Planning gate: deliverables, unique FR/NFR IDs, traceability, links, editable diagrams, consistency and public-data review. Report unrun renderer/tests. Implementation gate: configured lint/typecheck/tests/build, role/guest/concurrency/payment negative tests, migration reproducibility. Guest registration always optional; admin provisioned securely without fixed cap. Update TASKS, PROGRESS, DECISIONS, CHANGELOG, next prompt.

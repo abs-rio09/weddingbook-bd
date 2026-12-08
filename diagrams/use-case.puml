@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+actor Guest
+actor Customer
+actor Worker
+actor Admin
+actor Gateway
+rectangle WeddingBook {
+ usecase "Browse and compare offers" as Browse
+ usecase "Standalone hire" as Hire
+ usecase "Verify guest contact" as Verify
+ usecase "Manage own booking" as Manage
+ usecase "Pay advance" as Pay
+ usecase "Review completed service" as Review
+ usecase "Optional account and history" as Account
+ usecase "Manage own calendar and jobs" as Jobs
+ usecase "Complete assigned job" as Complete
+ usecase "Manage workers and offers" as Roster
+ usecase "Resolve exceptions and audit" as Resolve
+ usecase "Trusted admin provisioning" as Provision
+}
+Guest --> Browse
+Guest --> Hire
+Guest --> Verify
+Guest --> Manage
+Guest --> Review
+Customer --> Browse
+Customer --> Hire
+Customer --> Manage
+Customer --> Account
+Customer --> Review
+Hire ..> Pay : <<include>>
+Gateway --> Pay
+Worker --> Jobs
+Worker --> Complete
+Admin --> Roster
+Admin --> Resolve
+Admin --> Provision
+@enduml
