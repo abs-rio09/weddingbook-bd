@@ -26,5 +26,13 @@
 | B03-06 | Identity/guest/admin | drafted |
 | B03-07 | Payment/reconciliation | drafted |
 | B03-08 | Security/threat model | drafted |
+| B04-01 | Sitemap/navigation | drafted |
+| B04-02 | Customer/guest journeys | drafted |
+| B04-03 | Worker journeys | drafted |
+| B04-04 | Admin journeys | drafted |
+| B04-05 | Responsive wireframes | drafted; four static boards |
+| B04-06 | Design system/accessibility | drafted; token contrast checked |
+| B04-07 | Bilingual copy/mobile UX | drafted |
+| B04-08 | Acceptance/handoff | drafted |
 
-Evidence: [architecture index](docs/architecture/README.md), [data design index](docs/data/README.md), [validation](docs/data/VALIDATION.md). Batch 04: UI/UX design next. All eight Batch 03 design tasks complete as drafts; no runtime tests, coding or implementation authorization.
+Evidence: [architecture](docs/architecture/README.md), [data design](docs/data/README.md), [UI design](docs/ui/README.md), [review](REVIEW.md), [UI validation](docs/ui/VALIDATION.md). Batch 05 development automation next; no application implementation authorization.

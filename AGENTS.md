@@ -1,5 +1,5 @@
 # Agent instructions
-Read PROJECT_CONTEXT.md, DECISIONS.md, MASTER_PLAN.md, TASKS.md, PROGRESS.md, docs/PRD.md, docs/SRS.md docs/data/README.md, applicable data contracts, and relevant architecture/diagrams before changes. Current worker-centric design supersedes historical vendor draft; owner requirements take priority; do not silently resolve material contradictions.
+Read PROJECT_CONTEXT.md, DECISIONS.md, MASTER_PLAN.md, TASKS.md, PROGRESS.md, docs/PRD.md, docs/SRS.md, docs/data/README.md, docs/ui/README.md, REVIEW.md, applicable data contracts, and relevant architecture/diagrams before changes. Current worker-centric design supersedes historical vendor draft; owner requirements take priority; do not silently resolve material contradictions.
 
 Execute 5–10 related tasks in dependency order; parallelize only independent edits. Record assumptions, acceptance evidence, blockers and status. Continue independent tasks when a dependency is blocked. Two bounded repair attempts per recurring failure, then report. Update TASKS, PROGRESS, DECISIONS and CHANGELOG. Use branch/PR; no direct main changes, merges, deployments, external spending or irreversible changes without authorization.
 

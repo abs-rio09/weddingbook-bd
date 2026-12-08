@@ -1,6 +1,6 @@
-# Progress — Batch 03
-Batch 01 original 19 files imported in commit a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Revised planning reflects owner direction: standalone worker hiring, guest checkout, individual worker accounts, one admin enough with no hard cap. Batch 01 8/8 revised drafts; Batch 02 9/9 design drafts (PR #1); Batch 03 8/8 data/API/security design drafts. Batch 03 builds on Batch 02 head 593771c7b617f254fb9f709fb950f2decbb28326; review via planning/batch-03. No main branch merge.
+# Progress — Batch 04
+Batch 01 8/8 revised planning drafts (original import a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0); Batch 02 9/9 system design drafts (PR #1); Batch 03 8/8 data/API/security drafts (PR #2); Batch 04 8/8 UI/UX design drafts. Branch planning/batch-04 builds on Batch 03 a435a645ecdaebb8d5f77d6339f9948cd00f86f4. 4 of 8 batches drafted, not 50% of actual software implementation.
 
-Structural verification: 27 business table names match ERD, 66 sequential API IDs, 16 FR + 14 NFR trace entries, eight task entries, required artifact presence and sampled Markdown links. See [validation](docs/data/VALIDATION.md). No actual SQL/RLS/API/sandbox tests or diagram render; no production operations.
+UI design: 27 screen groups, four SVG boards (28 representative frames), bilingual core copy, component states and 14 static contrast checks. See [review](REVIEW.md), [design index](docs/ui/README.md) and [validation](docs/ui/VALIDATION.md). No app code, runtime UI, rendering/accessibility test, actual usability research, production operation or main merge. Proposed design direction pending owner review.
 
-Next: Batch 04 UI/UX design based on guest-first flow and existing contracts, after review. Implementation remains gated on owner-approved planning baseline.
+Next: Batch 05 development automation; resolve contract gaps and prepare reproducible Codex handoff. Owner approval of baseline before coding.

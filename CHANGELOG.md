@@ -12,3 +12,8 @@
 - Designed worker/date transactional exclusivity, guest principal and grant isolation, narrow DB roles/RLS, 66 API operations and sandbox payment reconciliation.
 - Added 16-threat model, acceptance scenarios and full FR/NFR traceability; recorded provisional assumptions and verified structural consistency.
 - Added next UI/UX batch handoff. Planning only; no deployed schema, API, sandbox integration, runtime security tests or live payments.
+
+## Batch 04 — UI/UX design
+- Added role-specific sitemap, 27 screen/route groups, guest/customer/worker/admin journey specifications, component contracts, bilingual copy and responsive/accessibility rules.
+- Added four editable SVG boards (28 representative frames), 14 checked static token contrast pairs, requirement traceability and usability acceptance scenarios.
+- Recorded nine API/operational contract gaps without changing Batch 03 API IDs, and added REVIEW.md plus Batch 05 handoff. Static design only, no running prototype or runtime tests.
