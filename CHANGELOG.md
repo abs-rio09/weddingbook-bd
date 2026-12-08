@@ -27,3 +27,7 @@
 ## Baseline approval — 2026-12-08
 - Owner approved reviewed planning baseline and local-demo defaults; integrated PRs #1–4 in order using merge commits; final approved design SHA 4f85f958f81e869b89f6ffc79c3070a544fc7724, identical tree to reviewed head.
 - Recorded approval, merge evidence, and local-only B06 handoff; aligned review/progress/decision/gate records. No application code, active CI, paid/hosted service, live payment or deployment.
+
+## Repository housekeeping — 2026-12-08
+- Organized README, documentation index, contribution/security guidance, PR and issue templates, and Batch 06 tracker; retained all approved planning files and historical branches.
+- Updated task navigation and local artifact ignores. No application code, active workflow, repository settings, hosted services or deployment. Administration limitations documented in docs/dev/REPOSITORY_MAINTENANCE.md.

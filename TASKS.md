@@ -1,4 +1,6 @@
 # Task backlog
+
+B01–05 are owner-approved local-demo design drafts. The existing status column records design/structural evidence, not implemented or runtime-tested features.
 | ID | Deliverable | Status |
 |---|---|---|
 | B01-01 | Vision | revised draft |
@@ -44,3 +46,13 @@
 | B05-08 | Readiness and release gates | owner-approved for local demo; runtime gate pending |
 
 Evidence: [architecture](docs/architecture/README.md), [data](docs/data/README.md), [UI](docs/ui/README.md), [development readiness](docs/dev/README.md), [review](REVIEW.md), [validation](docs/dev/VALIDATION.md). [Implementation backlog](docs/dev/BACKLOG.md) has 24 pending tasks, eight each B06–08. Planning baseline approved and PRs #1–4 merged; B06 local-only handoff authorized. All implementation tasks remain pending; B07/B08 not authorized. See [approval](docs/dev/BASELINE_APPROVAL.md).
+
+## Implementation tracking
+
+| Batch | Tasks | Status |
+|---|---:|---|
+| B06 | 8 | Authorized local-only, pending — [GitHub tracker](https://github.com/abs-rio09/weddingbook-bd/issues/6) |
+| B07 | 8 | Pending separate authorization |
+| B08 | 8 | Pending separate authorization |
+
+The [implementation backlog](docs/dev/BACKLOG.md) defines dependencies and acceptance. Do not mark items complete without actual evidence.
