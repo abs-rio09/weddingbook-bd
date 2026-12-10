@@ -25,7 +25,7 @@ tables=re.findall(r"^\| ([a-z][a-z_]+) \|",schema,re.M)
 erd={v.lower() for pair in re.findall(r"^\s*([A-Z_]+)\s+[|}o{]+--[|}o{]+\s+([A-Z_]+)\s*:",entities,re.M) for v in pair if v!="AUTH_USERS"}
 assert len(tables)==27 and len(set(tables))==27 and set(tables)==erd
 assert re.findall(r"^\| (API-\d{2}) \|",(root/"docs/data/API.md").read_text(),re.M)==[f"API-{i:02}" for i in range(1,76)]
-assert re.findall(r"^\| B04-\d{2} \|",(root/"docs/STATUS.md").read_text(),re.M)==[f"B04-{i:02}" for i in range(1,9)]
+assert re.findall(r"^\| (B04-\d{2}) \|",(root/"docs/STATUS.md").read_text(),re.M)==[f"B04-{i:02}" for i in range(1,9)]
 assert re.findall(r"^\| (UI-\d{2}) \|",(root/"docs/ui/SITEMAP.md").read_text(),re.M)==[f"UI-{i:02}" for i in range(1,28)]
 import xml.etree.ElementTree as ET
 boards=list((root/"docs/ui/wireframes").glob("*.svg"))
