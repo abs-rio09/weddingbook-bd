@@ -1,5 +1,7 @@
-name: Daily report
+name: Task queue and daily report
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
@@ -9,10 +11,10 @@ permissions:
   pull-requests: read
   actions: read
 concurrency:
-  group: weddingbook-daily-report
+  group: weddingbook-task-state
   cancel-in-progress: false
 jobs:
-  report:
+  sync:
     if: github.repository == 'abs-rio09/weddingbook-bd' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -21,8 +23,12 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Publish daily issue comment
+      - name: Reconcile verified merges and dependencies
         env:
           GH_TOKEN: ${{ github.token }}
-          ENABLED: ${{ vars.AGENT_ENABLED }}
+        run: python3 scripts/agent_queue.py sync
+      - name: Daily report
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/agent_queue.py report
