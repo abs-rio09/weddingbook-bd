@@ -1,0 +1,304 @@
+[
+  {
+    "id": "B06-01",
+    "issue": 12,
+    "title": "Pin stack, create Next.js/TS project and UI shell; scripts, lockfile, minimal active CI",
+    "depends": [],
+    "acceptance": "Versions/peer deps recorded, clean npm ci, lint/typecheck/unit/build, design checker + contract validation, no real secrets",
+    "owner_review": false,
+    "external_gate": false
+  },
+  {
+    "id": "B06-02",
+    "issue": 13,
+    "title": "Local Supabase and ordered schema migrations, narrow runtime roles/grants/RLS, transaction helper contracts",
+    "depends": [
+      "B06-01"
+    ],
+    "acceptance": "27-table schema, migration reset from empty, privilege negatives, actual DB version/role/pooler compatibility; no hosted project",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B06-03",
+    "issue": 14,
+    "title": "Deterministic fictional seed (30 worker profiles) and public catalog projections",
+    "depends": [
+      "B06-02"
+    ],
+    "acceptance": "repeatable seed, city/category/offer eligibility, approved-only projections and no PII (FR-01/02; API-01–04/63)",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B06-04",
+    "issue": 15,
+    "title": "Optional customer auth, worker/admin fixture identity, SSR guards, provider invite/MFA/recovery adapters",
+    "depends": [
+      "B06-02"
+    ],
+    "acceptance": "FR-04/15, API-06–10/70–74, AAL1 admin denied, no role metadata escalation, exact invite binding, single admin works, local-only",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B06-05",
+    "issue": 16,
+    "title": "App guest challenge/outbox/grant, CSRF and rate limiting; local mail capture",
+    "depends": [
+      "B06-02",
+      "B06-04"
+    ],
+    "acceptance": "FR-14, API-11–13/66, no auth.users creation, parallel OTP/scope/resend/expiry tests, no external email",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B06-06",
+    "issue": 17,
+    "title": "Landing, services and worker search/filter UI, responsive design tokens",
+    "depends": [
+      "B06-01",
+      "B06-03"
+    ],
+    "acceptance": "UI-01–03; active categories, stable filters, loading/empty/error, 360px + keyboard",
+    "owner_review": false,
+    "external_gate": false
+  },
+  {
+    "id": "B06-07",
+    "issue": 18,
+    "title": "Worker detail/gallery, available date read and compare UI",
+    "depends": [
+      "B06-03",
+      "B06-06"
+    ],
+    "acceptance": "UI-04/05, API-03–05/63, compare 2–3, safe media, advisory availability; no claim booking works yet",
+    "owner_review": false,
+    "external_gate": false
+  },
+  {
+    "id": "B06-08",
+    "issue": 19,
+    "title": "Core integration, docs, contract/role and accessibility checks",
+    "depends": [
+      "B06-01",
+      "B06-02",
+      "B06-03",
+      "B06-04",
+      "B06-05",
+      "B06-06",
+      "B06-07"
+    ],
+    "acceptance": "source/DB/API smoke, FR/NFR evidence for implemented slices, no unimplemented endpoint fake success, Batch 07 dependency readiness",
+    "owner_review": false,
+    "external_gate": false
+  },
+  {
+    "id": "B07-01",
+    "issue": 20,
+    "title": "Worker/date slots, block/unblock, transactional expiry and race tests",
+    "depends": [
+      "B06-02",
+      "B06-05",
+      "B06-07"
+    ],
+    "acceptance": "API-04/30–32/60–61/68; at most one hold per worker/date, different workers independent, lock order proven",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B07-02",
+    "issue": 21,
+    "title": "Server quote, immutable policy/price snapshot, guest/customer checkout/reservation",
+    "depends": [
+      "B07-01",
+      "B06-04",
+      "B06-05"
+    ],
+    "acceptance": "API-14/15/64; owner XOR, same-city, version/policy, replay safety, one hold, no signup; price exact poisha",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B07-03",
+    "issue": 22,
+    "title": "Payment attempts, fake adapter + sandbox adapter, validation/reconciliation and durable jobs",
+    "depends": [
+      "B07-02"
+    ],
+    "acceptance": "API-19–22,54–56; never trust redirect; validated allocation once, late/mismatch/extra review; fake-only tests, real sandbox smoke separately authorized",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B07-04",
+    "issue": 23,
+    "title": "Guest tracking, result and cancellation; customer booking history/profile",
+    "depends": [
+      "B07-02",
+      "B07-03"
+    ],
+    "acceptance": "API-16–20/24/25/66, UI-07–09/14/15; verify exact grant, pending/review/expiry UX, cancellation step-up",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B07-05",
+    "issue": 24,
+    "title": "Worker profile/submissions, media, calendar, assigned jobs and completion",
+    "depends": [
+      "B07-01",
+      "B07-02",
+      "B06-04"
+    ],
+    "acceptance": "API-26–35; own jobs only, private contact window, approved rates read-only, media quarantine, eligible complete",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B07-06",
+    "issue": 25,
+    "title": "Admin workforce, invite approval and catalog",
+    "depends": [
+      "B06-04",
+      "B06-05",
+      "B07-05"
+    ],
+    "acceptance": "API-36–48/60–62/67/68/75; AAL2, transitions/version/consent, no role picker or admin cap, suspension case",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B07-07",
+    "issue": 26,
+    "title": "Admin bookings/case queues, cancellation, evidence, audit and sensitive reveal",
+    "depends": [
+      "B07-03",
+      "B07-04",
+      "B07-06"
+    ],
+    "acceptance": "API-49–56/59/65/69; no force-paid/reassignment, verified evidence, recent MFA, masked lists",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B07-08",
+    "issue": 27,
+    "title": "Eligible reviews/moderation and end-to-end fake demo checks",
+    "depends": [
+      "B07-04",
+      "B07-05",
+      "B07-07"
+    ],
+    "acceptance": "API-23/57/58/63; unique completed booking review, redaction, guest→payment→worker→review, evidence and no live deployment",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B08-01",
+    "issue": 28,
+    "title": "Full migration/DB/RLS/invariant/parallel transaction regression",
+    "depends": [
+      "B07-08",
+      "B06-08"
+    ],
+    "acceptance": "DB-01–07, AUTH-08, role routine tests; fresh local reset, no bypass, exact command evidence",
+    "owner_review": false,
+    "external_gate": false
+  },
+  {
+    "id": "B08-02",
+    "issue": 29,
+    "title": "Full auth, guest, provider-fake, payment and gap regression",
+    "depends": [
+      "B07-08",
+      "B06-08"
+    ],
+    "acceptance": "AUTH-01–08, PAY-01–08, GAP-01–09; no false confirmation, failure/recovery proven",
+    "owner_review": false,
+    "external_gate": false
+  },
+  {
+    "id": "B08-03",
+    "issue": 30,
+    "title": "Playwright E2E and accessibility, responsive and bilingual copy review",
+    "depends": [
+      "B07-08",
+      "B06-08"
+    ],
+    "acceptance": "E2E-01–03, UX-01–12, 320/360/390/768/1024/1440, screen-reader/keyboard/zoom; actual results",
+    "owner_review": false,
+    "external_gate": false
+  },
+  {
+    "id": "B08-04",
+    "issue": 31,
+    "title": "Security, dependency/secret scan and privacy review",
+    "depends": [
+      "B08-01",
+      "B08-02",
+      "B08-03"
+    ],
+    "acceptance": "T-01–16, SEC-01–04; no unresolved critical/high exploitable defects; document exceptions and fix",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B08-05",
+    "issue": 32,
+    "title": "Performance and load, query plans",
+    "depends": [
+      "B08-01",
+      "B08-03"
+    ],
+    "acceptance": "representative test method and NFR-07 measurements, no unverified scalability claims",
+    "owner_review": false,
+    "external_gate": false
+  },
+  {
+    "id": "B08-06",
+    "issue": 33,
+    "title": "Backup/restore, durable job/reconciliation and ops runbook",
+    "depends": [
+      "B08-01",
+      "B08-02"
+    ],
+    "acceptance": "restore isolated fixture, recover dedupe/slot/keys, test scheduler failure and manual cases",
+    "owner_review": true,
+    "external_gate": false
+  },
+  {
+    "id": "B08-07",
+    "issue": 34,
+    "title": "Owner-authorized real sandbox smoke + preview readiness",
+    "depends": [
+      "B08-01",
+      "B08-02",
+      "B08-03",
+      "B08-04",
+      "B08-05",
+      "B08-06"
+    ],
+    "acceptance": "if credentials/approval absent mark blocked, no fake pass; validated sandbox event paths, no real funds; actual preview separately approved",
+    "owner_review": true,
+    "external_gate": true
+  },
+  {
+    "id": "B08-08",
+    "issue": 35,
+    "title": "Final defect repair, review evidence, demo handoff/release gate",
+    "depends": [
+      "B08-01",
+      "B08-02",
+      "B08-03",
+      "B08-04",
+      "B08-05",
+      "B08-06",
+      "B08-07"
+    ],
+    "acceptance": "green required checks for intended demo, known limitations, owner decision; production separately blocked until full gate",
+    "owner_review": true,
+    "external_gate": false
+  }
+]
