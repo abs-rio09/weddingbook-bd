@@ -15,45 +15,30 @@ jobs:
   mvp:
     name: MVP CI
     runs-on: ubuntu-latest
-    timeout-minutes: 35
-    env:
-      CI: 'true'
-      WB_MAIL_SEND_BUDGET: '0'
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        with:
-          node-version: '24'
-          package-manager-cache: false
       - name: Planning contracts
         run: |
           python3 -m py_compile scripts/agent_queue.py
           python3 scripts/agent_queue.py selftest
           python3 scripts/check_planning.py
-      - name: Require application and lockfile
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Require FastAPI backend and hash-locked dependencies
         run: |
-          test -f package.json && test -f package-lock.json || {
-            echo "::error::Application is not bootstrapped; B06-01 must add package.json and package-lock.json."
+          test -s backend/requirements.txt && test -s backend/requirements-dev.txt || {
+            echo "::error::Backend is not in the repository; push backend/ with requirements.txt and requirements-dev.txt."
             exit 1
           }
-      - name: Install
-        run: npm ci
-      - name: Lint
-        run: npm run lint
-      - name: Typecheck
-        run: npm run typecheck
-      - name: Tests
-        run: npm test
-      - name: Local database regression
-        if: ${{ hashFiles('supabase/migrations/*.sql') != '' }}
-        run: npm run test:db
-      - name: Install local browser
-        if: ${{ hashFiles('playwright.config.*') != '' }}
-        run: npx --no-install playwright install --with-deps chromium
-      - name: Browser regression
-        if: ${{ hashFiles('playwright.config.*') != '' }}
-        run: npm run test:e2e
-      - name: Build
-        run: npm run build
+      - name: Install backend development lock
+        run: |
+          uv venv --python 3.13 "$RUNNER_TEMP/dev"
+          uv pip sync --python "$RUNNER_TEMP/dev/bin/python" --require-hashes backend/requirements-dev.txt
+          uv pip check --python "$RUNNER_TEMP/dev/bin/python"
+      - name: Backend tests
+        run: '"$RUNNER_TEMP/dev/bin/python" -m pytest -q'

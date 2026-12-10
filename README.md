@@ -13,7 +13,7 @@ A wedding and event service booking platform for Bangladesh. Find, compare and h
 
 ## Tech stack
 
-Next.js 16 · TypeScript · Tailwind CSS · Node.js 24 LTS · Supabase
+Backend: Python 3.13 · FastAPI · uv (hash-locked requirements) · pytest. Frontend: to be decided (see docs/DECISIONS.md D-44).
 
 ## Getting started
 
