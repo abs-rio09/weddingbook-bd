@@ -1,0 +1,261 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 21 * * *' # 03:00 Asia/Dhaka
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_LINK_MODE: copy
+  PYTHON_VERSION: '3.13'
+  READY_EXPECTED: ${{ vars.READY_EXPECTED || '503' }}
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  audit:
+    name: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Require hash-locked dependencies and audit both sets
+        shell: bash
+        run: |
+          test -s backend/requirements.txt || { echo "::error::Missing runtime lockfile"; exit 1; }
+          test -s backend/requirements-dev.txt || { echo "::error::Missing development lockfile"; exit 1; }
+          uv python install "$PYTHON_VERSION"
+          result=0
+          uvx --python "$PYTHON_VERSION" pip-audit --strict --require-hashes --disable-pip -r backend/requirements.txt || result=1
+          uvx --python "$PYTHON_VERSION" pip-audit --strict --require-hashes --disable-pip -r backend/requirements-dev.txt || result=1
+          exit "$result"
+
+  runtime-verify:
+    name: runtime-verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Fresh runtime-only installation
+        shell: bash
+        run: |
+          uv venv --python "$PYTHON_VERSION" "$RUNNER_TEMP/runtime"
+          uv pip sync --python "$RUNNER_TEMP/runtime/bin/python" --require-hashes backend/requirements.txt
+          uv pip check --python "$RUNNER_TEMP/runtime/bin/python"
+
+  tests:
+    name: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Install audited development lock
+        shell: bash
+        run: |
+          uv venv --python "$PYTHON_VERSION" "$RUNNER_TEMP/dev"
+          uv pip sync --python "$RUNNER_TEMP/dev/bin/python" --require-hashes backend/requirements-dev.txt
+          uv pip check --python "$RUNNER_TEMP/dev/bin/python"
+      - name: Run all pytest tests with coverage
+        shell: bash
+        run: |
+          mkdir -p reports
+          "$RUNNER_TEMP/dev/bin/python" -m pytest -q \
+            --cov=backend/app --cov-report=term-missing \
+            --cov-report=xml:reports/coverage.xml \
+            --junitxml=reports/pytest.xml
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: backend-test-reports
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 7
+
+  smoke:
+    name: smoke
+    needs: runtime-verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Recreate runtime-only environment
+        shell: bash
+        run: |
+          uv venv --python "$PYTHON_VERSION" "$RUNNER_TEMP/runtime"
+          uv pip sync --python "$RUNNER_TEMP/runtime/bin/python" --require-hashes backend/requirements.txt
+          uv pip check --python "$RUNNER_TEMP/runtime/bin/python"
+      - name: Verify live HTTP endpoints
+        shell: bash
+        run: |
+          case "$READY_EXPECTED" in 200|503) ;; *) echo "::error::READY_EXPECTED must be 200 or 503"; exit 1;; esac
+          log="$RUNNER_TEMP/uvicorn.log"
+          "$RUNNER_TEMP/runtime/bin/python" -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 >"$log" 2>&1 &
+          pid=$!
+          cleanup() {
+            code=$?
+            trap - EXIT
+            kill "$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+            if [ "$code" -ne 0 ]; then
+              echo '--- uvicorn logs (synthetic CI environment; no secrets) ---'
+              cat "$log"
+            fi
+            exit "$code"
+          }
+          trap cleanup EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          export pid
+          timeout 30s bash -c 'until curl --silent --fail --connect-timeout 1 --max-time 1 http://127.0.0.1:8000/health >/dev/null; do
+            kill -0 "$pid" 2>/dev/null || exit 1
+            sleep 1
+          done'
+          health="$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/health)"
+          ready="$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/ready)"
+          printf '/health: %s (expected 200)\n/ready: %s (expected %s)\n' "$health" "$ready" "$READY_EXPECTED"
+          test "$health" = 200
+          test "$ready" = "$READY_EXPECTED"
+
+  frontend:
+    name: frontend
+    needs: [audit, runtime-verify, tests, smoke]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Locked install and vulnerability audit
+        run: |
+          npm ci
+          npm audit --audit-level=low
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: ./node_modules/.bin/next build
+
+  status:
+    name: status
+    if: always()
+    needs: [audit, runtime-verify, tests, smoke, frontend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      report_b64: ${{ steps.report.outputs.report_b64 }}
+    steps:
+      - name: Generate STATUS.md and job summary
+        id: report
+        env:
+          RESULTS_JSON: ${{ toJSON(needs) }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          names = ("audit", "runtime-verify", "tests", "smoke", "frontend")
+          results = json.loads(os.environ["RESULTS_JSON"])
+          date = datetime.now(timezone.utc).isoformat(timespec="seconds")
+          run = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
+          lines = ["# Automated CI status", "", f"Commit: {os.environ['GITHUB_SHA']}", f"Run: {run}", "", "| Check | Last result | UTC date |", "|---|---|---|"]
+          for name in names:
+              result = results.get(name, {}).get("result", "unknown")
+              lines.append(f"| {name} | {result} | {date} |")
+          lines += ["", "Skipped, cancelled and unknown are not passes.", ""]
+          report = "\n".join(lines)
+          Path("STATUS.md").write_text(report, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write(report)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+              handle.write("report_b64=" + base64.b64encode(report.encode()).decode() + "\n")
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: ci-status
+          path: STATUS.md
+          if-no-files-found: error
+          retention-days: 14
+      - name: Fail closed if any required check did not pass
+        if: always()
+        env:
+          RESULTS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          results = json.loads(os.environ["RESULTS_JSON"])
+          expected = ("audit", "runtime-verify", "tests", "smoke", "frontend")
+          failed = [name for name in expected if results.get(name, {}).get("result") != "success"]
+          if failed:
+              raise SystemExit("Not green: " + ", ".join(failed))
+          PY
+
+  publish-status:
+    name: publish-status
+    needs: status
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Publish latest main status on dedicated ci-status branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_BASE64: ${{ needs.status.outputs.report_b64 }}
+        shell: bash
+        run: |
+          test -n "$REPORT_BASE64"
+          repo="repos/$GITHUB_REPOSITORY"
+          if ! gh api "$repo/git/ref/heads/ci-status" >/dev/null 2>&1; then
+            gh api --method POST "$repo/git/refs" -f ref=refs/heads/ci-status -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          args=(-f message="ci: record verification run $GITHUB_RUN_ID" -f branch=ci-status -f content="$REPORT_BASE64")
+          if sha="$(gh api "$repo/contents/STATUS.md?ref=ci-status" --jq .sha 2>/dev/null)"; then
+            args+=(-f sha="$sha")
+          fi
+          gh api --method PUT "$repo/contents/STATUS.md" "${args[@]}" >/dev/null
