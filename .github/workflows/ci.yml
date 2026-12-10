@@ -1,0 +1,59 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mvp:
+    name: MVP CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CI: 'true'
+      WB_MAIL_SEND_BUDGET: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Planning contracts
+        run: |
+          python3 -m py_compile scripts/agent_queue.py
+          python3 scripts/agent_queue.py selftest
+          python3 scripts/check_planning.py
+      - name: Require application and lockfile
+        run: |
+          test -f package.json && test -f package-lock.json || {
+            echo "::error::Application is not bootstrapped; B06-01 must add package.json and package-lock.json."
+            exit 1
+          }
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Tests
+        run: npm test
+      - name: Local database regression
+        if: ${{ hashFiles('supabase/migrations/*.sql') != '' }}
+        run: npm run test:db
+      - name: Install local browser
+        if: ${{ hashFiles('playwright.config.*') != '' }}
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Browser regression
+        if: ${{ hashFiles('playwright.config.*') != '' }}
+        run: npm run test:e2e
+      - name: Build
+        run: npm run build
