@@ -50,5 +50,6 @@ Owner direction and reviewed local-demo defaults approved on 2026-12-08; product
 | D-42 | Open release gate | Synthetic demo policy only; actual merchant, verification delivery, refund/settlement, worker consent, legal/privacy/help, assets and hosted cost approval pending |
 
 | D-43 | Owner-approved local-demo baseline | On 2026-12-08, owner approved reviewed design and proposed local defaults; reviewed head 8e3b9fc14470b2b145f882120609abe6f17beef1, integrated design SHA 4f85f958f81e869b89f6ffc79c3070a544fc7724. Approved B06 local-only handoff, no hosted/paid services, external delivery, live payment or deployment. See docs/dev/BASELINE_APPROVAL.md. Earlier proposed defaults apply for local demo only; open real-policy/provider/compensation inputs stay open. |
+| D-44 | Implemented (B06-01) | Exact pins: Node 24.24.0, npm 11.21.3, Next.js 16.5.1, React 19.3.1, TypeScript 6.0.3 (eslint-config-next 16.5.1 requires TypeScript <6.1, so 7.x not used), ESLint 10.16.0, Tailwind 4.3.5, Vitest 5.1.2, supabase-js 2.120.0, @supabase/ssr 0.12.7, Zod 4.6.7. Fonts use system fallbacks until licensed WOFF2 files are self-hosted. See docs/dev/BATCH_06_VERIFICATION.md. |
 
 Historical Batch 01 snapshot: a9b1c50db35f5bb3ce4f469a34d8729261dbdfe0. Record changes with evidence and affected requirements. D-14 supersedes any earlier maximum-three proposal.
