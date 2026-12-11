@@ -41,7 +41,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
         <nav id="primary-navigation" aria-label={text.navigation}
           className={`${open ? "block" : "hidden"} w-full md:block md:w-auto`}>
           <ul className="flex flex-col gap-2 md:flex-row">
-            {[["/", text.home], ["/#services", text.services], ["/workers", text.workers]].map(([href, label]) => (
+            {[["/", text.home], ["/#services", text.services], ["/workers", text.workers], ["/booking/track", text.track]].map(([href, label]) => (
               <li key={href}>
                 <Link href={href} onClick={() => setOpen(false)}
                   className="inline-flex min-h-11 items-center rounded-sm px-3 hover:text-primary hover:underline">
