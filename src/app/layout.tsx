@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: getMessages("en").shell.about,
 };
 
-async function LocalizedDocument({ children }: LayoutProps<"/">) {
+async function LocalizedDocument({ children }: Pick<LayoutProps<"/">, "children">) {
   const locale = parseLocale((await cookies()).get(LOCALE_COOKIE)?.value);
   const text = getMessages(locale).shell;
   return (
