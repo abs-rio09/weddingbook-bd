@@ -1,30 +1,51 @@
+"use client";
+
 import Link from "next/link";
+import { useRef, useState } from "react";
+import { getMessages, localeCookie, parseLocale, type Locale } from "@/lib/i18n/locale";
 
-const navItems = [
-  { href: "/#services", label: "Services" },
-  { href: "/#workers", label: "Find workers" },
-  { href: "/#track", label: "Track booking" },
-] as const;
-
-export function SiteHeader() {
+export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
+  const text = getMessages(locale).shell;
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <header className="border-b border-border bg-surface">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-3 md:px-8">
-        <Link
-          href="/"
-          className="font-display text-2xl font-semibold text-primary"
-        >
-          WeddingBook BD
+    <header className="border-b border-border bg-surface" lang={locale}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}>
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
+        <Link href="/" className="inline-flex min-h-11 items-center font-display text-2xl font-semibold text-primary">
+          {text.brand}
         </Link>
-        <nav aria-label="Main">
-          <ul className="flex flex-wrap gap-2">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 items-center rounded-sm px-3 text-text hover:text-primary hover:underline"
-                >
-                  {item.label}
+        <div className="flex items-center gap-2">
+          <label className="flex items-center gap-2 text-sm">
+            <span className="sr-only">{text.language}</span>
+            <select value={locale} className="min-h-11 rounded-sm border border-control-border bg-surface px-2"
+              onChange={(event) => {
+                document.cookie = localeCookie(parseLocale(event.target.value), location.protocol === "https:");
+                location.reload();
+              }}>
+              <option value="en" lang="en">{text.english}</option>
+              <option value="bn" lang="bn">{text.bangla}</option>
+            </select>
+          </label>
+          <button ref={toggle} type="button" aria-expanded={open} aria-controls="primary-navigation"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-control-border px-3 md:hidden"
+            onClick={() => setOpen(!open)}>
+            <span aria-hidden="true">☰</span>{open ? text.closeMenu : text.menu}
+          </button>
+        </div>
+        <nav id="primary-navigation" aria-label={text.navigation}
+          className={`${open ? "block" : "hidden"} w-full md:block md:w-auto`}>
+          <ul className="flex flex-col gap-2 md:flex-row">
+            {[["/", text.home], ["/#services", text.services]].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} onClick={() => setOpen(false)}
+                  className="inline-flex min-h-11 items-center rounded-sm px-3 hover:text-primary hover:underline">
+                  {label}
                 </Link>
               </li>
             ))}

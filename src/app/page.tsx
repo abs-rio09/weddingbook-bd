@@ -11,7 +11,7 @@ const services = [
 
 export default function Home() {
   return (
-    <main id="main" className="mx-auto w-full max-w-[1200px] px-4 py-12 md:px-8">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1200px] px-4 py-12 md:px-8">
       <LandingHero />
 
       <section id="services" aria-labelledby="services-title" className="mt-12">

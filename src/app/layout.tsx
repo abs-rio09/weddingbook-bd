@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getMessages, LOCALE_COOKIE, parseLocale } from "@/lib/i18n/locale";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "WeddingBook BD",
-    template: "%s · WeddingBook BD",
+    default: getMessages("en").shell.brand,
+    template: `%s · ${getMessages("en").shell.brand}`,
   },
-  description:
-    "Find, compare and hire individual wedding service professionals in Bangladesh.",
+  description: getMessages("en").shell.about,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Request-time rendering keeps the first HTML language and shell consistent.
+  const locale = parseLocale((await cookies()).get(LOCALE_COOKIE)?.value);
+  const text = getMessages(locale).shell;
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang={locale} className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2"
-        >
-          Skip to content
+        <a href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2">
+          {text.skip}
         </a>
-        <SiteHeader />
+        <SiteHeader locale={locale} />
         {children}
-        <SiteFooter />
+        <SiteFooter locale={locale} />
       </body>
     </html>
   );
