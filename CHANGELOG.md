@@ -51,3 +51,9 @@
 - Added triggers: booking owner/worker/date/quote immutability and no terminal resurrection, validated payment never regresses, append-only audit/payment evidence.
 - RLS enabled and forced on all 27 tables with no policies (deny by default); no grants to anon/authenticated/service_role or runtime roles; NOLOGIN runtime roles app_read/app_mutate/app_payment/app_delivery/app_operator and routine owner.
 - Added `advance_minor` integer-poisha helper and pgTAP suites (43 tests); scripts `db:start`, `db:stop`, `db:reset:local`, `test:db` (guarded against hosted targets).
+
+## B06-03 — Demo catalogue and public catalogue API — 2026-12-11
+- Added deterministic fictional seed (`supabase/seed.sql`): 4 active + 1 inactive city, 6 active + 1 inactive category, 30 demo workers (26 published; pending, draft, suspended profile and suspended account hidden), offers, blocked dates, `.invalid` emails only.
+- Added migration 000700: SECURITY DEFINER routines in `app_api` owned by `wb_routine_owner` for API-01/02/03/04/63, SELECT-only RLS policies and column grants for public fields, EXECUTE for `app_read` only. Filter-bound cursor, deterministic sorts, advisory availability.
+- Added shared zod contracts (`src/lib/types/catalog.ts`), seed-generated frontend mocks (`src/lib/mocks/catalog.ts`), server repository with input validation and fail-closed output parsing, and `/api/v1` route handlers (503 when the DB is not configured).
+- pgTAP now 70 tests; Vitest 70 tests.

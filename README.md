@@ -15,7 +15,8 @@ A wedding and event service booking platform for Bangladesh. Find, compare and h
 |---|---|
 | App shell (Next.js, TypeScript, Tailwind) | Done |
 | Local database schema, roles and row-level security | Done |
-| Demo worker catalogue, sign-in, guest verification | Planned |
+| Demo worker catalogue (30 fictional workers) and public catalogue API | Done |
+| Sign-in and guest verification | Planned |
 | Search, worker profiles and compare | Planned |
 | Booking calendar and sandbox payment | Planned |
 
@@ -50,11 +51,11 @@ Local database (needs Docker; uses the pinned Supabase CLI, local only):
 ```bash
 npm run db:start        # start local Postgres
 npm run db:reset:local  # rebuild from supabase/migrations
-npm run test:db         # start, reset and run pgTAP tests
+npm run test:db         # start, reset (with demo seed) and run pgTAP tests
 npm run db:stop
 ```
 
-The app shell does not need the database or any environment variables yet. See `.env.example` for the local variable names.
+`db:reset:local` loads `supabase/seed.sql`: 30 fictional demo workers, no real people. The catalogue API (`/api/v1/services`, `/api/v1/workers`, …) reads through `WB_DB_READ_URL` and answers 503 when it is not set; the rest of the app needs no environment variables. See `.env.example`.
 
 ## Documentation
 

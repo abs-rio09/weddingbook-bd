@@ -7,18 +7,18 @@ select plan(26);
 
 -- Fictional fixtures (example.invalid style, no real data).
 insert into app_private.cities (id, slug, name_en) values
-  ('00000000-0000-4000-8000-000000000001', 'dhaka', 'Dhaka');
+  ('00000000-0000-4000-8000-000000000001', 'test-city', 'Test City');
 insert into app_private.service_categories (id, slug, name_en) values
-  ('00000000-0000-4000-8000-000000000002', 'photography', 'Photography');
+  ('00000000-0000-4000-8000-000000000002', 'test-photography', 'Test Photography');
 insert into app_private.accounts (id, role, status) values
   ('00000000-0000-4000-8000-000000000010', 'worker', 'invited'),
   ('00000000-0000-4000-8000-000000000011', 'worker', 'invited'),
   ('00000000-0000-4000-8000-000000000012', 'customer', 'invited');
 insert into app_private.worker_profiles (id, account_id, city_id, slug, display_name) values
   ('00000000-0000-4000-8000-000000000020', '00000000-0000-4000-8000-000000000010',
-   '00000000-0000-4000-8000-000000000001', 'demo-photographer-a', 'Demo Photographer A'),
+   '00000000-0000-4000-8000-000000000001', 'test-photographer-a', 'Demo Photographer A'),
   ('00000000-0000-4000-8000-000000000021', '00000000-0000-4000-8000-000000000011',
-   '00000000-0000-4000-8000-000000000001', 'demo-photographer-b', 'Demo Photographer B');
+   '00000000-0000-4000-8000-000000000001', 'test-photographer-b', 'Demo Photographer B');
 insert into app_private.worker_categories (worker_id, category_id) values
   ('00000000-0000-4000-8000-000000000020', '00000000-0000-4000-8000-000000000002'),
   ('00000000-0000-4000-8000-000000000021', '00000000-0000-4000-8000-000000000002');

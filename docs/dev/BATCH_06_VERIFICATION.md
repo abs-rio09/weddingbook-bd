@@ -68,3 +68,24 @@ pgTAP covers: 27 tables by name, RLS enabled+forced, zero policies, no schema us
 - Narrow routines, per-routine RLS policies and concurrency/lock-order tests: B06-03+ and B07-01.
 - Pooler, TLS and hosted role compatibility: not verified (no hosted project, not authorized).
 - GitHub Actions result: see PR checks.
+
+## B06-03 — Fictional seed and public catalogue projections
+
+- Branch: `agent/B06-03`. Starting SHA: `e1d5d95` (main after #43). Added `pg` 8.23.1 / `@types/pg` 8.23.1 (exact).
+- Seed: 30 workers (26 published), 5 cities (1 inactive), 7 categories (1 inactive), 63 offers (1 inactive), 10 blocked dates. Fictional names with placeholder surnames, `workerNN@example.invalid`, `is_demo = true`.
+
+### Local results (2026-12-11)
+| Command | Result |
+|---|---|
+| `npm run test:db` (reset with seed + pgTAP) | pass, 3 files / 70 tests |
+| `npm run lint`, `typecheck` | pass |
+| `npm test` (Vitest) | pass, 7 files / 70 tests |
+| `npm run build` | pass; 5 dynamic `/api/v1` routes |
+| `next start` + curl against local DB | API-01/02/03/04/63 return 200 with contract shapes; unknown param, limit 51, garbage cursor → 400; pending worker → 404; no `WB_DB_READ_URL` → 503 |
+
+pgTAP B06-03 checks: deterministic IDs and `.invalid` emails; EXECUTE only for app_read (not anon, not internal helpers); all app_api routines owned by wb_routine_owner; app_read cannot read tables; inactive city/category/offer hidden; exactly 26 published workers; WorkerCard/WorkerPublic key allowlists; city/date filters; price_asc order; two pages cover all workers; cursor bound to filters; 90-day availability cap.
+
+### Not run / not applicable
+- The curl check connected as `postgres` (routines are SECURITY DEFINER so results are the same); an `app_read` login is environment-provisioned and was not created.
+- No images seeded and no URL signer yet (B07-05); ratings are null until reviews exist.
+- Catalogue UI pages are on the frontend track, not in this PR.
