@@ -63,3 +63,9 @@
 - Seed fixtures: one admin, one customer, one outstanding worker invite (fictional, local only).
 - Server: actor resolution from verified JWT claims + live DB role, deny-by-default `authorize` (admin always needs AAL2), Origin-based CSRF check, Supabase Auth adapter, `src/proxy.ts` session refresh, routes API-06..10 and API-70..74 under `/api/v1/auth`.
 - Local Supabase config enables TOTP MFA. pgTAP 92 tests; Vitest 183 tests; end-to-end run against local Supabase Auth.
+
+## B06-05 — Guest verification, CSRF and rate limits — 2026-12-11
+- Migration 000900: `wb_guest_owner` and `wb_delivery_owner` (NOLOGIN, NOBYPASSRLS, column grants, no DELETE policies). Routines `guest_start_challenge`, `guest_verify_challenge`, `guest_logout` (app_mutate), `guest_session` (app_read), `outbox_claim` / `outbox_complete` (app_delivery). Durable cooldown, hourly and IP budgets under advisory locks; resend expires the previous challenge; failed attempts always commit; track mismatch returns a same-shape decoy that is never delivered; step-up derives booking and destination from the live grant.
+- Server `src/server/guest/`: key loading (distinct 256-bit keys, versioned AES-256-GCM keyset), email normalization, 8-digit codes, opaque 256-bit tokens stored as digests, session-bound CSRF tokens. Routes API-11/12/13/66 under `/api/v1/guest`. `src/proxy.ts` sets the `__Host-wb_pre` pre-session; verify rotates it.
+- Local mail capture `scripts/mail-capture.mjs` (`npm run mail:capture`), refuses outside local/test capture mode, never sends email.
+- pgTAP 121 tests; Vitest 198 tests; end-to-end run against local DB.
