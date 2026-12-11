@@ -10,9 +10,8 @@ test("search → profile → mock booking → tracking", async ({ page }) => {
   await page.getByRole("link", { name: /View profile.*Ayaan Demo/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ayaan Demo");
   await page.getByRole("link", { name: /Start booking.*Basic package/ }).click();
-  // Wait for the client step form to hydrate before interacting.
-  await expect(page.getByRole("heading", { name: "Date and service" })).toBeVisible();
-  await page.waitForLoadState("networkidle");
+  // Submit stays disabled until the client form has hydrated.
+  await expect(page.getByRole("button", { name: "Continue" })).toBeEnabled();
 
   await page.getByLabel("Event date").selectOption("2027-01-15");
   await page.getByRole("button", { name: "Continue" }).click();
@@ -27,8 +26,7 @@ test("search → profile → mock booking → tracking", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("WB-DEMO-BD58");
 
   await page.getByRole("link", { name: "Track a booking" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Track a booking" })).toBeVisible();
-  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("button", { name: "Send code" })).toBeEnabled();
   await page.getByLabel("Booking reference").fill("WB-DEMO-BD58");
   await page.getByLabel("Email used for booking").fill("guest@example.test");
   await page.getByRole("button", { name: "Send code" }).click();
