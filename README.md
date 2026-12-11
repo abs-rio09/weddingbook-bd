@@ -9,7 +9,17 @@ A wedding and event service booking platform for Bangladesh. Find, compare and h
 - Manage worker profiles, schedules and assigned jobs.
 - Manage bookings, workforce and payments through an admin workspace.
 
-**Status:** In development. The app shell runs locally; worker search, booking, accounts and payment are planned and not yet available.
+**Status:** In development. Worker search, booking, accounts and payment are planned and not yet available.
+
+| Milestone | State |
+|---|---|
+| App shell (Next.js, TypeScript, Tailwind) | Done |
+| Local database schema, roles and row-level security | Done |
+| Demo worker catalogue, sign-in, guest verification | Planned |
+| Search, worker profiles and compare | Planned |
+| Booking calendar and sandbox payment | Planned |
+
+Detailed task status: [docs/STATUS.md](docs/STATUS.md).
 
 ## Tech stack
 
@@ -35,7 +45,16 @@ npm test
 npm run build
 ```
 
-Local Supabase setup and environment variables (`.env.example`) arrive with the database work and are not required for the app shell yet.
+Local database (needs Docker; uses the pinned Supabase CLI, local only):
+
+```bash
+npm run db:start        # start local Postgres
+npm run db:reset:local  # rebuild from supabase/migrations
+npm run test:db         # start, reset and run pgTAP tests
+npm run db:stop
+```
+
+The app shell does not need the database or any environment variables yet. See `.env.example` for the local variable names.
 
 ## Documentation
 

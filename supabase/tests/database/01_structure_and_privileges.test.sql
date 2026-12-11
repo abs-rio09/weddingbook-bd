@@ -1,0 +1,95 @@
+-- Schema shape and deny-by-default privileges (ACCESS.md policy tests).
+begin;
+create extension if not exists pgtap with schema extensions;
+set local search_path = extensions, public;
+
+select plan(17);
+
+select is(
+  (select count(*)::int from pg_tables where schemaname = 'app_private'),
+  27, 'app_private holds exactly the 27 designed tables'
+);
+
+select tables_are('app_private', array[
+  'accounts', 'customer_profiles', 'cities', 'service_categories', 'worker_profiles',
+  'worker_private', 'profile_submissions', 'worker_categories', 'service_offers',
+  'worker_media', 'policy_versions', 'guest_principals', 'guest_challenges', 'guest_grants',
+  'bookings', 'booking_contacts', 'worker_day_slots', 'idempotency_requests',
+  'payment_attempts', 'payment_events', 'payment_allocations', 'payment_refunds',
+  'reconciliation_cases', 'cancellation_requests', 'reviews', 'audit_events',
+  'notification_outbox'
+], 'table names match docs/data/SCHEMA.md');
+
+select is(
+  (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'app_private' and c.relkind = 'r' and not (c.relrowsecurity and c.relforcerowsecurity)),
+  0, 'every app_private table has RLS enabled and forced'
+);
+
+select is(
+  (select count(*)::int from pg_policies where schemaname = 'app_private'),
+  0, 'no RLS policies yet: deny by default until narrow routines exist'
+);
+
+-- Data API roles cannot even reach the schemas.
+select ok(not has_schema_privilege('anon', 'app_private', 'usage'), 'anon has no usage on app_private');
+select ok(not has_schema_privilege('authenticated', 'app_private', 'usage'), 'authenticated has no usage on app_private');
+select ok(not has_schema_privilege('service_role', 'app_private', 'usage'), 'service_role has no usage on app_private');
+select ok(not has_schema_privilege('anon', 'app_api', 'usage'), 'anon has no usage on app_api');
+select ok(not has_schema_privilege('authenticated', 'app_api', 'usage'), 'authenticated has no usage on app_api');
+
+-- No table grant to any API or runtime role.
+select is(
+  (select count(*)::int from information_schema.role_table_grants
+   where table_schema = 'app_private'
+     and grantee in ('PUBLIC', 'anon', 'authenticated', 'service_role',
+                     'app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner')),
+  0, 'no table privileges for API, runtime or routine-owner roles'
+);
+
+-- No function executable by PUBLIC or API roles.
+select is(
+  (select count(*)::int from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname in ('app_private', 'app_api')
+     and (has_function_privilege('anon', p.oid, 'execute')
+       or has_function_privilege('authenticated', p.oid, 'execute')
+       or has_function_privilege('service_role', p.oid, 'execute'))),
+  0, 'no app function executable by anon, authenticated or service_role'
+);
+
+-- Every app function pins search_path.
+select is(
+  (select count(*)::int from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname in ('app_private', 'app_api')
+     and not coalesce(p.proconfig @> array['search_path=""'], false)),
+  0, 'every app function sets an empty search_path'
+);
+
+-- Runtime roles exist, cannot log in and cannot bypass RLS.
+select is(
+  (select count(*)::int from pg_roles
+   where rolname in ('app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner')
+     and not rolcanlogin and not rolsuper and not rolbypassrls and not rolcreaterole),
+  6, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
+);
+
+-- Exposed API schemas are untouched (business data never in public).
+select is(
+  (select count(*)::int from pg_tables where schemaname = 'public'),
+  0, 'public schema holds no tables'
+);
+
+set local role anon;
+select throws_ok('select 1 from app_private.bookings', '42501', null, 'anon cannot read bookings');
+reset role;
+
+set local role authenticated;
+select throws_ok('select 1 from app_private.accounts', '42501', null, 'authenticated cannot read accounts');
+reset role;
+
+set local role service_role;
+select throws_ok('select 1 from app_private.payment_attempts', '42501', null, 'service_role cannot read payment attempts');
+reset role;
+
+select * from finish();
+rollback;
