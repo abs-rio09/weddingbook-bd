@@ -37,3 +37,10 @@
 - Updated documentation links, agent entry point and planning checker. No change to approved product, API, schema, UI design, execution scope, application code or remote settings.
 
 - Consolidation source checks: 285 local links across 68 Markdown files resolved; 41 planning task IDs, 30 requirement IDs, 75 API operations, 810 OpenAPI references, 27 matching schema/ERD names and 24 pending implementation tasks retained. Python checker updated but not executed; no runtime tests.
+
+## B06-01 — Project bootstrap — 2026-12-11
+- Added Next.js 16.5.1 + React 19.3.1 + TypeScript 6.0.3 app (App Router, `src/`), Tailwind CSS 4.3.5 and exact-pinned `package-lock.json`; Node 24.24.0 / npm 11.21.3.
+- Added public UI shell (header, footer, skip link, landing placeholder) using DESIGN_SYSTEM tokens; no fake booking or worker data.
+- Added Supabase browser/server client helpers (publishable key only, no service role) and fail-closed env validation rejecting production/live payment.
+- Added Vitest unit tests (token contrast design check, env validation) and OpenAPI structural contract test; scripts `lint`, `typecheck`, `test`, `test:unit`, `test:contract`, `build`.
+- Existing MVP CI workflow now has an app to run against. No database, hosted service or deployment.

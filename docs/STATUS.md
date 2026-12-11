@@ -1,11 +1,11 @@
 # Project status and task register
 
-## Progress — approved planning baseline / Batch 06 pending
+## Progress — Batch 06 in progress (B06-01 bootstrap)
 Batches 01–05: all 41 planning deliverables drafted and approved for local demo. PRs #1–4 merged sequentially into main, final design SHA `4f85f958f81e869b89f6ffc79c3070a544fc7724`, tree identical to reviewed Batch 05 head. [Approval record](dev/BASELINE_APPROVAL.md). Five of eight batches approved at planning level; actual software implementation not started.
 
-27 logical app tables, 75 API operation designs, 27 route groups, 28 static wireframe frames, 24 pending implementation tasks. Batch 05 structural evidence remains in [validation](dev/VALIDATION.md), not runtime test evidence. No installed app, lockfile, local DB, active workflow, hosted services or deployment.
+27 logical app tables, 75 API operation designs, 27 route groups, 28 static wireframe frames, 24 pending implementation tasks. Batch 05 structural evidence remains in [validation](dev/VALIDATION.md), not runtime test evidence. No local DB, hosted services or deployment yet.
 
-Next: [Batch 06 local-only Codex handoff](dev/BATCH_06_HANDOFF.md), B06-01–08 pending execution. Verify actual Codex runner/repo, registry and local Docker/Supabase; pin exact versions and report actual checks. B07/B08, external delivery, paid/hosted resources, live payments and deployment not authorized. 
+B06-01 (Next.js/TS bootstrap, UI shell, scripts, lockfile, active MVP CI) implemented on branch agent/B06-01; evidence in [B06 verification](dev/BATCH_06_VERIFICATION.md). Next: B06-02 local Supabase schema per [Batch 06 handoff](dev/BATCH_06_HANDOFF.md). Verify actual Codex runner/repo, registry and local Docker/Supabase; pin exact versions and report actual checks. B07/B08, external delivery, paid/hosted resources, live payments and deployment not authorized. 
 
 
 
