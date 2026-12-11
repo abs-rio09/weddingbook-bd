@@ -33,7 +33,7 @@ export function isCalendarDate(value: string): boolean {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-export function readSearch(query: URLSearchParams, categories: readonly string[]):
+export function readSearch(query: URLSearchParams, categories: readonly string[], cities: readonly string[] = ["dhaka", "chattogram"]):
   { ok: true; filters: SearchFilters } | { ok: false; errors: Errors } {
   const errors: Errors = {};
   const read = (key: Field) => {
@@ -41,7 +41,7 @@ export function readSearch(query: URLSearchParams, categories: readonly string[]
     return (query.get(key) ?? "").trim();
   };
   const city = read("city");
-  if (city && city !== "dhaka" && city !== "chattogram") errors.city = "invalid";
+  if (city && !cities.includes(city)) errors.city = "invalid";
   const category = read("category");
   if (category && !categories.includes(category)) errors.category = "invalid";
   const date = read("date");
