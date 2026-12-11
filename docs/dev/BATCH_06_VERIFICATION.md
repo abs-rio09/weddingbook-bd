@@ -89,3 +89,25 @@ pgTAP B06-03 checks: deterministic IDs and `.invalid` emails; EXECUTE only for a
 - The curl check connected as `postgres` (routines are SECURITY DEFINER so results are the same); an `app_read` login is environment-provisioned and was not created.
 - No images seeded and no URL signer yet (B07-05); ratings are null until reviews exist.
 - Catalogue UI pages are on the frontend track, not in this PR.
+
+## B06-04 — Account auth, role guards, invites, staff MFA
+
+- Branch: `agent/B06-04`. Starting SHA: `aaa4f3c` (main after #64).
+- Local stack: `supabase start` (DB, Auth v2.199.0, PostgREST, Kong; other services excluded), TOTP enabled in `supabase/config.jsonc`.
+
+### Local results (2026-12-11)
+| Command | Result |
+|---|---|
+| `npm run test:db` | pass, 4 files / 92 tests |
+| `npm test` | pass, 15 files / 183 tests (19 auth unit tests) |
+| `npm run lint`, `typecheck`, `build` | pass; 10 auth routes + proxy |
+| End-to-end against local Supabase Auth + DB (`next start`, app_read/app_mutate given local-only logins for the run) | pass, see below |
+
+End-to-end run: signup → 202 (also 202 for an existing email); wrong password → 401; login → 200 customer, created via `register_customer`; customer on `/auth/mfa` → 403; logout → 204, then 401; invite accept with wrong token → 400, with fixture token → 200 worker; worker login → 200; MFA status → `enroll`; enroll → factor + secret; wrong TOTP → 400; correct TOTP → 200 `aal2`; status → `none`. POST without trusted Origin → 403 `CSRF_INVALID`; no auth env → 503.
+
+pgTAP B06-04 checks: EXECUTE boundaries (app_read / app_mutate / anon / authenticated), DB-only role resolution, customer registration idempotent and never changes an existing role, blank name rejected, routine owner cannot insert an admin (RLS 42501), role update blocked, sole admin cannot be suspended but can once a second admin exists, invite wrong nonce / already-bound identity / reuse rejected, exact account bound, audit rows written.
+
+### Not run / not applicable
+- Admin login with MFA end-to-end: admin fixture has no password (operator provisioning); covered by unit tests and DB tests.
+- Reset-complete (API-10) end-to-end needs the recovery email link (mail capture excluded in this run); unit-tested only.
+- Hosted Supabase Auth settings (email confirmation, TOTP, redirect allow-list) not verified; no hosted project.

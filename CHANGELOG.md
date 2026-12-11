@@ -57,3 +57,9 @@
 - Added migration 000700: SECURITY DEFINER routines in `app_api` owned by `wb_routine_owner` for API-01/02/03/04/63, SELECT-only RLS policies and column grants for public fields, EXECUTE for `app_read` only. Filter-bound cursor, deterministic sorts, advisory availability.
 - Added shared zod contracts (`src/lib/types/catalog.ts`), seed-generated frontend mocks (`src/lib/mocks/catalog.ts`), server repository with input validation and fail-closed output parsing, and `/api/v1` route handlers (503 when the DB is not configured).
 - pgTAP now 70 tests; Vitest 70 tests.
+
+## B06-04 — Account auth and role guards — 2026-12-11
+- Migration 000800: `wb_identity_owner` routine owner; `resolve_actor` (app_read), `register_customer` and `accept_worker_invite` (app_mutate) with narrow column grants and policies (self-registration can only create an active customer; invite acceptance only invited worker -> active worker). Account trigger: role immutable, bound identity cannot be replaced, last active admin cannot be deactivated (advisory-lock serialized).
+- Seed fixtures: one admin, one customer, one outstanding worker invite (fictional, local only).
+- Server: actor resolution from verified JWT claims + live DB role, deny-by-default `authorize` (admin always needs AAL2), Origin-based CSRF check, Supabase Auth adapter, `src/proxy.ts` session refresh, routes API-06..10 and API-70..74 under `/api/v1/auth`.
+- Local Supabase config enables TOTP MFA. pgTAP 92 tests; Vitest 183 tests; end-to-end run against local Supabase Auth.

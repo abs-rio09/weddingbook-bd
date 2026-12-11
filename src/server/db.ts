@@ -3,16 +3,25 @@ import { Pool } from "pg";
 import type { SqlExecutor } from "@/server/catalog/repository";
 
 /**
- * Read-only pool for the app_read role (WB_DB_READ_URL, docs/dev/ENVIRONMENT.md).
- * Returns null when not configured so routes can answer 503 instead of crashing.
+ * Pools for the narrow runtime roles (docs/dev/ENVIRONMENT.md).
+ * Each returns null when not configured so routes can answer 503 instead of crashing.
  */
-let readPool: Pool | null | undefined;
+const pools = new Map<string, Pool | null>();
+
+function executorFor(variable: "WB_DB_READ_URL" | "WB_DB_MUTATE_URL"): SqlExecutor | null {
+  if (!pools.has(variable)) {
+    const url = process.env[variable];
+    pools.set(variable, url ? new Pool({ connectionString: url, max: 5, statement_timeout: 5000 }) : null);
+  }
+  const pool = pools.get(variable);
+  return pool ? (text, values) => pool.query(text, values) : null;
+}
 
 export function getReadExecutor(): SqlExecutor | null {
-  if (readPool === undefined) {
-    const url = process.env.WB_DB_READ_URL;
-    readPool = url ? new Pool({ connectionString: url, max: 5, statement_timeout: 5000 }) : null;
-  }
-  const pool = readPool;
-  return pool ? (text, values) => pool.query(text, values) : null;
+  return executorFor("WB_DB_READ_URL");
+}
+
+/** app_mutate role (WB_DB_MUTATE_URL): narrow write routines only. */
+export function getMutateExecutor(): SqlExecutor | null {
+  return executorFor("WB_DB_MUTATE_URL");
 }
