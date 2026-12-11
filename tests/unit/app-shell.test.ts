@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getMessages, localeCookie, parseLocale } from "@/lib/i18n/locale";
-import Home from "@/app/page";
+import { HomeView } from "@/components/home/home-view";
+import { mockServices, mockWorkersPage } from "@/lib/mocks/catalog";
 
 describe("locale preference", () => {
   it.each([undefined, null, "fr", "BN", "bn; Path=/evil", {}, 1])("falls back for %j", (value) => {
@@ -38,7 +39,7 @@ describe("translated app shell", () => {
     expect(footer).toContain(text.preview);
   });
   it("keeps a focusable skip target and real service anchor", () => {
-    const html = renderToStaticMarkup(createElement(Home));
+    const html = renderToStaticMarkup(createElement(HomeView, { locale: "en", services: mockServices, workers: mockWorkersPage.items }));
     expect(html).toContain('id="main" tabindex="-1"');
     expect(html).toContain('id="services"');
   });
