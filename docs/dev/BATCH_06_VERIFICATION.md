@@ -38,3 +38,33 @@ Tests: design-token contrast checker (14 documented pairs recomputed and matched
 - `test:db`, `test:integration`, `test:e2e`, `scan:secrets`: not defined yet (B06-02+). CI skips DB and browser steps until `supabase/migrations` and `playwright.config.*` exist.
 - No Supabase project, Docker DB, hosted service, external email or deployment used. `.env.example` holds local placeholders only.
 - GitHub Actions result: see the PR checks (not claimed here).
+
+## B06-02 — Local Supabase, migrations, roles, RLS
+
+- Branch: `agent/B06-02`. Starting SHA: `93bcfa4` (main after #42).
+- Tools: Supabase CLI 3.6.0 (npm, exact pin), Docker 29.9.3, local PostgreSQL **17.12** (`select version()`), pgTAP 1.3.3, pg_prove image 3.36.
+- Config: `supabase/config.jsonc` from `supabase init`, `api.auto_expose_new_tables: false`.
+
+### Migrations (applied in order from empty by `supabase db reset --local`)
+| File | Content |
+|---|---|
+| 000100_schemas_and_roles | app_private, app_api; revoke + default-privilege revokes; NOLOGIN runtime roles |
+| 000200_types_and_helpers | 20 enums, `touch_updated_at`, `reject_mutation`, `advance_minor` |
+| 000300_identity_catalog | 11 identity/catalog tables |
+| 000400_guest_and_booking | 7 guest and booking/slot tables, booking immutability trigger function |
+| 000500_payment_operations | 9 payment/operations tables, payment guard function |
+| 000600_triggers_rls_grants | triggers, RLS enable+force on all tables, privilege sweep |
+
+### Local results (2026-12-11)
+| Command | Result |
+|---|---|
+| `npm run test:db` (start, reset from empty, pgTAP) | pass, 2 files / 43 tests |
+| `SUPABASE_DB_URL=x npm run db:reset:local` | refused, exit 2 (hosted guard) |
+| `npm run lint`, `typecheck`, `test` | pass |
+
+pgTAP covers: 27 tables by name, RLS enabled+forced, zero policies, no schema usage/table/function privilege for anon/authenticated/service_role/runtime roles, empty search_path on all functions, NOLOGIN/NOBYPASSRLS runtime roles, direct reads denied (42501) as anon/authenticated/service_role; owner XOR, money sum, offer-worker FK, one booking per guest, booking immutability, slot shape and one row per worker/date, cross-worker slot FK, guest grant scope/owner, one unresolved payment attempt, validated evidence and no regression, append-only events/audit, null-safe open case, audit actor shape, advance rounding and bigint overflow.
+
+### Not run / not applicable
+- Narrow routines, per-routine RLS policies and concurrency/lock-order tests: B06-03+ and B07-01.
+- Pooler, TLS and hosted role compatibility: not verified (no hosted project, not authorized).
+- GitHub Actions result: see PR checks.

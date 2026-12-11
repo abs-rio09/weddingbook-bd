@@ -44,3 +44,10 @@
 - Added Supabase browser/server client helpers (publishable key only, no service role) and fail-closed env validation rejecting production/live payment.
 - Added Vitest unit tests (token contrast design check, env validation) and OpenAPI structural contract test; scripts `lint`, `typecheck`, `test`, `test:unit`, `test:contract`, `build`.
 - Existing MVP CI workflow now has an app to run against. No database, hosted service or deployment.
+
+## B06-02 — Local database schema — 2026-12-11
+- Added Supabase CLI 3.6.0 (exact pin) local config with Data API auto-expose off.
+- Added six ordered migrations: private `app_private`/`app_api` schemas, 27 tables from docs/data/SCHEMA.md, enums, indexes, owner/actor XOR, slot shape, money, payment uniqueness and null-safe open-case constraints.
+- Added triggers: booking owner/worker/date/quote immutability and no terminal resurrection, validated payment never regresses, append-only audit/payment evidence.
+- RLS enabled and forced on all 27 tables with no policies (deny by default); no grants to anon/authenticated/service_role or runtime roles; NOLOGIN runtime roles app_read/app_mutate/app_payment/app_delivery/app_operator and routine owner.
+- Added `advance_minor` integer-poisha helper and pgTAP suites (43 tests); scripts `db:start`, `db:stop`, `db:reset:local`, `test:db` (guarded against hosted targets).
