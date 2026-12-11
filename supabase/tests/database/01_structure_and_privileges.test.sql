@@ -32,8 +32,16 @@ select is(
      and not (roles = '{wb_routine_owner}' and cmd = 'SELECT')
      and not (roles = '{wb_identity_owner}'
               and tablename in ('accounts', 'customer_profiles', 'audit_events')
-              and cmd in ('SELECT', 'INSERT', 'UPDATE'))),
-  0, 'policies only for routine owners: catalog read, identity account/profile/audit writes'
+              and cmd in ('SELECT', 'INSERT', 'UPDATE'))
+     and not (roles = '{wb_guest_owner}'
+              and (tablename in ('guest_challenges', 'guest_principals', 'guest_grants')
+                     and cmd in ('SELECT', 'INSERT', 'UPDATE')
+                   or tablename = 'notification_outbox' and cmd = 'INSERT'
+                   or tablename = 'bookings' and cmd = 'SELECT'))
+     and not (roles = '{wb_delivery_owner}'
+              and tablename in ('notification_outbox', 'guest_challenges')
+              and cmd in ('SELECT', 'UPDATE'))),
+  0, 'policies only for routine owners: catalog read, identity, guest and delivery writes (never DELETE)'
 );
 
 -- Data API roles cannot even reach the schemas.
@@ -48,7 +56,8 @@ select is(
   (select count(*)::int from information_schema.role_table_grants
    where table_schema = 'app_private'
      and grantee in ('PUBLIC', 'anon', 'authenticated', 'service_role',
-                     'app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner', 'wb_identity_owner')),
+                     'app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner', 'wb_identity_owner',
+                     'wb_guest_owner', 'wb_delivery_owner')),
   0, 'no table privileges for API, runtime or routine-owner roles'
 );
 
@@ -74,9 +83,9 @@ select is(
 select is(
   (select count(*)::int from pg_roles
    where rolname in ('app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator',
-                     'wb_routine_owner', 'wb_identity_owner')
+                     'wb_routine_owner', 'wb_identity_owner', 'wb_guest_owner', 'wb_delivery_owner')
      and not rolcanlogin and not rolsuper and not rolbypassrls and not rolcreaterole),
-  7, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
+  9, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
 );
 
 -- Exposed API schemas are untouched (business data never in public).
