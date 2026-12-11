@@ -119,3 +119,26 @@ values (pg_temp.sid('offer', 19), pg_temp.sid('worker', 1), pg_temp.sid('cat', 1
 insert into app_private.worker_day_slots (worker_id, event_date, kind, private_reason)
 select pg_temp.sid('worker', n), date '2027-01-15' + n, 'blocked', 'demo block'
 from generate_series(1, 10) as n;
+
+-- B06-04 · Fixture identities (fictional, local only).
+-- One admin is enough (no cap); one customer; one outstanding worker invite.
+insert into auth.users (id, instance_id, aud, role, email, email_confirmed_at, created_at, updated_at,
+                        raw_app_meta_data, raw_user_meta_data)
+values
+  (pg_temp.sid('user', 101), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+   'admin@example.invalid', '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z',
+   '{"provider":"email","providers":["email"]}', '{}'),
+  (pg_temp.sid('user', 102), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+   'customer@example.invalid', '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z', '2026-12-01T00:00:00Z',
+   '{"provider":"email","providers":["email"]}', '{}');
+
+insert into app_private.accounts (id, auth_user_id, role, status, email_verified_at) values
+  (pg_temp.sid('account', 101), pg_temp.sid('user', 101), 'admin', 'active', '2026-12-01T00:00:00Z'),
+  (pg_temp.sid('account', 102), pg_temp.sid('user', 102), 'customer', 'active', '2026-12-01T00:00:00Z');
+insert into app_private.customer_profiles (account_id, display_name)
+  values (pg_temp.sid('account', 102), 'Demo Customer');
+
+-- Invite nonce digest = sha256 hex of a local-only fixture nonce (not a secret).
+insert into app_private.accounts (id, role, status, invite_nonce_digest, invite_expires_at) values
+  (pg_temp.sid('account', 103), 'worker', 'invited',
+   encode(extensions.digest('local-fixture-invite-103', 'sha256'), 'hex'), '2099-01-01T00:00:00Z');

@@ -28,8 +28,12 @@ select is(
 
 select is(
   (select count(*)::int from pg_policies
-   where schemaname = 'app_private' and (cmd <> 'SELECT' or roles <> '{wb_routine_owner}')),
-  0, 'only SELECT policies, and only for the routine owner role'
+   where schemaname = 'app_private'
+     and not (roles = '{wb_routine_owner}' and cmd = 'SELECT')
+     and not (roles = '{wb_identity_owner}'
+              and tablename in ('accounts', 'customer_profiles', 'audit_events')
+              and cmd in ('SELECT', 'INSERT', 'UPDATE'))),
+  0, 'policies only for routine owners: catalog read, identity account/profile/audit writes'
 );
 
 -- Data API roles cannot even reach the schemas.
@@ -44,7 +48,7 @@ select is(
   (select count(*)::int from information_schema.role_table_grants
    where table_schema = 'app_private'
      and grantee in ('PUBLIC', 'anon', 'authenticated', 'service_role',
-                     'app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner')),
+                     'app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner', 'wb_identity_owner')),
   0, 'no table privileges for API, runtime or routine-owner roles'
 );
 
@@ -69,9 +73,10 @@ select is(
 -- Runtime roles exist, cannot log in and cannot bypass RLS.
 select is(
   (select count(*)::int from pg_roles
-   where rolname in ('app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner')
+   where rolname in ('app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator',
+                     'wb_routine_owner', 'wb_identity_owner')
      and not rolcanlogin and not rolsuper and not rolbypassrls and not rolcreaterole),
-  6, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
+  7, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
 );
 
 -- Exposed API schemas are untouched (business data never in public).
