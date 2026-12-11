@@ -10,11 +10,13 @@ import { isBdMobile, isEmail, PREVIEW_CODE, remainingMinor, type CheckoutContext
 import { formatBDT } from "@/lib/format/bdt";
 import { formatText } from "@/lib/i18n/catalog-tools";
 import { getMessages, type Locale } from "@/lib/i18n/locale";
+import { useHydrated } from "@/lib/use-hydrated";
 
 const STEPS = ["event", "guest", "verify", "review", "done"] as const;
 type Field = "date" | "name" | "email" | "phone" | "code";
 
 export function CheckoutFlow({ locale, context }: { locale: Locale; context: CheckoutContext }) {
+  const hydrated = useHydrated();
   const text = getMessages(locale).booking;
   const { offer, worker, dates } = context;
   const [step, setStep] = useState(0);
@@ -87,7 +89,7 @@ export function CheckoutFlow({ locale, context }: { locale: Locale; context: Che
             <div className="flex flex-wrap gap-3">
               {step > 0 && <Button variant="secondary" onClick={() => { setErrors({}); setStep(step - 1); }}>{text.back}</Button>}
               {!(step === 0 && dates.length === 0) &&
-                <Button type="submit">{step === 2 ? text.verifyButton : step === 3 ? text.pay : text.continue}</Button>}
+                <Button type="submit" disabled={!hydrated}>{step === 2 ? text.verifyButton : step === 3 ? text.pay : text.continue}</Button>}
             </div>
           )}
         </form>

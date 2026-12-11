@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { getMessages, localeCookie, parseLocale, type Locale } from "@/lib/i18n/locale";
 
 export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const text = getMessages(locale).shell;
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const toggle = useRef<HTMLButtonElement>(null);
   return (
     <header className="border-b border-border bg-surface" lang={locale}
@@ -43,7 +45,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
           <ul className="flex flex-col gap-2 md:flex-row">
             {[["/", text.home], ["/#services", text.services], ["/workers", text.workers], ["/booking/track", text.track]].map(([href, label]) => (
               <li key={href}>
-                <Link href={href} onClick={() => setOpen(false)}
+                <Link href={href} onClick={() => setOpen(false)} aria-current={href === pathname ? "page" : undefined}
                   className="inline-flex min-h-11 items-center rounded-sm px-3 hover:text-primary hover:underline">
                   {label}
                 </Link>
