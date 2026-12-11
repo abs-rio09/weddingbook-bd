@@ -7,6 +7,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["tests/**/*.test.ts"],
+    // Node by default; DOM tests opt in with a `// @vitest-environment jsdom` header.
+    include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
   },
 });
