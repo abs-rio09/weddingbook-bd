@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -13,8 +14,7 @@ export const metadata: Metadata = {
   description: getMessages("en").shell.about,
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  // Request-time rendering keeps the first HTML language and shell consistent.
+async function LocalizedDocument({ children }: LayoutProps<"/">) {
   const locale = parseLocale((await cookies()).get(LOCALE_COOKIE)?.value);
   const text = getMessages(locale).shell;
   return (
@@ -30,4 +30,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </body>
     </html>
   );
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Cookie-localized document is request-time UI, not a shared cached document.
+  // The boundary sits above cookies() and html so the first language is correct.
+  return <Suspense><LocalizedDocument>{children}</LocalizedDocument></Suspense>;
 }
