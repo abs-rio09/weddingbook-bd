@@ -11,10 +11,10 @@ const services = [
 
 export default function Home() {
   return (
-    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1200px] px-4 py-12 md:px-8">
+    <main id="main" tabIndex={-1} lang="en" className="mx-auto w-full max-w-[1200px] px-4 py-12 md:px-8">
       <LandingHero />
 
-      <section id="services" aria-labelledby="services-title" className="mt-12">
+      <section id="services" tabIndex={-1} aria-labelledby="services-title" className="mt-12">
         <h2 id="services-title" className="text-2xl font-semibold">
           Services
         </h2>
