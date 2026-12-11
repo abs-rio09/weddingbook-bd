@@ -1,0 +1,16 @@
+{
+  "shell": {
+    "brand": "WeddingBook BD",
+    "home": "Home",
+    "services": "Services",
+    "navigation": "Main navigation",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "english": "English",
+    "bangla": "বাংলা",
+    "skip": "Skip to content",
+    "about": "Hire individual wedding service professionals in Bangladesh.",
+    "preview": "Development preview. Booking and payment are not available yet."
+  }
+}

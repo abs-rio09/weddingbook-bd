@@ -1,9 +1,12 @@
-export function SiteFooter() {
+import { getMessages, type Locale } from "@/lib/i18n/locale";
+
+export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
+  const text = getMessages(locale).shell;
   return (
-    <footer className="mt-auto border-t border-border bg-surface">
+    <footer lang={locale} className="mt-auto border-t border-border bg-surface">
       <div className="mx-auto max-w-[1200px] px-4 py-6 text-sm text-muted md:px-8">
-        <p>WeddingBook BD — hire individual wedding service professionals in Bangladesh.</p>
-        <p>Development preview. Booking and payment are not available yet.</p>
+        <p>{text.brand} — {text.about}</p>
+        <p>{text.preview}</p>
       </div>
     </footer>
   );
