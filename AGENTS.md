@@ -1,5 +1,8 @@
 # Agent instructions
 
+## Current owner policy — supersedes older execution permissions
+Zero budget: local ChatGPT-signed-in Codex only; no paid APIs, extra credits or AGENT_ENABLED=true. Next.js 16 + TypeScript + Supabase free is final; no FastAPI. One unclaimed issue, one small feat/B0X-YY branch/PR; owner-only merge. Check labels/comments/open PRs first, claim with agent:in-progress and a dated comment, release when stopped. Never edit another agent's branch. DB-independent Batch 06 slices may proceed while #43 awaits owner review; do not claim parent completion. See [local workflow](docs/dev/AGENT_SETUP.md).
+
 Start with [product context](docs/PRODUCT.md), [decisions](docs/DECISIONS.md), [status and tasks](docs/STATUS.md), [review](docs/REVIEW.md), [PRD](docs/PRD.md), [SRS](docs/SRS.md) and [development handoff](docs/dev/BATCH_06_HANDOFF.md). Follow referenced architecture, data and UI specifications. API amendments v0.4 and OpenAPI supersede conflicting earlier API design. Current worker-centric requirements supersede the original vendor concept.
 
 ## Execution
