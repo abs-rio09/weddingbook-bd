@@ -101,5 +101,50 @@
     "noReviews": "No reviews yet.",
     "ratingOf": "{rating} out of 5",
     "back": "Back to search"
+  },
+  "booking": {
+    "title": "Book a service",
+    "preview": "Preview only: no reservation, email or payment happens on this page.",
+    "steps": {
+      "event": "Date and service",
+      "guest": "Your details",
+      "verify": "Email code",
+      "review": "Advance summary",
+      "done": "Confirmation"
+    },
+    "progress": "Booking steps",
+    "stepOf": "Step {step} of {count}",
+    "date": "Event date",
+    "chooseDate": "Choose a date",
+    "noDates": "This worker has no published dates yet. Please check another worker.",
+    "notes": "Event notes (optional)",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Mobile number",
+    "phoneHint": "Bangladesh mobile, for example 01712345678",
+    "codeSent": "We would send a 6-digit code to {email}.",
+    "code": "6-digit code",
+    "codeHint": "Preview: no email is sent. Use code 123456.",
+    "errors": {
+      "date": "Please choose an available date.",
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter a valid Bangladesh mobile number.",
+      "code": "That code is not correct."
+    },
+    "back": "Back",
+    "continue": "Continue",
+    "verifyButton": "Verify",
+    "pay": "Pay advance (preview, no real payment)",
+    "service": "Service",
+    "worker": "Worker",
+    "price": "Total price",
+    "advance": "Advance now (30%)",
+    "remaining": "Remaining on the event day",
+    "doneTitle": "Preview booking complete",
+    "doneBody": "No booking was created. In the real flow your date is confirmed only after the payment is verified.",
+    "reference": "Preview reference",
+    "track": "Track a booking",
+    "notFound": "This service is not available."
   }
 }
