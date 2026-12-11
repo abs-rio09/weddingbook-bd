@@ -27,8 +27,9 @@ select is(
 );
 
 select is(
-  (select count(*)::int from pg_policies where schemaname = 'app_private'),
-  0, 'no RLS policies yet: deny by default until narrow routines exist'
+  (select count(*)::int from pg_policies
+   where schemaname = 'app_private' and (cmd <> 'SELECT' or roles <> '{wb_routine_owner}')),
+  0, 'only SELECT policies, and only for the routine owner role'
 );
 
 -- Data API roles cannot even reach the schemas.

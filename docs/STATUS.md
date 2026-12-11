@@ -1,11 +1,11 @@
 # Project status and task register
 
-## Progress — Batch 06 in progress (B06-01 done, B06-02 in review)
+## Progress — Batch 06 in progress (B06-01/02 done, B06-03 in review)
 Batches 01–05: all 41 planning deliverables drafted and approved for local demo. PRs #1–4 merged sequentially into main, final design SHA `4f85f958f81e869b89f6ffc79c3070a544fc7724`, tree identical to reviewed Batch 05 head. [Approval record](dev/BASELINE_APPROVAL.md). Five of eight batches approved at planning level; actual software implementation not started.
 
 27 logical app tables, 75 API operation designs, 27 route groups, 28 static wireframe frames, 24 pending implementation tasks. Batch 05 structural evidence remains in [validation](dev/VALIDATION.md), not runtime test evidence. Local DB schema exists; no hosted services or deployment yet.
 
-B06-01 (Next.js/TS bootstrap, UI shell, scripts, lockfile, active MVP CI) merged (#42). B06-02 (local Supabase, 27-table migrations, roles, deny-by-default RLS, pgTAP) on branch agent/B06-02; evidence in [B06 verification](dev/BATCH_06_VERIFICATION.md). Next: B06-03 fictional seed and catalog projections per [Batch 06 handoff](dev/BATCH_06_HANDOFF.md). Verify actual Codex runner/repo, registry and local Docker/Supabase; pin exact versions and report actual checks. B07/B08, external delivery, paid/hosted resources, live payments and deployment not authorized. 
+B06-01 (Next.js/TS bootstrap, UI shell, scripts, lockfile, active MVP CI) merged (#42). B06-02 (local Supabase, 27-table migrations, roles, deny-by-default RLS, pgTAP) merged (#43). B06-03 (fictional seed, public catalogue routines and API) on branch agent/B06-03; evidence in [B06 verification](dev/BATCH_06_VERIFICATION.md). Next: B06-04 auth and role guards per [Batch 06 handoff](dev/BATCH_06_HANDOFF.md). Verify actual Codex runner/repo, registry and local Docker/Supabase; pin exact versions and report actual checks. B07/B08, external delivery, paid/hosted resources, live payments and deployment not authorized. 
 
 
 
