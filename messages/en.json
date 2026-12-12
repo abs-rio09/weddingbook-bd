@@ -12,5 +12,40 @@
     "skip": "Skip to content",
     "about": "Hire individual wedding service professionals in Bangladesh.",
     "preview": "Development preview. Booking and payment are not available yet."
+  },
+  "home": {
+    "title": "Your day. Your people.",
+    "tagline": "Find the right people for your special moments. Hire one service or plan your day, your way.",
+    "cta": "Explore services",
+    "servicesTitle": "Services",
+    "featuredTitle": "Featured demo workers",
+    "featuredNote": "Fictional sample profiles for testing. Prices are estimates; dates and quotes are always rechecked before booking.",
+    "notice": "Booking and payment are not available yet. This preview uses fictional data only."
+  },
+  "catalog": {
+    "categories": {
+      "makeup": "Bridal makeup",
+      "catering": "Catering",
+      "decoration": "Decoration",
+      "mehendi": "Mehendi",
+      "photography": "Photography",
+      "videography": "Videography"
+    },
+    "cities": {
+      "chattogram": "Chattogram",
+      "dhaka": "Dhaka",
+      "rajshahi": "Rajshahi",
+      "sylhet": "Sylhet"
+    }
+  },
+  "workers": {
+    "tile": {
+      "from": "From",
+      "viewProfile": "View profile",
+      "demo": "Fictional demo",
+      "noReviews": "No reviews yet",
+      "rating": "Rating",
+      "reviews": "Reviews"
+    }
   }
 }
