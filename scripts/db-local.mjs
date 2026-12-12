@@ -52,6 +52,7 @@ switch (command) {
     supabase("test", "db");
     node("tests/db/calendar-concurrency.mjs");
     node("tests/db/booking-concurrency.mjs");
+    node("tests/db/payment-concurrency.mjs");
     break;
   default:
     console.error("Usage: node scripts/db-local.mjs <start|stop|reset|test>");

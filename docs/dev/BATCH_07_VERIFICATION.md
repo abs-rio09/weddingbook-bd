@@ -47,3 +47,29 @@ Booking concurrency check (two real connections): a second checkout on the same 
 - Payment start (API-19) and any provider call: B07-03.
 - Reference notice email after booking (outbox): not implemented yet.
 - `guestCount` is stored but not checked against the offer capacity.
+
+## B07-03 — Payment attempts, validation, allocation and reconciliation (backend)
+
+- Branch: `agent/B07-03`. Starting SHA: `8c0193e` (main after #78). No SSLCommerz call was made: the sandbox adapter is unit-tested with a mocked `fetch`; a real sandbox smoke run needs separate authorization and credentials.
+
+### Local results (2026-12-12)
+| Command | Result |
+|---|---|
+| `npm run test:db` | pass, 8 files / 228 tests (43 payment) + calendar, booking and payment concurrency checks ok |
+| `npm test` | pass, 26 files / 266 tests (18 new payment unit tests) |
+| `npm run lint`, `typecheck`, `build`, `check:planning` | pass; 10 new route files |
+| End-to-end against local Supabase Auth + DB (`next dev`, `WB_PAYMENT_MODE=fake`, local-only DB logins incl. `app_payment`) | pass, see below |
+
+End-to-end run (guest): booking → 201; payment status → `pay_advance`; start without CSRF → 403, without actor mode → 400; start → 200 pending with the fake hosted URL; start again → the same attempt (no second session); status without the guest cookie → 401; fake checkout page → 200; forged IPN (`status=VALID`, bad val_id, wrong amount) → acknowledged but nothing allocated (`check_status`); fake pay success → IPN delivered; browser return → 303 `/booking/result`; status → `validated` / `allocated`, verified advance 285000, outstanding 665000; start again → 409 `INVALID_STATE`; poll job without secret → 401, with secret → 200. DB: booking `confirmed`, one allocation, slot `reserved`. Admin recheck at aal1 → 403 `MFA_REQUIRED`.
+
+End-to-end run (customer, lost IPN): booking → start → the shopper pays at the fake gateway but IPN and return never arrive → status `pending`; the poll job queries the gateway by tran_id → `allocated`; status → `validated` / `allocated`.
+
+pgTAP B07-03 checks: EXECUTE boundaries per pool; owner check (customer, guest booking grant, others P0002); customer flow start → session → validated capture → booking confirmed, slot reserved, one allocation; duplicate and replayed evidence; amount mismatch, failure then retry, expired hold with wrong amount, high risk, late capture, unknown transaction, provider id conflict all open review cases without allocation; due-check leasing; admin recheck, refund request bounded by capture, case resolve rules.
+
+Payment concurrency check (two real connections): the same validated capture arrives as IPN and return at once; the second waits on the attempt lock and gets `duplicate`/`replay`; a different capture afterwards is `extra_capture`; exactly one allocation, booking confirmed once, one open case.
+
+### Not run / not applicable
+- Real SSLCommerz sandbox (separately authorized).
+- Admin payment routes end-to-end at aal2 need a TOTP enrolment for the admin fixture; covered by pgTAP and unit tests.
+- Hosted scheduler for the poll job: the endpoint exists; nothing schedules it yet (no hosted resources).
+- API-53/69 case listing/detail and refund verification from provider evidence.

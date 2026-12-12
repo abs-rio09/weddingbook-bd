@@ -51,8 +51,15 @@ select is(
                      and cmd in ('SELECT', 'UPDATE')
                    or tablename in ('policy_versions', 'guest_principals') and cmd = 'SELECT'
                    or tablename = 'bookings' and cmd in ('SELECT', 'INSERT')
-                   or tablename in ('booking_contacts', 'idempotency_requests', 'audit_events') and cmd = 'INSERT'))),
-  0, 'policies only for routine owners: catalog, identity, guest, delivery, calendar and booking (never DELETE)'
+                   or tablename in ('booking_contacts', 'idempotency_requests', 'audit_events') and cmd = 'INSERT'))
+     and not (roles = '{wb_payment_owner}'
+              and (tablename in ('accounts', 'worker_profiles', 'guest_grants', 'worker_day_slots', 'bookings',
+                                 'payment_attempts', 'reconciliation_cases') and cmd in ('SELECT', 'UPDATE')
+                   or tablename = 'guest_principals' and cmd = 'SELECT'
+                   or tablename in ('payment_attempts', 'payment_events', 'payment_allocations', 'payment_refunds',
+                                    'reconciliation_cases') and cmd in ('SELECT', 'INSERT')
+                   or tablename = 'audit_events' and cmd = 'INSERT'))),
+  0, 'policies only for routine owners: catalog, identity, guest, delivery, calendar, booking, payment (never DELETE)'
 );
 
 -- Data API roles cannot even reach the schemas.
@@ -68,7 +75,7 @@ select is(
    where table_schema = 'app_private'
      and grantee in ('PUBLIC', 'anon', 'authenticated', 'service_role',
                      'app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner', 'wb_identity_owner',
-                     'wb_guest_owner', 'wb_delivery_owner', 'wb_calendar_owner', 'wb_booking_owner')),
+                     'wb_guest_owner', 'wb_delivery_owner', 'wb_calendar_owner', 'wb_booking_owner', 'wb_payment_owner')),
   0, 'no table privileges for API, runtime or routine-owner roles'
 );
 
@@ -94,9 +101,9 @@ select is(
 select is(
   (select count(*)::int from pg_roles
    where rolname in ('app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator',
-                     'wb_routine_owner', 'wb_identity_owner', 'wb_guest_owner', 'wb_delivery_owner', 'wb_calendar_owner', 'wb_booking_owner')
+                     'wb_routine_owner', 'wb_identity_owner', 'wb_guest_owner', 'wb_delivery_owner', 'wb_calendar_owner', 'wb_booking_owner', 'wb_payment_owner')
      and not rolcanlogin and not rolsuper and not rolbypassrls and not rolcreaterole),
-  11, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
+  12, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
 );
 
 -- Exposed API schemas are untouched (business data never in public).
