@@ -17,7 +17,7 @@ A wedding and event service booking platform for Bangladesh. Find, compare and h
 | Local database schema, roles and row-level security | Done |
 | Demo worker catalogue (30 fictional workers) and public catalogue API | Done |
 | Account sign-in, worker invites and staff MFA (server API) | Done |
-| Guest email verification | Planned |
+| Guest email verification, CSRF and rate limits (server API) | In review |
 | Search, worker profiles and compare | Planned |
 | Booking calendar and sandbox payment | Planned |
 

@@ -31,7 +31,7 @@ select ok(not has_function_privilege('app_read', 'app_api.worker_projection(uuid
   'app_read may not call internal helpers');
 select is(
   (select count(*)::int from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-   where n.nspname = 'app_api' and pg_get_userbyid(p.proowner) not in ('wb_routine_owner', 'wb_identity_owner')),
+   where n.nspname = 'app_api' and pg_get_userbyid(p.proowner) not in ('wb_routine_owner', 'wb_identity_owner', 'wb_guest_owner', 'wb_delivery_owner')),
   0, 'every app_api routine is owned by a routine owner role'
 );
 
