@@ -107,7 +107,28 @@ End-to-end run: signup → 202 (also 202 for an existing email); wrong password 
 
 pgTAP B06-04 checks: EXECUTE boundaries (app_read / app_mutate / anon / authenticated), DB-only role resolution, customer registration idempotent and never changes an existing role, blank name rejected, routine owner cannot insert an admin (RLS 42501), role update blocked, sole admin cannot be suspended but can once a second admin exists, invite wrong nonce / already-bound identity / reuse rejected, exact account bound, audit rows written.
 
-### Not run / not applicable
+### Not run / not applicable (B06-04)
 - Admin login with MFA end-to-end: admin fixture has no password (operator provisioning); covered by unit tests and DB tests.
 - Reset-complete (API-10) end-to-end needs the recovery email link (mail capture excluded in this run); unit-tested only.
 - Hosted Supabase Auth settings (email confirmation, TOTP, redirect allow-list) not verified; no hosted project.
+
+## B06-05 — Guest verification, CSRF, rate limits, local mail capture
+
+- Branch: `agent/B06-05`. Starting SHA: `25e9cf2` (main after #67/#68, MVP CI success).
+
+### Local results (2026-12-11)
+| Command | Result |
+|---|---|
+| `npm run test:db` | pass, 5 files / 121 tests (29 guest) |
+| `npm test` | pass, 17 files / 198 tests (14 guest unit tests) |
+| `npm run lint`, `typecheck`, `build` | pass; 4 guest routes |
+| End-to-end against local DB (`next dev`, app_read/app_mutate/app_delivery given local-only logins for the run, random local keys) | pass, see below |
+
+End-to-end run: first page load sets `__Host-wb_pre` (Secure, HttpOnly, SameSite=Lax, Path=/). Start without X-CSRF-Token → 403 `CSRF_INVALID`; foreign Origin → 403; checkout start → 202 `{challengeId, expiresIn 600, resendAfterSeconds 60, codeLength 8}`, `Cache-Control: no-store`; resend within 60 s → 429 `Retry-After: 60`; `npm run mail:capture` wrote one file to `.mail-capture/` for the normalized address; wrong code → 400 `INVALID_PROOF`; right code → 200 checkout grant + CSRF token; replay → 400; session → 200 checkout; logout with the pre-session token → 403, with the guest token → 204; session after logout → 401 `GUEST_PROOF_REQUIRED`; track with a wrong email → same 202 shape, no outbox row; step-up without a grant → 401. Outbox row ended `sent` with payload purged.
+
+pgTAP B06-05 checks: EXECUTE boundaries (app_mutate / app_read / app_delivery / anon / service_role), checkout outbox exactly once, 60 s cooldown, wrong code and wrong pre-session fail and are counted, single use, session and logout, lock after 5 failures rejects the right code, decoy track never delivered and never verifies, matching track yields a booking grant, step-up refused without grant and bound to the caller's grant, worker claims only real messages, payload purged after delivery. Structure tests now also cover the two new owner roles (no table-level grants, NOLOGIN/NOBYPASSRLS, policy allow-list without DELETE).
+
+### Not run / not applicable (B06-05)
+- Real email delivery: not authorized (`WB_MAIL_SEND_BUDGET=0`); capture only.
+- Concurrency under parallel requests is covered by advisory locks and `for update` row locks, not by a load test.
+- Frontend forms for guest checkout/track (ChatGPT, B06-07) are not part of this PR; they use `getGuestCsrfToken()`.
