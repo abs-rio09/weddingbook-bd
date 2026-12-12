@@ -27,6 +27,13 @@ function supabase(...args) {
   }
 }
 
+function node(script) {
+  const result = spawnSync(process.execPath, [script], { stdio: "inherit", env });
+  if (result.status !== 0) {
+    process.exit(result.status ?? 1);
+  }
+}
+
 const command = process.argv[2];
 switch (command) {
   case "start":
@@ -43,6 +50,7 @@ switch (command) {
     supabase("db", "start");
     supabase("db", "reset", "--local");
     supabase("test", "db");
+    node("tests/db/calendar-concurrency.mjs");
     break;
   default:
     console.error("Usage: node scripts/db-local.mjs <start|stop|reset|test>");
