@@ -69,3 +69,8 @@
 - Server `src/server/guest/`: key loading (distinct 256-bit keys, versioned AES-256-GCM keyset), email normalization, 8-digit codes, opaque 256-bit tokens stored as digests, session-bound CSRF tokens. Routes API-11/12/13/66 under `/api/v1/guest`. `src/proxy.ts` sets the `__Host-wb_pre` pre-session; verify rotates it.
 - Local mail capture `scripts/mail-capture.mjs` (`npm run mail:capture`), refuses outside local/test capture mode, never sends email.
 - pgTAP 121 tests; Vitest 198 tests; end-to-end run against local DB.
+
+## B07-01 — Worker calendar: block, unblock and hold expiry — 2026-12-12
+- Migration 20261212000100: `wb_calendar_owner`; `calendar_read` (app_read), `calendar_block` / `calendar_unblock` (app_mutate), `expire_stale_holds` (app_operator). Documented lock order, stale hold expired under the slot lock (pending booking → expired, audited), held/reserved never overwritten, past dates refused, audit once per change.
+- Server `src/server/calendar/` and routes API-30/31/32 (`/api/v1/worker/calendar`) and API-60/61/68 (`/api/v1/admin/workers/{id}/calendar`), worker for own calendar, admin with AAL2 for any worker.
+- `npm run test:db` now also runs a two-connection concurrency check. pgTAP 151 tests; Vitest 213 tests; end-to-end run against local Supabase Auth + DB.
