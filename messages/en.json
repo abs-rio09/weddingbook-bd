@@ -12,7 +12,8 @@
     "skip": "Skip to content",
     "about": "Hire individual wedding service professionals in Bangladesh.",
     "preview": "Development preview. Booking and payment are not available yet.",
-    "workers": "Find workers"
+    "workers": "Find workers",
+    "track": "Track booking"
   },
   "home": {
     "title": "Your day. Your people.",
@@ -146,5 +147,32 @@
     "reference": "Preview reference",
     "track": "Track a booking",
     "notFound": "This service is not available."
+  },
+  "tracking": {
+    "title": "Track a booking",
+    "intro": "Enter your booking reference and the email used when booking.",
+    "preview": "Preview only: fictional bookings, no email is sent. Try WB-DEMO-BD58 with guest@example.test and code 123456.",
+    "reference": "Booking reference",
+    "email": "Email used for booking",
+    "send": "Send code",
+    "sent": "If these details match a booking, a 6-digit code has been sent to that email.",
+    "code": "6-digit code",
+    "verify": "Verify",
+    "restart": "Start again",
+    "failed": "The code is incorrect or has expired, or the details did not match.",
+    "required": "Please fill in this field.",
+    "status": "Status",
+    "statuses": {
+      "pending_payment": "Awaiting advance payment",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "completed": "Completed"
+    },
+    "service": "Service",
+    "worker": "Worker",
+    "date": "Event date",
+    "paid": "Advance paid",
+    "due": "Due on the event day",
+    "privacy": "Contact details are hidden. This view closes when you leave the page."
   }
 }
