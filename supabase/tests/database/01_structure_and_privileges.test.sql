@@ -40,8 +40,12 @@ select is(
                    or tablename = 'bookings' and cmd = 'SELECT'))
      and not (roles = '{wb_delivery_owner}'
               and tablename in ('notification_outbox', 'guest_challenges')
-              and cmd in ('SELECT', 'UPDATE'))),
-  0, 'policies only for routine owners: catalog read, identity, guest and delivery writes (never DELETE)'
+              and cmd in ('SELECT', 'UPDATE'))
+     and not (roles = '{wb_calendar_owner}'
+              and (tablename in ('accounts', 'worker_profiles', 'worker_day_slots', 'bookings') and cmd in ('SELECT', 'UPDATE')
+                   or tablename = 'worker_day_slots' and cmd = 'INSERT'
+                   or tablename = 'audit_events' and cmd = 'INSERT'))),
+  0, 'policies only for routine owners: catalog, identity, guest, delivery and calendar (never DELETE)'
 );
 
 -- Data API roles cannot even reach the schemas.
@@ -57,7 +61,7 @@ select is(
    where table_schema = 'app_private'
      and grantee in ('PUBLIC', 'anon', 'authenticated', 'service_role',
                      'app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator', 'wb_routine_owner', 'wb_identity_owner',
-                     'wb_guest_owner', 'wb_delivery_owner')),
+                     'wb_guest_owner', 'wb_delivery_owner', 'wb_calendar_owner')),
   0, 'no table privileges for API, runtime or routine-owner roles'
 );
 
@@ -83,9 +87,9 @@ select is(
 select is(
   (select count(*)::int from pg_roles
    where rolname in ('app_read', 'app_mutate', 'app_payment', 'app_delivery', 'app_operator',
-                     'wb_routine_owner', 'wb_identity_owner', 'wb_guest_owner', 'wb_delivery_owner')
+                     'wb_routine_owner', 'wb_identity_owner', 'wb_guest_owner', 'wb_delivery_owner', 'wb_calendar_owner')
      and not rolcanlogin and not rolsuper and not rolbypassrls and not rolcreaterole),
-  9, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
+  10, 'runtime roles are NOLOGIN, non-superuser, NOBYPASSRLS'
 );
 
 -- Exposed API schemas are untouched (business data never in public).
