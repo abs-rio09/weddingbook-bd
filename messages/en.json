@@ -11,7 +11,8 @@
     "bangla": "বাংলা",
     "skip": "Skip to content",
     "about": "Hire individual wedding service professionals in Bangladesh.",
-    "preview": "Development preview. Booking and payment are not available yet."
+    "preview": "Development preview. Booking and payment are not available yet.",
+    "workers": "Find workers"
   },
   "home": {
     "title": "Your day. Your people.",
@@ -46,6 +47,38 @@
       "noReviews": "No reviews yet",
       "rating": "Rating",
       "reviews": "Reviews"
+    },
+    "search": {
+      "title": "Find wedding service workers",
+      "intro": "Filter fictional demo workers by city, service, date and budget.",
+      "filtersTitle": "Filters",
+      "city": "City",
+      "category": "Service",
+      "date": "Event date",
+      "minPrice": "Minimum budget (BDT)",
+      "maxPrice": "Maximum budget (BDT)",
+      "sort": "Sort by",
+      "any": "Any",
+      "submit": "Search",
+      "reset": "Clear filters",
+      "sorts": {
+        "recommended": "Recommended",
+        "price_asc": "Price: low to high",
+        "price_desc": "Price: high to low",
+        "rating_desc": "Highest rated"
+      },
+      "errors": {
+        "invalid": "Please choose a valid value.",
+        "duplicate": "This filter was given more than once.",
+        "range": "Maximum budget must be at least the minimum."
+      },
+      "errorTitle": "Some filters need fixing",
+      "results": "Workers found: {count}",
+      "dateNote": "Dates come from fictional mock availability and are rechecked before booking.",
+      "pagination": "Search results pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {count}"
     }
   }
 }

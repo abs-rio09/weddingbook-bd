@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LandingHero } from "@/components/landing-hero";
 import { WorkerTile } from "@/components/workers/worker-tile";
 import { labelText, toWorkerTile } from "@/lib/catalog/present";
@@ -19,8 +20,11 @@ export function HomeView({ locale, services, workers }: HomeViewProps) {
         <h2 id="services-title" className="text-2xl font-semibold">{text.servicesTitle}</h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {services.categories.map((category) => (
-            <li key={category.id} className="rounded-md border border-border bg-surface p-4">
-              {labelText("categories", category, locale)}
+            <li key={category.id}>
+              <Link href={`/workers?category=${encodeURIComponent(category.slug)}`}
+                className="flex min-h-11 items-center rounded-md border border-border bg-surface p-4 hover:border-primary hover:text-primary">
+                {labelText("categories", category, locale)}
+              </Link>
             </li>
           ))}
         </ul>
