@@ -7,11 +7,13 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { formatBDT } from "@/lib/format/bdt";
 import { getMessages, type Locale } from "@/lib/i18n/locale";
+import { useHydrated } from "@/lib/use-hydrated";
 import { verifyMockTracking, type MockBooking } from "@/lib/mocks/bookings";
 
 const tones = { pending_payment: "warning", confirmed: "success", cancelled: "danger", completed: "neutral" } as const;
 
 export function TrackFlow({ locale }: { locale: Locale }) {
+  const hydrated = useHydrated();
   const text = getMessages(locale).tracking;
   const [stage, setStage] = useState<"request" | "code" | "result">("request");
   const [form, setForm] = useState({ reference: "", email: "", code: "" });
@@ -52,7 +54,7 @@ export function TrackFlow({ locale }: { locale: Locale }) {
           <form noValidate onSubmit={request} className="space-y-4">
             <Input id="reference" label={text.reference} autoComplete="off" {...field("reference")} />
             <Input id="email" label={text.email} type="email" autoComplete="email" {...field("email")} />
-            <Button type="submit">{text.send}</Button>
+            <Button type="submit" disabled={!hydrated}>{text.send}</Button>
           </form>
         )}
         {stage === "code" && (
@@ -62,7 +64,7 @@ export function TrackFlow({ locale }: { locale: Locale }) {
               error={failed ? text.failed : undefined} name="code" value={form.code}
               onChange={(event) => setForm({ ...form, code: event.target.value })} />
             <div className="flex flex-wrap gap-3">
-              <Button type="submit">{text.verify}</Button>
+              <Button type="submit" disabled={!hydrated}>{text.verify}</Button>
               <Button variant="secondary" onClick={restart}>{text.restart}</Button>
             </div>
           </form>
