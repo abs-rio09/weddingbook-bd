@@ -1,0 +1,11 @@
+import { notFound } from "next/navigation";
+import { WorkerProfileView } from "@/components/workers/worker-profile-view";
+import { findMockProfile } from "@/lib/catalog/mock-profile";
+import { getRequestLocale } from "@/lib/i18n/request-locale";
+
+export default async function WorkerProfilePage({ params }: PageProps<"/workers/[slug]">) {
+  const [locale, { slug }] = await Promise.all([getRequestLocale(), params]);
+  const profile = findMockProfile(slug);
+  if (!profile) notFound();
+  return <WorkerProfileView locale={locale} profile={profile} />;
+}

@@ -80,5 +80,26 @@
       "next": "Next",
       "page": "Page {page} of {count}"
     }
+  },
+  "profile": {
+    "demoBio": "Fictional demo worker for WeddingBook BD. Not a real person.",
+    "gallery": "Portfolio",
+    "noMedia": "No approved portfolio photos yet.",
+    "services": "Services and prices",
+    "duration": "Duration",
+    "includes": "Includes",
+    "excludes": "Not included",
+    "advance": "Estimated advance (30%)",
+    "book": "Start booking",
+    "bookNote": "Preview only: the final price and date are confirmed by the server before any payment.",
+    "availability": "Availability",
+    "availabilityNote": "Fictional mock dates. Availability is advisory and rechecked at checkout.",
+    "available": "Available",
+    "unavailable": "Not available",
+    "noDates": "No dates published yet.",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet.",
+    "ratingOf": "{rating} out of 5",
+    "back": "Back to search"
   }
 }
