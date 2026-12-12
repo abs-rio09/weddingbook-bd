@@ -19,8 +19,9 @@ A wedding and event service booking platform for Bangladesh. Find, compare and h
 | Account sign-in, worker invites and staff MFA (server API) | Done |
 | Guest email verification, CSRF and rate limits (server API) | Done |
 | Search, worker profiles and compare | Planned |
-| Worker calendar: block, unblock and hold expiry (server API) | In review |
-| Booking checkout and sandbox payment | Planned |
+| Worker calendar: block, unblock and hold expiry (server API) | Done |
+| Booking quote and checkout reservation (server API) | In review |
+| Sandbox payment | Planned |
 
 Detailed task status: [docs/STATUS.md](docs/STATUS.md).
 

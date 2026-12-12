@@ -28,7 +28,7 @@ insert into app_private.service_categories (id, slug, name_en, active) values
   (pg_temp.sid('cat', 7), 'fireworks', 'Fireworks', false);  -- inactive: never public
 
 insert into app_private.policy_versions (id, policy_kind, version, content_digest, public_document_path, effective_at) values
-  (pg_temp.sid('policy', 1), 'demo-bundle', 'demo-2026-12', 'sha256:demo-synthetic-policy',
+  (pg_temp.sid('policy', 1), 'demo-bundle', 'demo-2026-12', 'b05fa3596d8451dcb4accae08c0106201898bce4b8c15ce10febe9c55a7ace0b',
    '/policies/demo-2026-12', '2026-12-01T00:00:00Z');
 
 -- 30 fictional workers. Worker n: city = ((n-1) % 4) + 1, primary category = ((n-1) % 6) + 1.
