@@ -74,3 +74,9 @@
 - Migration 20261212000100: `wb_calendar_owner`; `calendar_read` (app_read), `calendar_block` / `calendar_unblock` (app_mutate), `expire_stale_holds` (app_operator). Documented lock order, stale hold expired under the slot lock (pending booking → expired, audited), held/reserved never overwritten, past dates refused, audit once per change.
 - Server `src/server/calendar/` and routes API-30/31/32 (`/api/v1/worker/calendar`) and API-60/61/68 (`/api/v1/admin/workers/{id}/calendar`), worker for own calendar, admin with AAL2 for any worker.
 - `npm run test:db` now also runs a two-connection concurrency check. pgTAP 151 tests; Vitest 213 tests; end-to-end run against local Supabase Auth + DB.
+
+## B07-02 — Booking quote and checkout reservation (backend) — 2026-12-12
+- Migration 20261212000200: `wb_booking_owner`; `policy_current` (API-64) and `checkout_quote` (API-14) for app_read, `booking_create` (API-15) for app_mutate. Server-computed exact poisha amounts, offer version / policy / same-city checks under the documented lock order, one hold per worker/date (reusing `lock_slot`, now SECURITY DEFINER), idempotent replay, guest grant conversion, audit.
+- Seed: demo policy `content_digest` is now the SHA-256 of `docs/dev/DEMO_POLICY.md` (contract pattern).
+- Server `src/server/booking/` and routes `/api/v1/policies/current`, `/api/v1/checkout/quote`, `/api/v1/bookings` (X-WB-Actor-Mode, Idempotency-Key, Origin + session-bound CSRF for guests). Contact fields encrypted per field.
+- `npm run test:db` also runs `tests/db/booking-concurrency.mjs`. pgTAP 185 tests; Vitest 233 tests; end-to-end run (guest and customer) against local Supabase Auth + DB.

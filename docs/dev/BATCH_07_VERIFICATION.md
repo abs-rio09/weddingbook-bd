@@ -24,3 +24,26 @@ Concurrency check (two real connections): while A holds the (worker, date) slot 
 ### Not run / not applicable
 - Admin calendar end-to-end at aal2 needs a TOTP enrolment for the admin fixture; covered by pgTAP and unit tests.
 - Hold creation is B07-02 (checkout); holds here are inserted by the tests.
+
+## B07-02 — Quote, policy snapshot and checkout reservation (backend)
+
+- Branch: `agent/B07-02`. Starting SHA: `ee3b311` (main after #77). Frontend mock checkout is a separate slice.
+
+### Local results (2026-12-12)
+| Command | Result |
+|---|---|
+| `npm run test:db` | pass, 7 files / 185 tests (34 booking) + calendar and booking concurrency checks ok |
+| `npm test` | pass, 22 files / 233 tests (7 new booking unit tests) |
+| `npm run lint`, `typecheck`, `build`, `check:planning` | pass; 3 new route files |
+| End-to-end against local Supabase Auth + DB (`next dev`, local-only DB logins and fixture password) | pass, see below |
+
+End-to-end run: policy → 200 (64-hex digest, demoOnly); quote without CSRF token → 403; quote → 200 (BDT 9,000 = 900000 poisha, advance 270000, balance 630000, available); wrong city → 422 `CITY_UNSUPPORTED`. Guest: checkout challenge → captured code → verified checkout grant; booking without actor mode → 400; contact email not the verified one → 401 `GUEST_PROOF_REQUIRED`; wrong CSRF → 403; booking → 201 `pending_payment` with reference; exact retry → 200 same booking; same key with a different body → 409 `IDEMPOTENCY_CONFLICT`; another booking under the converted grant → 401; guest session → booking scope with that booking. Customer: login → booking on the held date → 409 `DATE_UNAVAILABLE`; another date → 201; customer mode without a session → 401. Quote for the held date → `available: false`. No auth user was created for the guest; contact columns hold ciphertext only.
+
+pgTAP B07-02 checks: EXECUTE boundaries, policy digest/demoOnly, exact quote amounts, blocked date unavailable, other city 422, inactive offer and pending worker have no quote, past date; customer booking holds the slot with server amounts and one encrypted contact, replay creates nothing, key reuse with a different body, one hold per worker/date, stale version, outdated policy, wrong city, admin as customer, unknown identity; guest destination mismatch, guest booking without auth user, grant conversion, replay, no second booking; an expired hold is reclaimed and its booking expires.
+
+Booking concurrency check (two real connections): a second checkout on the same worker/date waits on the slot lock (55P03 under a 300 ms timeout) and gets `WB409` after the first commits; a checkout for another worker proceeds; exactly one booking exists.
+
+### Not run / not applicable
+- Payment start (API-19) and any provider call: B07-03.
+- Reference notice email after booking (outbox): not implemented yet.
+- `guestCount` is stored but not checked against the offer capacity.
