@@ -20,7 +20,8 @@
     "db:stop": "node scripts/db-local.mjs stop",
     "db:reset:local": "node scripts/db-local.mjs reset",
     "test:db": "node scripts/db-local.mjs test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "mail:capture": "node scripts/mail-capture.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
