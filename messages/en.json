@@ -15,6 +15,24 @@
     "workers": "Find workers",
     "track": "Track booking"
   },
+  "result": {
+    "preview": "Preview: fictional data, sign-in and permissions not active yet",
+    "title": "Booking result",
+    "states": { "pending": "We are confirming your payment", "allocated": "Advance received", "failed": "Payment did not complete", "expired": "Payment attempt expired", "review": "Our team is checking this payment" },
+    "doNotPay": "Do not pay again while the payment is being checked.",
+    "note": "These sample amounts do not confirm a real booking.",
+    "advance": "Verified advance (demo)",
+    "outstanding": "Outstanding amount (demo)",
+    "capture": "Capture status",
+    "refund": "Refund status",
+    "captureStates": { "none": "No capture", "initiated": "Initiated", "pending": "Pending", "validated": "Validated", "failed": "Failed", "expired": "Expired" },
+    "refundStates": { "none": "No refund", "requested": "Requested", "partial": "Partially refunded", "refunded": "Refunded", "failed": "Failed" },
+    "actions": { "pay_advance": "Pay advance", "retry_payment": "Retry payment", "check_status": "Check status" },
+    "unavailable": "Not available in preview. No payment was started.",
+    "attempts": "Demo payment attempts",
+    "checked": "Evidence checked",
+    "track": "Track a booking"
+  },
   "home": {
     "title": "Your day. Your people.",
     "tagline": "Find the right people for your special moments. Hire one service or plan your day, your way.",
