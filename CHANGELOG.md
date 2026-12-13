@@ -91,3 +91,8 @@
 - Migration 20261213000100: read-only `booking_list` (API-16) and `booking_detail` (API-17) owned by `wb_booking_owner`, executed by app_read; owner check `booking_reader` (active customer, or the live booking-scope guest grant of exactly that booking; everyone else gets a generic 404).
 - Server `src/server/history/`; routes `GET /api/v1/bookings` (customer, keyset cursor) and `GET /api/v1/bookings/{id}` (customer or guest). Contact is decrypted and masked on the server; the API-20 payment summary is included.
 - pgTAP 252 tests (24 new); Vitest 293 tests (7 new); end-to-end run against local Supabase Auth + DB.
+
+## B07-04 (slice 3) — Customer profile (API-24/25) — 2026-12-13
+- Migration 20261213000300: `customer_profile_get` (app_read) and `customer_profile_update` (app_mutate), owner `wb_identity_owner`. Only the active customer of the verified subject; displayName and phone only (email stays with the auth provider); optimistic concurrency with `expectedUpdatedAt` (stale → 409 `PROFILE_CHANGED`); audit records changed field names, not values.
+- Route `GET/PATCH /api/v1/customer/profile` (auth wrapper: exact Origin on PATCH, live customer role).
+- pgTAP 268 tests (16 new); Vitest 297 tests; end-to-end run against local Supabase Auth + DB.

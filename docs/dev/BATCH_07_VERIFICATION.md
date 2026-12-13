@@ -93,3 +93,19 @@ pgTAP checks: EXECUTE only for app_read, private owner check, STABLE; own bookin
 ### Not run / not applicable
 - Cancellation (API-18), profile (API-24/25) and step-up: not in this slice.
 - Contact reveal: none here (admin API-65 is separate).
+
+## B07-04 (slice 3) — Customer profile (API-24/25)
+
+- Branch: `agent/B07-04-profile` (from main `150fae7`, independent of the cancellation PR).
+
+### Local results (2026-12-13)
+| Command | Result |
+|---|---|
+| `npm run test:db` | pass, 10 files / 268 tests (16 profile) + 3 concurrency checks ok |
+| `npm test` | pass, 33 files / 297 tests (4 new) |
+| `npm run lint`, `typecheck`, `build`, `check:planning` | pass; 1 new route file |
+| End-to-end against local Supabase Auth + DB (`next dev`) | pass, see below |
+
+End-to-end run: profile without a session → 401; customer → 200 `{displayName, phone, updatedAt}`; PATCH without Origin → 403; PATCH with `email` → 400; PATCH name (Bangla) + phone → 200; the same stale `expectedUpdatedAt` again → 409 `PROFILE_CHANGED`; clearing the phone → 200; admin → 403.
+
+pgTAP checks: EXECUTE per pool; own profile without internal ids or role; admin and worker refused (42501); trimmed name, phone set and cleared, one audit row per change with field names only; bad phone, long name, empty change and stale version refused.
