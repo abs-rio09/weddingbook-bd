@@ -86,3 +86,8 @@
 - Server `src/server/payment/`: local fake gateway (signed validation ids, ledger in `.fake-gateway/`), SSLCommerz **sandbox** adapter (fixed sandbox host, not called in tests), exact BDT/poisha conversion, polling job.
 - Routes API-19/20 (`/api/v1/bookings/{id}/payment-attempts`, `/payment-status`), API-21/22 (`/api/v1/payments/sslcommerz/ipn`, `/return/{outcome}` → 303 `/booking/result`), API-54/55/56 (admin, AAL2), internal `/api/v1/internal/payment-poll` (Bearer `WB_JOB_AUTH_SECRET`), local-only fake checkout pages.
 - `npm run test:db` also runs `tests/db/payment-concurrency.mjs`. pgTAP 228 tests; Vitest 266 tests; end-to-end run against local Supabase Auth + DB with the fake gateway.
+
+## B07-04 (backend slice) — Booking history and booking detail — 2026-12-13
+- Migration 20261213000100: read-only `booking_list` (API-16) and `booking_detail` (API-17) owned by `wb_booking_owner`, executed by app_read; owner check `booking_reader` (active customer, or the live booking-scope guest grant of exactly that booking; everyone else gets a generic 404).
+- Server `src/server/history/`; routes `GET /api/v1/bookings` (customer, keyset cursor) and `GET /api/v1/bookings/{id}` (customer or guest). Contact is decrypted and masked on the server; the API-20 payment summary is included.
+- pgTAP 252 tests (24 new); Vitest 293 tests (7 new); end-to-end run against local Supabase Auth + DB.

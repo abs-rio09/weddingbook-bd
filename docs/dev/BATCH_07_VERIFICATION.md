@@ -73,3 +73,23 @@ Payment concurrency check (two real connections): the same validated capture arr
 - Admin payment routes end-to-end at aal2 need a TOTP enrolment for the admin fixture; covered by pgTAP and unit tests.
 - Hosted scheduler for the poll job: the endpoint exists; nothing schedules it yet (no hosted resources).
 - API-53/69 case listing/detail and refund verification from provider evidence.
+
+## B07-04 (backend slice) — Booking history (API-16) and booking detail (API-17)
+
+- Branch: `agent/B07-04`. Starting SHA: `bfdb415` (main after #83). Read-only; no new role, no writes.
+
+### Local results (2026-12-13)
+| Command | Result |
+|---|---|
+| `npm run test:db` | pass, 9 files / 252 tests (24 history) + calendar, booking and payment concurrency checks ok |
+| `npm test` | pass, 32 files / 293 tests (7 new) |
+| `npm run lint`, `typecheck`, `build`, `check:planning` | pass; 1 new route file, GET added to `/api/v1/bookings` |
+| End-to-end against local Supabase Auth + DB (`next dev`) | pass, see below |
+
+End-to-end run: guest booking → detail 200 with masked contact (`D***`, `h***@example.invalid`, `***77`), payment summary `none`, actions `pay_advance`; detail without actor mode → 400; guest asking for history → 400 (customer only); no guest cookie → 401; booking reference instead of id → 404. Customer: three bookings → history page 1 (2 items, cursor) → page 2 (1 item, no cursor); malformed cursor → 400; customer reading the guest booking → 404; own detail → 200; history without a session → 401.
+
+pgTAP checks: EXECUTE only for app_read, private owner check, STABLE; own bookings only, (createdAt, id) order, limit, cursor without repeats, no contact data in the list, money as integer strings, status filter, invalid status/limit, admin refused; customer and guest detail, allowed actions for live and expired bookings, contact only as ciphertext; guest grant never opens another booking or a customer booking; another account and an expired grant get 404.
+
+### Not run / not applicable
+- Cancellation (API-18), profile (API-24/25) and step-up: not in this slice.
+- Contact reveal: none here (admin API-65 is separate).
