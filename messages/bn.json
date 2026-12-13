@@ -1,4 +1,32 @@
 {
+  "adminDashboard": {
+    "preview": "নমুনা: কাল্পনিক তথ্য, সাইন-ইন ও অনুমতি এখনো চালু নয়",
+    "navigation": "প্রশাসকের নমুনা নেভিগেশন",
+    "titles": { "overview": "প্রশাসকের ড্যাশবোর্ড", "workers": "সেবাদাতা", "catalog": "সেবার তালিকা", "bookings": "বুকিং", "payments": "পেমেন্ট পর্যালোচনা", "reviews": "মতামত", "audit": "কার্যক্রমের নথি" },
+    "statsNote": "নিচের সংখ্যাগুলো শুধু এই নমুনার কাল্পনিক তথ্যের হিসাব।",
+    "records": "কাল্পনিক নমুনা নথি",
+    "reference": "রেফারেন্স",
+    "details": "বিবরণ",
+    "status": "অবস্থা",
+    "action": "করণীয়",
+    "amount": "নমুনা অর্থের পরিমাণ",
+    "statuses": { "pending": "পর্যালোচনার অপেক্ষায়", "confirmed": "নিশ্চিত", "published": "প্রকাশিত", "recorded": "নথিভুক্ত", "open": "পর্যালোচনা চলছে" },
+    "actions": { "recheck": "আবার যাচাই", "refund": "ফেরতের অনুরোধ", "resolve": "নিষ্পত্তি", "review": "পর্যালোচনা" },
+    "reasons": {
+      "amount_mismatch": "অর্থের পরিমাণ মেলেনি",
+      "currency_mismatch": "মুদ্রা মেলেনি",
+      "high_risk": "উচ্চ ঝুঁকি",
+      "late_capture": "বিলম্বে অর্থ গ্রহণ",
+      "extra_capture": "অতিরিক্ত অর্থ গ্রহণ",
+      "provider_id_conflict": "প্রদানকারীর পরিচিতিতে দ্বন্দ্ব",
+      "worker_unavailable": "সেবাদাতা অনুপলব্ধ",
+      "refund_review": "অর্থ ফেরত পর্যালোচনা"
+    },
+    "confirm": "করণীয় পর্যালোচনা",
+    "unavailable": "নমুনায় এই সুবিধা চালু নয়",
+    "noChange": "কোনো অনুরোধ পাঠানো হয়নি এবং বুকিং, পেমেন্ট বা নথি বদলানো হয়নি।",
+    "close": "বন্ধ করুন"
+  },
   "shell": {
     "brand": "WeddingBook BD",
     "home": "হোম",

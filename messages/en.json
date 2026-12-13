@@ -1,4 +1,32 @@
 {
+  "adminDashboard": {
+    "preview": "Preview: fictional data, sign-in and permissions not active yet",
+    "navigation": "Admin preview navigation",
+    "titles": { "overview": "Admin overview", "workers": "Workers", "catalog": "Catalog", "bookings": "Bookings", "payments": "Payment cases", "reviews": "Reviews", "audit": "Audit log" },
+    "statsNote": "Counts below describe only the fictional records in this preview.",
+    "records": "Fictional preview records",
+    "reference": "Reference",
+    "details": "Details",
+    "status": "Status",
+    "action": "Actions",
+    "amount": "Sample amount",
+    "statuses": { "pending": "Pending review", "confirmed": "Confirmed", "published": "Published", "recorded": "Recorded", "open": "Open review" },
+    "actions": { "recheck": "Recheck", "refund": "Request refund", "resolve": "Resolve", "review": "Review" },
+    "reasons": {
+      "amount_mismatch": "Amount mismatch",
+      "currency_mismatch": "Currency mismatch",
+      "high_risk": "High risk",
+      "late_capture": "Late capture",
+      "extra_capture": "Extra capture",
+      "provider_id_conflict": "Provider identifier conflict",
+      "worker_unavailable": "Worker unavailable",
+      "refund_review": "Refund review"
+    },
+    "confirm": "Review action",
+    "unavailable": "Not available in preview",
+    "noChange": "No request was sent and no booking, payment or record was changed.",
+    "close": "Close"
+  },
   "shell": {
     "brand": "WeddingBook BD",
     "home": "Home",
