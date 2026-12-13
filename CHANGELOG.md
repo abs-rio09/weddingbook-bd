@@ -91,3 +91,8 @@
 - Migration 20261213000100: read-only `booking_list` (API-16) and `booking_detail` (API-17) owned by `wb_booking_owner`, executed by app_read; owner check `booking_reader` (active customer, or the live booking-scope guest grant of exactly that booking; everyone else gets a generic 404).
 - Server `src/server/history/`; routes `GET /api/v1/bookings` (customer, keyset cursor) and `GET /api/v1/bookings/{id}` (customer or guest). Contact is decrypted and masked on the server; the API-20 payment summary is included.
 - pgTAP 252 tests (24 new); Vitest 293 tests (7 new); end-to-end run against local Supabase Auth + DB.
+
+## B07-04 (slice 2) — Booking cancellation (API-18) — 2026-12-13
+- Migration 20261213000200: `booking_cancel` (app_mutate, owner `wb_booking_owner`). `pending_payment` → `cancelled` and the owned hold is released; `confirmed` → `cancellation_requested` with one pending cancellation request (slot kept; decision and refund are admin work). Idempotency-Key with keyed fingerprint; audit. Guests need a fresh step-up (10 minutes, same booking), otherwise `STEP_UP_REQUIRED` (WB403).
+- Route `POST /api/v1/bookings/{id}/cancel` (exact Origin, X-WB-Actor-Mode, guest CSRF).
+- pgTAP 274 tests (22 new); Vitest 296 tests; end-to-end run including guest step-up via API-11/12.
