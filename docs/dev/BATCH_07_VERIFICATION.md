@@ -109,3 +109,19 @@ pgTAP checks: EXECUTE only for app_read, private owner check, STABLE; own bookin
 End-to-end run: guest booking; cancel with a wrong CSRF token → 403; cancel without step-up → 403 `STEP_UP_REQUIRED`; step-up challenge (API-11, purpose step_up) → 202; captured code → verify 200 (same grant); cancel without reason → 400; cancel → 200 `cancelled`; same key → 200 replay; new key → 409 `INVALID_STATE`; detail shows `cancelled`; customer cancelling the guest booking → 404. The released date is booked again by the customer (201), paid through the fake gateway, then cancel → 200 `cancellation_requested`. DB: the cancelled booking holds no slot; the confirmed one keeps `reserved` with one pending request.
 
 pgTAP checks: EXECUTE only for app_mutate; pending → cancelled with hold released and `cancelled_at`; replay, idempotency conflict, no second change, one audit row; confirmed → request with the slot kept and one pending request, no second request; guest without step-up, with an 11-minute-old step-up and on another booking refused; guest with fresh step-up cancels and the hold is released; admin as owner, bad key and empty reason refused.
+
+## B07-04 (slice 3) — Customer profile (API-24/25)
+
+- Branch: `agent/B07-04-profile` (from main `150fae7`; main with the cancellation PR merged in afterwards).
+
+### Local results (2026-12-13)
+| Command | Result |
+|---|---|
+| `npm run test:db` | pass, 10 files / 268 tests (16 profile) + 3 concurrency checks ok |
+| `npm test` | pass, 33 files / 297 tests (4 new) |
+| `npm run lint`, `typecheck`, `build`, `check:planning` | pass; 1 new route file |
+| End-to-end against local Supabase Auth + DB (`next dev`) | pass, see below |
+
+End-to-end run: profile without a session → 401; customer → 200 `{displayName, phone, updatedAt}`; PATCH without Origin → 403; PATCH with `email` → 400; PATCH name (Bangla) + phone → 200; the same stale `expectedUpdatedAt` again → 409 `PROFILE_CHANGED`; clearing the phone → 200; admin → 403.
+
+pgTAP checks: EXECUTE per pool; own profile without internal ids or role; admin and worker refused (42501); trimmed name, phone set and cleared, one audit row per change with field names only; bad phone, long name, empty change and stale version refused.
