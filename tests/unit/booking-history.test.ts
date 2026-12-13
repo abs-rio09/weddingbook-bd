@@ -23,6 +23,7 @@ function store(over: Partial<HistoryStore> = {}): HistoryStore {
     list: vi.fn(async () => ({ items: [], nextCursor: { createdAt: "2027-01-01T00:00:00.000000+00:00", id: U(4) } })),
     detail: vi.fn(async () => detail),
     payment: vi.fn(async () => ({ captureStatus: "none" })),
+    cancel: vi.fn(async () => { throw new Error("unused"); }),
     ...over,
   };
 }
@@ -76,5 +77,34 @@ describe("masks", () => {
     expect(maskPhone("12")).toBe("***");
     expect(maskName("  নমুনা")).toBe("ন***");
     expect(maskName("")).toBe("***");
+  });
+});
+
+describe("booking cancel (API-18)", () => {
+  const KEY = "cancel-key-000000001";
+  const cancelStore = (over: Partial<HistoryStore> = {}) => store({
+    cancel: vi.fn(async (bookingId: string) => ({ bookingId, status: "cancelled" as const, replay: false })), ...over,
+  });
+  it("cancels with a keyed fingerprint bound to the booking", async () => {
+    const s = cancelStore();
+    const out = await createHistoryService(s, keys).cancel(U(1), guest, { reason: " Plans changed " }, KEY);
+    expect(out).toEqual({ status: 200, body: { bookingId: U(1), status: "cancelled" } });
+    const [, , key, fp, reason] = (s.cancel as ReturnType<typeof vi.fn>).mock.calls[0];
+    expect([key, reason]).toEqual([KEY, "Plans changed"]);
+    expect(fp).toMatch(/^[A-Za-z0-9_-]{20,}$/);
+    expect(fp).not.toContain("Plans");
+  });
+  it("requires reason and key, and refuses extra fields", async () => {
+    const svc = createHistoryService(cancelStore(), keys);
+    expect((await svc.cancel(U(1), guest, {}, KEY)).code).toBe("INVALID_INPUT");
+    expect((await svc.cancel(U(1), guest, { reason: "x" }, null)).code).toBe("INVALID_INPUT");
+    expect((await svc.cancel(U(1), guest, { reason: "x", status: "cancelled" }, KEY)).code).toBe("INVALID_INPUT");
+    expect((await svc.cancel("nope", guest, { reason: "x" }, KEY)).code).toBe("NOT_FOUND");
+  });
+  it("maps step-up, state and idempotency errors", async () => {
+    for (const [state, code] of [["WB403", "STEP_UP_REQUIRED"], ["WB424", "INVALID_STATE"], ["WB412", "IDEMPOTENCY_CONFLICT"]]) {
+      const svc = createHistoryService(cancelStore({ cancel: async () => { throw new HistoryDbError(state); } }), keys);
+      expect((await svc.cancel(U(1), guest, { reason: "x" }, KEY)).code).toBe(code);
+    }
   });
 });

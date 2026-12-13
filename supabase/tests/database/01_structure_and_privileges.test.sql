@@ -50,8 +50,8 @@ select is(
                                  'service_offers', 'worker_day_slots', 'guest_grants', 'idempotency_requests')
                      and cmd in ('SELECT', 'UPDATE')
                    or tablename in ('policy_versions', 'guest_principals') and cmd = 'SELECT'
-                   or tablename = 'bookings' and cmd in ('SELECT', 'INSERT')
-                   or tablename = 'booking_contacts' and cmd in ('SELECT', 'INSERT')
+                   or tablename = 'bookings' and cmd in ('SELECT', 'INSERT', 'UPDATE')
+                   or tablename in ('booking_contacts', 'cancellation_requests') and cmd in ('SELECT', 'INSERT')
                    or tablename in ('idempotency_requests', 'audit_events') and cmd = 'INSERT'))
      and not (roles = '{wb_payment_owner}'
               and (tablename in ('accounts', 'worker_profiles', 'guest_grants', 'worker_day_slots', 'bookings',
