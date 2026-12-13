@@ -126,6 +126,21 @@
       "page": "Page {page} of {count}"
     }
   },
+  "legal": {
+    "preview": "Preview: fictional data, sign-in and permissions not active yet",
+    "demoNotice": "Demo text only — not a live service policy or agreement.",
+    "navigation": "Demo information pages",
+    "scope": "About this preview",
+    "next": "Before real services are offered",
+    "browse": "Browse demo workers",
+    "track": "Try demo booking tracking",
+    "pages": {
+      "terms": { "title": "Demo terms", "scope": "This interface demonstrates individual service booking with fictional records. It does not create a real reservation, service agreement or purchase.", "next": "Reviewed company terms, service scope and approved booking rules are required before accepting real customers. No production agreement is presented here." },
+      "privacy": { "title": "Demo privacy information", "scope": "Use fictional details only. Do not enter real contact details, identity documents or passwords. The language preference uses the wb_locale cookie.", "next": "A reviewed privacy notice must describe the real service, data use, retention and contact channels before launch. This demo text does not certify compliance." },
+      "cancellation": { "title": "Demo cancellation information", "scope": "No real cancellation or refund can be requested through these preview pages. Sample amounts and payment labels are fictional, not refund promises.", "next": "Cancellation, refund and settlement rules must be reviewed and published before real bookings or payments are enabled." },
+      "help": { "title": "Preview help", "scope": "Browse sample workers, compare services and explore the mock booking journey. Tracking uses only the fictional details shown on its preview page.", "next": "Live support and real account services are not active. No support phone number or email has been supplied for this preview; do not send personal records." }
+    }
+  },
   "profile": {
     "demoBio": "Fictional demo worker for WeddingBook BD. Not a real person.",
     "gallery": "Portfolio",
