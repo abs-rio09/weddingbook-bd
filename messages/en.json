@@ -279,5 +279,26 @@
     "paid": "Advance paid",
     "due": "Due on the event day",
     "privacy": "Contact details are hidden. This view closes when you leave the page."
+  },
+  "workerDashboard": {
+    "preview": "Preview: fictional data, sign-in and permissions not active yet",
+    "navigation": "Worker preview navigation",
+    "titles": { "dashboard": "Worker dashboard", "jobs": "My jobs", "job": "Job details", "calendar": "My calendar", "profile": "My profile" },
+    "overview": "Explore sample jobs, availability and your fictional profile.",
+    "date": "Date",
+    "status": "Status",
+    "statuses": { "confirmed": "Confirmed", "cancellation_requested": "Cancellation requested" },
+    "kinds": { "open": "Open", "blocked": "Blocked", "held": "Held", "reserved": "Reserved", "past": "Past" },
+    "actions": { "block_date": "Block date", "unblock_date": "Unblock date" },
+    "calendarHelp": "Preview of the next 90 days. Only open or blocked dates can change. Held, reserved and past dates are read only.",
+    "locked": "Read only",
+    "localChange": "Local preview changed; not saved to the server.",
+    "noContacts": "No real customer details are included in this preview.",
+    "notFound": "This demo job was not found.",
+    "name": "Display name",
+    "email": "Demo email",
+    "submit": "Review changes",
+    "invalidName": "Enter at least two non-space characters.",
+    "noSave": "Saving is not available in preview. No profile was changed."
   }
 }

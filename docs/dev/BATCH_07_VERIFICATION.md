@@ -94,9 +94,25 @@ pgTAP checks: EXECUTE only for app_read, private owner check, STABLE; own bookin
 - Cancellation (API-18), profile (API-24/25) and step-up: not in this slice.
 - Contact reveal: none here (admin API-65 is separate).
 
+## B07-04 (slice 2) — Booking cancellation (API-18)
+
+- Branch: `agent/B07-04-cancel` (on top of `agent/B07-04`).
+
+### Local results (2026-12-13)
+| Command | Result |
+|---|---|
+| `npm run test:db` | pass, 10 files / 274 tests (22 cancel) + 3 concurrency checks ok |
+| `npm test` | pass, 32 files / 296 tests (3 new) |
+| `npm run lint`, `typecheck`, `build` | pass; 1 new route file |
+| End-to-end against local Supabase Auth + DB (`next dev`, fake gateway) | pass, see below |
+
+End-to-end run: guest booking; cancel with a wrong CSRF token → 403; cancel without step-up → 403 `STEP_UP_REQUIRED`; step-up challenge (API-11, purpose step_up) → 202; captured code → verify 200 (same grant); cancel without reason → 400; cancel → 200 `cancelled`; same key → 200 replay; new key → 409 `INVALID_STATE`; detail shows `cancelled`; customer cancelling the guest booking → 404. The released date is booked again by the customer (201), paid through the fake gateway, then cancel → 200 `cancellation_requested`. DB: the cancelled booking holds no slot; the confirmed one keeps `reserved` with one pending request.
+
+pgTAP checks: EXECUTE only for app_mutate; pending → cancelled with hold released and `cancelled_at`; replay, idempotency conflict, no second change, one audit row; confirmed → request with the slot kept and one pending request, no second request; guest without step-up, with an 11-minute-old step-up and on another booking refused; guest with fresh step-up cancels and the hold is released; admin as owner, bad key and empty reason refused.
+
 ## B07-04 (slice 3) — Customer profile (API-24/25)
 
-- Branch: `agent/B07-04-profile` (from main `150fae7`, independent of the cancellation PR).
+- Branch: `agent/B07-04-profile` (from main `150fae7`; main with the cancellation PR merged in afterwards).
 
 ### Local results (2026-12-13)
 | Command | Result |

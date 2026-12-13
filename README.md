@@ -23,6 +23,7 @@ A wedding and event service booking platform for Bangladesh. Find, compare and h
 | Booking quote and checkout reservation (server API) | Done |
 | Payments: fake gateway, sandbox adapter and reconciliation (server API) | Done |
 | Booking history and booking detail (server API) | Done |
+| Booking cancellation with guest step-up (server API) | Done |
 | Customer profile (server API) | In review |
 
 Detailed task status: [docs/STATUS.md](docs/STATUS.md).
