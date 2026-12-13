@@ -25,3 +25,6 @@ next-env.d.ts
 
 # Local mail capture (OTP codes in plain text, never commit)
 .mail-capture/
+
+# Local fake payment gateway ledger (never commit)
+.fake-gateway/

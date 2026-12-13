@@ -14,6 +14,7 @@ Planning only. Template [env.example.txt](env.example.txt) is documentation, not
 | WB_GUEST_OTP_HMAC_KEY, WB_CONTACT_LOOKUP_HMAC_KEY, WB_CSRF_KEY | server secret | distinct cryptographic keys; versioned rotation, min 256-bit random, no hardcoded keys |
 | WB_DATA_KEYSET | server secret | versioned AEAD keys; authorized decrypt only; backup/rotation plan |
 | WB_PAYMENT_MODE | server | fake/local test or sandbox; live rejected |
+| WB_FAKE_GATEWAY_KEY | server, local/test only | signs fake gateway validation ids; fake mode refused outside WB_ENV local/test |
 | SSLCOMMERZ_STORE_ID, SSLCOMMERZ_STORE_PASSWORD | payment server only | sandbox credentials only; required iff sandbox adapter selected |
 | WB_PAYMENT_HOST_ALLOWLIST | server | deployment-reviewed provider origins, fixed by environment; never client configurable |
 | WB_MAIL_MODE | server | capture/local or approved sandbox delivery; no public mail in CI |

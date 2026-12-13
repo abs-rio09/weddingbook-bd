@@ -80,3 +80,9 @@
 - Seed: demo policy `content_digest` is now the SHA-256 of `docs/dev/DEMO_POLICY.md` (contract pattern).
 - Server `src/server/booking/` and routes `/api/v1/policies/current`, `/api/v1/checkout/quote`, `/api/v1/bookings` (X-WB-Actor-Mode, Idempotency-Key, Origin + session-bound CSRF for guests). Contact fields encrypted per field.
 - `npm run test:db` also runs `tests/db/booking-concurrency.mjs`. pgTAP 185 tests; Vitest 233 tests; end-to-end run (guest and customer) against local Supabase Auth + DB.
+
+## B07-03 — Payment attempts, validation, allocation and reconciliation (backend) — 2026-12-12
+- Migration 20261212000300: `wb_payment_owner`; `payment_start` / `payment_status` / admin recheck, refund request and case resolve (app_mutate); `payment_session_set`, `payment_initiation_unknown`, `payment_apply_evidence`, `payment_due_checks` (app_payment). One unresolved attempt per booking, deduplicated evidence, allocation exactly once, review cases for amount/currency mismatch, high risk, late capture, extra capture and provider id conflicts. Sandbox environment only.
+- Server `src/server/payment/`: local fake gateway (signed validation ids, ledger in `.fake-gateway/`), SSLCommerz **sandbox** adapter (fixed sandbox host, not called in tests), exact BDT/poisha conversion, polling job.
+- Routes API-19/20 (`/api/v1/bookings/{id}/payment-attempts`, `/payment-status`), API-21/22 (`/api/v1/payments/sslcommerz/ipn`, `/return/{outcome}` → 303 `/booking/result`), API-54/55/56 (admin, AAL2), internal `/api/v1/internal/payment-poll` (Bearer `WB_JOB_AUTH_SECRET`), local-only fake checkout pages.
+- `npm run test:db` also runs `tests/db/payment-concurrency.mjs`. pgTAP 228 tests; Vitest 266 tests; end-to-end run against local Supabase Auth + DB with the fake gateway.
