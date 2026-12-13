@@ -58,6 +58,32 @@
       "sylhet": "Sylhet"
     }
   },
+  "services": {
+    "preview": "Preview: fictional data, sign-in and permissions not active yet",
+    "title": "Explore services",
+    "intro": "Choose one service for your event. A full wedding package is not required.",
+    "browse": "Browse demo workers",
+    "compare": "Compare demo offers"
+  },
+  "compare": {
+    "preview": "Preview: fictional data, sign-in and permissions not active yet",
+    "title": "Compare offers",
+    "intro": "Choose two or three fictional offers. Prices and availability must be rechecked before a real booking.",
+    "invalid": "Select two or three different available demo offers.",
+    "demo": "Fictional demo offer",
+    "offer": "Demo service",
+    "price": "Total price",
+    "advance": "Estimated advance",
+    "duration": "Duration",
+    "includes": "Includes",
+    "excludes": "Not included",
+    "profile": "View worker profile",
+    "choose": "Choose sample offers",
+    "submit": "Compare selected offers",
+    "seeProfile": "See the worker profile for full details.",
+    "offerTitles": { "Basic package": "Basic service", "Full day package": "Full-day service" },
+    "scope": { "Single session": "Single session", "Full day": "Full day", "Second event session": "Second event session", "Travel outside the city": "Travel outside the city", "4 hours": "4 hours", "10 hours": "10 hours" }
+  },
   "workers": {
     "tile": {
       "from": "From",
