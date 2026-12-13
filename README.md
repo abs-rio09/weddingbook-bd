@@ -21,7 +21,8 @@ A wedding and event service booking platform for Bangladesh. Find, compare and h
 | Search, worker profiles and compare | Planned |
 | Worker calendar: block, unblock and hold expiry (server API) | Done |
 | Booking quote and checkout reservation (server API) | Done |
-| Payments: fake gateway, sandbox adapter and reconciliation (server API) | In review |
+| Payments: fake gateway, sandbox adapter and reconciliation (server API) | Done |
+| Booking history and booking detail (server API) | In review |
 
 Detailed task status: [docs/STATUS.md](docs/STATUS.md).
 
