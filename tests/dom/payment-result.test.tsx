@@ -17,7 +17,10 @@ describe("generic payment result", () => {
       const view = render(<PaymentResultView locale={locale} payment={payment} />);
       expect(screen.getByRole("heading", { name: t.states[key] })).toBeVisible();
       expect(screen.getByText(t.preview)).toBeVisible();
-      expect(screen.getByText(formatBDT(payment.verifiedAdvanceMinor, locale))).toBeVisible();
+      // Preserve the formatter's NBSP: assert exact money text, not normalized spaces.
+      const exact = { normalizer: (text: string) => text };
+      expect(screen.getByText(formatBDT(payment.verifiedAdvanceMinor, locale), exact)).toBeVisible();
+      expect(screen.getByText(formatBDT(payment.outstandingMinor, locale), exact)).toBeVisible();
       view.unmount();
     }
   });
