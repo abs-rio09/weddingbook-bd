@@ -101,3 +101,8 @@
 - Migration 20261213000300: `customer_profile_get` (app_read) and `customer_profile_update` (app_mutate), owner `wb_identity_owner`. Only the active customer of the verified subject; displayName and phone only (email stays with the auth provider); optimistic concurrency with `expectedUpdatedAt` (stale → 409 `PROFILE_CHANGED`); audit records changed field names, not values.
 - Route `GET/PATCH /api/v1/customer/profile` (auth wrapper: exact Origin on PATCH, live customer role).
 - pgTAP 268 tests (16 new); Vitest 297 tests; end-to-end run against local Supabase Auth + DB.
+
+## B06-08 (slice 1) — Live catalogue pages — 2026-12-13
+- `/workers` and `/workers/[slug]` read the real catalogue (API-01/02/03/04/63) when `WB_DB_READ_URL` is set; fictional mocks otherwise.
+- New `src/server/catalog/pages.ts` (validated filters, bounded cursor paging, Dhaka-day 90-day availability) and route `loading.tsx` fallbacks.
+- Vitest 312 tests (7 new); Playwright 56 passed (mock mode); live check against local Supabase.

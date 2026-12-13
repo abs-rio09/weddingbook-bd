@@ -132,3 +132,21 @@ pgTAP B06-05 checks: EXECUTE boundaries (app_mutate / app_read / app_delivery / 
 - Real email delivery: not authorized (`WB_MAIL_SEND_BUDGET=0`); capture only.
 - Concurrency under parallel requests is covered by advisory locks and `for update` row locks, not by a load test.
 - Frontend forms for guest checkout/track (ChatGPT, B06-07) are not part of this PR; they use `getGuestCsrfToken()`.
+
+## B06-08 (slice 1) — Live catalogue pages
+
+- Branch: `feat/B06-08-live-catalog` (from main `a6181c0`). No schema, RLS, API or package change.
+
+### Local results (2026-12-13)
+| Command | Result |
+|---|---|
+| `npm run lint`, `typecheck`, `check:planning` | pass |
+| `npm test` | pass, 35 files / 312 tests (7 new in `tests/unit/catalog-pages.test.ts`) |
+| `npm run test:e2e` (builds, mock mode, desktop + 360px) | pass, 56 passed, 2 skipped |
+| Live `next dev` with `WB_DB_READ_URL` against local Supabase seed | pass, see below |
+
+Live run: `/workers` lists the seeded workers; `?city=dhaka&category=photography` shows only Dhaka photographers; `?date=2027-02-30` shows field errors and makes no DB call; `/workers/ayaan-photography-1` renders the seeded profile (API-04 returns 90 days); `/workers/nope` renders not found. No "uncached data" errors after adding the route `loading.tsx` boundaries.
+
+### Not run / not applicable
+- Checkout, track, result and dashboard wiring: later B06-08 slices.
+- Worker images: media signing arrives with storage (B07-05), so live tiles show no photo yet.
