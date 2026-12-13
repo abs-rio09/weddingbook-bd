@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { createHmac } from "node:crypto";
 import { open, type GuestKeys } from "@/server/guest/crypto";
 
 /** API-16 / API-17 read model. Contact fields arrive as ciphertext and leave masked. */
@@ -28,6 +29,10 @@ export const detailResult = z.object({
   contact: z.object({ nameCiphertext: z.string(), emailCiphertext: z.string(), phoneCiphertext: z.string() }).nullable(),
 });
 
+export const cancelResult = z.strictObject({
+  bookingId: z.uuid(), status: z.enum(["cancelled", "cancellation_requested"]), replay: z.boolean(),
+});
+
 export class HistoryDbError extends Error {
   constructor(readonly sqlState: string) {
     super(sqlState);
@@ -40,6 +45,8 @@ export type Cursor = { createdAt: string; id: string };
 export interface HistoryStore {
   list(authUserId: string, status: string | null, after: Cursor | null, limit: number): Promise<z.infer<typeof listResult>>;
   detail(bookingId: string, actor: ReadActor): Promise<z.infer<typeof detailResult>>;
+  cancel(bookingId: string, actor: ReadActor, key: string, fingerprint: string, reason: string):
+    Promise<z.infer<typeof cancelResult>>;
   /** API-20 summary for the same actor; null when the payment pool is not configured. */
   payment(bookingId: string, actor: ReadActor): Promise<unknown | null>;
 }
@@ -48,6 +55,7 @@ export type Outcome = { status: number; body?: unknown; code?: string };
 const fail = (status: number, code: string): Outcome => ({ status, code });
 const ERRORS: Record<string, Outcome> = {
   P0002: fail(404, "NOT_FOUND"), "42501": fail(403, "FORBIDDEN"), "22023": fail(400, "INVALID_INPUT"),
+  WB403: fail(403, "STEP_UP_REQUIRED"), WB412: fail(409, "IDEMPOTENCY_CONFLICT"), WB424: fail(409, "INVALID_STATE"),
 };
 export const HISTORY_SQLSTATES = new Set(Object.keys(ERRORS));
 
@@ -77,6 +85,9 @@ export function maskName(name: string): string {
   return first ? `${first}***` : "***";
 }
 
+const idempotencyKey = z.string().regex(/^[A-Za-z0-9._-]{16,128}$/);
+const cancelBody = z.strictObject({ reason: z.string().trim().min(1).max(1000) });
+
 const query = z.object({
   status: status.optional(),
   limit: z.coerce.number().int().min(1).max(50).default(20),
@@ -94,6 +105,10 @@ export function decodeCursor(value: string): Cursor | null {
     return null;
   }
 }
+
+/** Keyed fingerprint of the cancel request (the reason is never stored unkeyed in idempotency rows). */
+export const cancelFingerprint = (keys: GuestKeys, bookingId: string, reason: string) =>
+  createHmac("sha256", keys.otp).update(`idem|booking.cancel|${bookingId}|${reason}`).digest("base64url");
 
 export function createHistoryService(store: HistoryStore, keys: GuestKeys) {
   function reveal(field: "name" | "email" | "phone", ciphertext: string): string {
@@ -133,6 +148,19 @@ export function createHistoryService(store: HistoryStore, keys: GuestKeys) {
           payment = null;  // the booking still shows; the client can poll API-20
         }
         return { status: 200, body: { ...rest, contact: masked, payment } };
+      });
+    },
+    /**
+     * API-18: pending -> cancelled (hold released); confirmed -> cancellation_requested.
+     * Guests need a fresh step-up (API-11 purpose step_up) for this booking; else 403 STEP_UP_REQUIRED.
+     */
+    async cancel(bookingId: string, actor: ReadActor, input: unknown, key: string | null): Promise<Outcome> {
+      if (!z.uuid().safeParse(bookingId).success) return fail(404, "NOT_FOUND");
+      const body = cancelBody.safeParse(input);
+      if (!body.success || !idempotencyKey.safeParse(key).success) return fail(400, "INVALID_INPUT");
+      return run(async () => {
+        const r = await store.cancel(bookingId, actor, key!, cancelFingerprint(keys, bookingId, body.data.reason), body.data.reason);
+        return { status: 200, body: { bookingId: r.bookingId, status: r.status } };
       });
     },
   };
