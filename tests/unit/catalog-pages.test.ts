@@ -6,7 +6,7 @@ vi.mock("server-only", () => ({}));
 const getCatalog = vi.fn<() => CatalogRepository | null>();
 vi.mock("@/server/catalog", () => ({ getCatalog: () => getCatalog() }));
 
-const { dhakaToday, loadWorkerProfile, loadWorkerSearch, toLiveSearchable, MAX_SEARCH_WORKERS } = await import(
+const { dhakaToday, loadCheckout, loadWorkerProfile, loadWorkerSearch, toLiveSearchable, MAX_SEARCH_WORKERS } = await import(
   "@/server/catalog/pages"
 );
 
@@ -87,5 +87,18 @@ describe("catalogue page data (B06-08)", () => {
     expect(item.availableDates).toEqual([]);
     expect(dhakaToday(new Date("2027-01-01T17:59:00Z"))).toBe("2027-01-01");
     expect(dhakaToday(new Date("2027-01-01T18:00:00Z"))).toBe("2027-01-02");
+  });
+
+  it("finds a live checkout offer with its worker city and open dates only", async () => {
+    getCatalog.mockReturnValue(null);
+    expect((await loadCheckout(mockWorkerDetail.offers[0].id, new Date()))?.source).toBe("mock");
+    const catalog = repo({ listWorkers: vi.fn(async () => ({ items: [mockWorkerDetail], nextCursor: null })) });
+    getCatalog.mockReturnValue(catalog);
+    const data = await loadCheckout(mockWorkerDetail.offers[0].id, new Date());
+    expect(data?.source).toBe("live");
+    expect(data?.eventCityId).toBe(mockWorkerDetail.city.id);
+    expect(data?.context.dates).toEqual(mockAvailability.dates.filter((d) => d.available).map((d) => d.date));
+    expect(await loadCheckout("not-a-uuid", new Date())).toBeNull();
+    expect(await loadCheckout("99999999-9999-4999-8999-999999999999", new Date())).toBeNull();
   });
 });

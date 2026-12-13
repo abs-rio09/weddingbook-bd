@@ -2,13 +2,13 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { CheckoutFlow } from "@/components/booking/checkout-flow";
 import { findMockCheckout, isBdMobile, isEmail, remainingMinor } from "@/lib/catalog/mock-checkout";
 import { formatBDT } from "@/lib/format/bdt";
 import { mockWorkerDetail } from "@/lib/mocks/catalog";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const context = findMockCheckout(mockWorkerDetail.offers[0].id)!;
 
 describe("mock checkout helpers", () => {
@@ -76,5 +76,49 @@ describe("checkout flow", () => {
     render(<CheckoutFlow locale="en" context={{ ...context, dates: [] }} />);
     expect(screen.getByRole("alert")).toHaveTextContent("no published dates");
     expect(screen.queryByRole("button", { name: "Continue" })).not.toBeInTheDocument();
+  });
+});
+
+describe("live checkout flow", () => {
+  const live = { preCsrf: "pre", eventCityId: "11111111-1111-4111-8111-111111111111", offerId: context.offer.id };
+  const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
+
+  it("shows the server quote, an 8-digit code, address and terms, then the API error", async () => {
+    const fetcher = vi.fn(async (path: string) => {
+      if (path === "/api/v1/checkout/quote") return json(200, { data: { available: true, offerVersion: 1, policyId: live.eventCityId, totalMinor: "1000000", advanceMinor: "300000", balanceMinor: "700000" } });
+      if (path === "/api/v1/guest/challenges") return json(202, { data: { challengeId: "c" } });
+      if (path === "/api/v1/guest/challenges/c/verify") return json(200, { data: { csrfToken: "g" } });
+      return json(409, { error: { code: "DATE_UNAVAILABLE" } });
+    });
+    vi.stubGlobal("fetch", fetcher);
+    const user = userEvent.setup();
+    render(<CheckoutFlow locale="en" context={context} live={live} />);
+    expect(screen.getByRole("note")).toHaveTextContent("fake gateway");
+    await user.selectOptions(screen.getByLabelText("Event date"), "2027-01-15");
+    await user.selectOptions(screen.getByLabelText("Event type"), "holud");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect((await screen.findByText(/Advance now \(server quote\)/)).textContent).toContain(formatBDT("300000", "en"));
+
+    await user.type(screen.getByLabelText("Full name"), "Demo Guest");
+    await user.type(screen.getByLabelText("Email"), "guest@example.invalid");
+    await user.type(screen.getByLabelText("Mobile number"), "01712345678");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByLabelText("Event address")).toHaveAccessibleDescription("Please enter the event address.");
+    await user.type(screen.getByLabelText("Event address"), "Dhaka");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+
+    await user.type(await screen.findByLabelText("8-digit code"), "123456");
+    await user.click(screen.getByRole("button", { name: "Verify" }));
+    expect(screen.getByLabelText("8-digit code")).toHaveAccessibleDescription(/That code is not correct\./);
+    await user.type(screen.getByLabelText("8-digit code"), "78");
+    await user.click(screen.getByRole("button", { name: "Verify" }));
+
+    await user.click(await screen.findByRole("button", { name: "Book and pay advance" }));
+    expect(screen.getByText("Please accept the terms to continue.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
+    await user.click(screen.getByLabelText(/I accept the demo terms/));
+    await user.click(screen.getByRole("button", { name: "Book and pay advance" }));
+    expect(await screen.findByText("This date is no longer available. Please choose another date.")).toBeInTheDocument();
+    expect(fetcher).toHaveBeenCalledTimes(4);
   });
 });

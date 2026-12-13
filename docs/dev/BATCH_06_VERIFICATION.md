@@ -150,3 +150,23 @@ Live run: `/workers` lists the seeded workers; `?city=dhaka&category=photography
 ### Not run / not applicable
 - Checkout, track, result and dashboard wiring: later B06-08 slices.
 - Worker images: media signing arrives with storage (B07-05), so live tiles show no photo yet.
+
+## B06-08 (slice 2) — Live guest checkout
+
+- Branch: `feat/B06-08-guest-checkout` (from main `af100ec`). No schema, RLS, API, package or workflow change.
+
+### Local results (2026-12-13)
+| Command | Result |
+|---|---|
+| `npm run lint`, `typecheck` | pass |
+| `npm test` | pass, 36 files / 319 tests (5 driver unit, 1 live DOM flow, 1 loadCheckout) |
+| `npm run test:e2e` (builds, mock mode, desktop + 360px) | pass, 56 passed, 2 skipped |
+| Live browser run (`next build` + `next start`, local Supabase, mail capture, fake gateway) | pass, see below |
+
+Live run (headless Chrome): profile → offer link → checkout shows the local-demo note and 89 open dates; choosing a date and "Holud" returns the server quote (advance BDT 2,550.00); details with address → API-11 202; the 8-digit code from `.mail-capture/` → API-12 200; terms accepted → API-15 201 and API-19 200; the browser lands on `/api/v1/payments/fake/checkout/<tran>`. DB: newest booking `pending_payment`, event type `holud`, one payment attempt.
+
+Note: `next start -H 127.0.0.1` builds request URLs with `localhost`, so a local browser run on 127.0.0.1 needs `APP_ORIGIN=http://127.0.0.1:3100`; otherwise the exact-Origin check answers 403 `CSRF_INVALID` (correct behaviour).
+
+### Not run / not applicable
+- Signed-in customer checkout: later slice (needs the account UI wiring).
+- `/booking/result` still shows the preview state; wiring it to API-20 is the next slice.
