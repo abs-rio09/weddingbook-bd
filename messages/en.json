@@ -148,6 +148,24 @@
     "track": "Track a booking",
     "notFound": "This service is not available."
   },
+  "account": {
+    "preview": "Preview: fictional data, sign-in and permissions not active yet",
+    "navigation": "Account preview navigation",
+    "titles": { "login": "Sign in", "register": "Create an account", "forgot": "Reset password", "bookings": "My bookings", "profile": "My profile" },
+    "fields": { "name": "Display name", "email": "Email", "password": "Sample password" },
+    "errors": { "name": "Enter at least two non-space characters.", "email": "Enter a valid sample email address.", "password": "Enter a sample password, no more than 128 characters." },
+    "submit": { "login": "Preview sign-in", "register": "Preview registration", "forgot": "Preview reset", "profile": "Review profile" },
+    "guidance": "Use fictional values only. Do not enter a real password or contact details. Nothing is sent or saved.",
+    "inactive": "Sign-in not active in preview. No account, email or profile change was created.",
+    "historyNote": "These are fictional bookings, not an authenticated account history. Guest bookings are tracked separately.",
+    "reference": "Demo reference",
+    "date": "Event date",
+    "status": "Status",
+    "statuses": { "confirmed": "Confirmed", "pending_payment": "Awaiting advance" },
+    "total": "Sample total",
+    "advance": "Sample advance received",
+    "track": "Track a demo guest booking"
+  },
   "tracking": {
     "title": "Track a booking",
     "intro": "Enter your booking reference and the email used when booking.",
