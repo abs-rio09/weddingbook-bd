@@ -35,8 +35,9 @@ test("skip link moves focus to the main region", async ({ page }) => {
 test("current page is exposed in the navigation", async ({ page }, info) => {
   test.skip(info.project.name === "mobile-360", "navigation is collapsed on mobile");
   await page.goto("/workers");
-  await expect(page.getByRole("link", { name: "Find workers" })).toHaveAttribute("aria-current", "page");
-  await expect(page.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+  const header = page.locator("header");
+  await expect(header.getByRole("link", { name: "Find workers" })).toHaveAttribute("aria-current", "page");
+  await expect(header.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
 });
 
 test("checkout can be completed with the keyboard only", async ({ page }) => {

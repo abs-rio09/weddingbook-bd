@@ -11,7 +11,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
       <div className="mx-auto max-w-[1200px] space-y-2 px-4 py-6 text-sm text-muted md:px-8">
         <p>{t.shell.brand} — {t.shell.about}</p>
         <p>{t.shell.preview}</p>
-        <nav aria-label={t.shell.navigation + " — " + t.legal.navigation} className="space-y-3">
+        <nav aria-label={t.legal.scope} className="space-y-3">
           <ul className="flex flex-wrap gap-x-2">
             {links.primary.map(({ href, label }) => (
               <li key={href}><Link href={href} className={linkClass}>{label}</Link></li>
