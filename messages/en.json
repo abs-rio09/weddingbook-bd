@@ -332,5 +332,11 @@
     "submit": "Review changes",
     "invalidName": "Enter at least two non-space characters.",
     "noSave": "Saving is not available in preview. No profile was changed."
+  },
+  "states": {
+    "loading": "Loading preview…",
+    "empty": "No preview records to show",
+    "emptyHint": "Only fictional preview data is available here.",
+    "error": "This preview cannot show the requested information."
   }
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Modal } from "@/components/ui/modal";
 import { formatBDT } from "@/lib/format/bdt";
 import { getMessages, type Locale } from "@/lib/i18n/locale";
@@ -37,7 +38,7 @@ export function AdminView({ locale, screen }: { locale: Locale; screen: AdminScr
         <div className="grid gap-4 sm:grid-cols-3">{(["workers", "bookings", "payments"] as const).map((key) => <Card key={key}>
           <h2 className="text-lg font-semibold">{t.titles[key]}</h2><p className="text-3xl tabular-nums">{new Intl.NumberFormat(locale).format(demoAdminRows[key].length)}</p>
         </Card>)}</div>
-      </> : <>
+      </> : rows.length === 0 ? <EmptyState id="admin-empty" locale={locale} title={getMessages(locale).states.empty} description={getMessages(locale).states.emptyHint} /> : <>
         <div className="hidden md:block"><table className="w-full table-fixed border-collapse text-left">
           <caption className="pb-3 text-left text-sm text-muted">{t.records}</caption>
           <thead><tr>{[t.reference, t.details, t.status, t.action].map((label) => <th key={label} scope="col" className="border-b border-control-border p-3">{label}</th>)}</tr></thead>

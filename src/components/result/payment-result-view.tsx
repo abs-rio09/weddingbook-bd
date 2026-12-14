@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { formatBDT } from "@/lib/format/bdt";
 import { getMessages, type Locale } from "@/lib/i18n/locale";
 import type { PaymentStatus } from "@/lib/types/payment";
@@ -38,10 +39,10 @@ export function PaymentResultView({ locale, payment }: { locale: Locale; payment
     </Card>
     <section aria-labelledby="attempts-title">
       <h2 id="attempts-title" className="text-xl font-semibold">{t.attempts}</h2>
-      <ul className="mt-3 space-y-2">{payment.attempts.map((attempt) => <li key={attempt.id}>
+      {payment.attempts.length === 0 ? <EmptyState id="result-empty" locale={locale} title={getMessages(locale).states.empty} description={getMessages(locale).states.emptyHint} /> : <ul className="mt-3 space-y-2">{payment.attempts.map((attempt) => <li key={attempt.id}>
         <time dateTime={attempt.createdAt}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka" }).format(new Date(attempt.createdAt))}</time>
         {attempt.verifiedAt && <p>{t.checked}: <time dateTime={attempt.verifiedAt}>{new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone: "Asia/Dhaka" }).format(new Date(attempt.verifiedAt))}</time></p>}
-      </li>)}</ul>
+      </li>)}</ul>}
     </section>
     <Link className="inline-flex min-h-11 items-center rounded-sm underline" href="/booking/track">{t.track}</Link>
   </main>;
