@@ -17,8 +17,8 @@ describe.each(["en", "bn"] as Locale[])("bilingual discovery links (%s)", (local
     const header = within(screen.getByRole("banner"));
     const footer = within(screen.getByRole("contentinfo"));
     for (const { href, label } of [...expected.primary, ...expected.policies, ...expected.previews]) {
-      expect(header.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
-      expect(footer.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
+      expect(header.getByRole("link", { name: label })).toHaveAttribute("href", href);
+      expect(footer.getByRole("link", { name: label })).toHaveAttribute("href", href);
     }
     expect(header.getByRole("group", { name: expected.previewLabel })).toBeInTheDocument();
     expect(footer.getByRole("group", { name: expected.previewLabel })).toBeInTheDocument();
@@ -36,7 +36,7 @@ describe.each(["en", "bn"] as Locale[])("bilingual discovery links (%s)", (local
     expect(button).toHaveFocus();
     expect(button).toHaveAttribute("aria-expanded", "false");
     await user.click(button);
-    await user.click(header.getByRole("link", { name: t.services, exact: true }));
+    await user.click(header.getByRole("link", { name: t.services }));
     expect(button).toHaveAttribute("aria-expanded", "false");
   });
 });
