@@ -170,3 +170,21 @@ Note: `next start -H 127.0.0.1` builds request URLs with `localhost`, so a local
 ### Not run / not applicable
 - Signed-in customer checkout: later slice (needs the account UI wiring).
 - `/booking/result` still shows the preview state; wiring it to API-20 is the next slice.
+
+## B06-08 (slice 3) — Live booking result and tracking
+
+- Branch: `feat/B06-08-result-track` (from main `5688073`). No schema, RLS, API, package or workflow change.
+
+### Local results (2026-12-14)
+| Command | Result |
+|---|---|
+| `npm run lint`, `typecheck`, `check:planning` | pass |
+| `npm test` | pass, 38 files / 326 tests (3 helper unit, 4 DOM: result none/retry/confirmed, live tracking) |
+| `npm run test:e2e` (mock mode, desktop + 360px) | pass, 56 passed, 2 skipped |
+| Live browser run (`next start` with `APP_ORIGIN`, local Supabase, mail capture, fake gateway) | pass, see below |
+
+Live run (headless Chrome): guest checkout for a Nusrat Sample offer → fake gateway "Pay (success)" → "Return to WeddingBook" (API-22) → `/booking/result` with no query string shows reference, status Confirmed, verified advance BDT 2,700.00, outstanding BDT 6,300.00 and masked contact. A fresh browser on `/booking/result` sees "no booking for this browser". The same fresh browser tracks the booking with reference + email + captured 8-digit code and sees the same confirmed booking; its "See payment status" link opens the result page for that grant.
+
+### Not run / not applicable
+- Signed-in customer views (dashboard bookings/profile) and customer checkout: next slice.
+- Guest cancellation UI (API-18 with step-up): later slice.

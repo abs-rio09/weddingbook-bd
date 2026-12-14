@@ -111,3 +111,9 @@
 - `/checkout/[offerId]` runs the real guest flow when configured: server quote, email code (API-11/12), booking (API-15) and fake-gateway payment start (API-19); fictional preview otherwise.
 - New `src/lib/booking/checkout-driver.ts` (mock and live drivers, safe redirect allowlist); `loadCheckout` in `src/server/catalog/pages.ts`; route `loading.tsx`; `booking.live` messages in EN/BN.
 - Vitest 319 tests (7 new); Playwright 56 passed (mock mode); live browser run against local Supabase.
+
+## B06-08 (slice 3) — Live booking result and tracking — 2026-12-14
+- `/booking/result` shows the booking of this browser's guest grant with server-verified payment state (API-66/17/20), with pay/retry (API-19) and re-check; no trust in gateway return parameters.
+- `/booking/track` runs the real email-code lookup (API-11 track, API-12, API-17) and links to the result page.
+- New `src/lib/booking/live-booking.ts`, `src/server/history/pages.ts`, `LiveResult` and `LiveBookingSummary`; `booking.result` and `tracking.live` messages in EN/BN.
+- Vitest 326 tests (7 new); Playwright 56 passed (mock mode); live browser run: checkout → fake pay → result (confirmed) → tracking in a fresh browser.
