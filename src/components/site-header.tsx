@@ -4,12 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { getMessages, localeCookie, parseLocale, type Locale } from "@/lib/i18n/locale";
+import { siteNavigation } from "./site-navigation";
 
 export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const text = getMessages(locale).shell;
+  const links = siteNavigation(locale);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const toggle = useRef<HTMLButtonElement>(null);
+  const linkClass = "inline-flex min-h-11 items-center rounded-sm px-3 hover:text-primary hover:underline";
   return (
     <header className="border-b border-border bg-surface" lang={locale}
       onKeyDown={(event) => {
@@ -41,17 +44,26 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
           </button>
         </div>
         <nav id="primary-navigation" aria-label={text.navigation}
-          className={`${open ? "block" : "hidden"} w-full md:block md:w-auto`}>
-          <ul className="flex flex-col gap-2 md:flex-row">
-            {[["/", text.home], ["/#services", text.services], ["/workers", text.workers], ["/booking/track", text.track]].map(([href, label]) => (
+          className={(open ? "block" : "hidden") + " w-full md:block"}>
+          <ul className="flex flex-col gap-1 md:flex-row md:flex-wrap">
+            {[...links.primary, ...links.policies].map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} onClick={() => setOpen(false)} aria-current={href === pathname ? "page" : undefined}
-                  className="inline-flex min-h-11 items-center rounded-sm px-3 hover:text-primary hover:underline">
-                  {label}
-                </Link>
+                  className={linkClass}>{label}</Link>
               </li>
             ))}
           </ul>
+          <div role="group" aria-label={links.previewLabel}
+            className="mt-2 flex flex-wrap items-center gap-2 border-t border-border pt-2">
+            <span className="text-sm font-semibold text-muted">{links.previewLabel}</span>
+            <ul className="flex flex-wrap gap-1">
+              {links.previews.map(({ href, label }) => (
+                <li key={href}><Link href={href} onClick={() => setOpen(false)}
+                  aria-current={href === pathname ? "page" : undefined}
+                  className={linkClass + " border border-control-border"}>{label}</Link></li>
+              ))}
+            </ul>
+          </div>
         </nav>
       </div>
     </header>
