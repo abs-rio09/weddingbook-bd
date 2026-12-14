@@ -1,4 +1,5 @@
 import "server-only";
+import { findMockCheckout, type CheckoutContext } from "@/lib/catalog/mock-checkout";
 import { findMockProfile, type MockProfile } from "@/lib/catalog/mock-profile";
 import { toSearchable, type SearchableWorker } from "@/lib/catalog/search";
 import { mockAvailability, mockServices, mockWorkerDetail, mockWorkersPage } from "@/lib/mocks/catalog";
@@ -99,4 +100,26 @@ export async function loadWorkerProfile(slug: string, now: Date): Promise<Worker
     availability: availability ?? { dates: [] },
     reviews: reviews ?? { items: [], nextCursor: null },
   };
+}
+
+export type CheckoutData = { source: CatalogSource; context: CheckoutContext; eventCityId: string | null };
+
+/**
+ * Offer, worker and open dates for /checkout/[offerId]. There is no offer-by-id read API,
+ * so the live path finds the active offer among the published workers (same 200 bound).
+ * The quote and booking APIs recheck price, version and availability on the server.
+ */
+export async function loadCheckout(offerId: string, now: Date): Promise<CheckoutData | null> {
+  const catalog = getCatalog();
+  if (!catalog) {
+    const context = findMockCheckout(offerId);
+    return context && { source: "mock", context, eventCityId: null };
+  }
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(offerId)) return null;
+  const card = (await readAllWorkers(catalog, {})).find((w) => w.offers.some((o) => o.id === offerId && o.active));
+  const profile = card ? await loadWorkerProfile(card.slug, now) : null;
+  const offer = profile?.worker.offers.find((o) => o.id === offerId && o.active);
+  if (!profile || !offer) return null;
+  const dates = profile.availability.dates.filter((d) => d.available).map((d) => d.date);
+  return { source: "live", context: { offer, worker: profile.worker, dates }, eventCityId: profile.worker.city.id };
 }

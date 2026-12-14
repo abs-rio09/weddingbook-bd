@@ -233,7 +233,39 @@
     "doneBody": "No booking was created. In the real flow your date is confirmed only after the payment is verified.",
     "reference": "Preview reference",
     "track": "Track a booking",
-    "notFound": "This service is not available."
+    "notFound": "This service is not available.",
+    "live": {
+      "preview": "Local demo: a real booking is created and paid only through the fake gateway. No real money moves.",
+      "eventType": "Event type",
+      "eventTypes": {
+        "wedding": "Wedding",
+        "holud": "Holud",
+        "reception": "Reception",
+        "engagement": "Engagement",
+        "other": "Other"
+      },
+      "address": "Event address",
+      "codeSent": "We sent an 8-digit code to {email}. It expires in 10 minutes.",
+      "code": "8-digit code",
+      "codeHint": "Check your email. In local development the code is captured, not sent.",
+      "terms": "I accept the demo terms and the cancellation policy.",
+      "termsLink": "Read the terms",
+      "pay": "Book and pay advance",
+      "advanceQuoted": "Advance now (server quote)",
+      "doneTitle": "Booking created",
+      "doneBody": "Your date is held while the payment is checked. It is confirmed only after the payment is verified.",
+      "reference": "Booking reference",
+      "errors": {
+        "address": "Please enter the event address.",
+        "terms": "Please accept the terms to continue.",
+        "date_unavailable": "This date is no longer available. Please choose another date.",
+        "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
+        "invalid_code": "That code is not correct.",
+        "quote_changed": "The price or policy changed. Please start the booking again.",
+        "expired_session": "Your session expired. Please reload the page and start again.",
+        "unavailable": "Something went wrong. Please try again in a moment."
+      }
+    }
   },
   "account": {
     "preview": "Preview: fictional data, sign-in and permissions not active yet",

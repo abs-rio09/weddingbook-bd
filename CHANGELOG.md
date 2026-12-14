@@ -106,3 +106,8 @@
 - `/workers` and `/workers/[slug]` read the real catalogue (API-01/02/03/04/63) when `WB_DB_READ_URL` is set; fictional mocks otherwise.
 - New `src/server/catalog/pages.ts` (validated filters, bounded cursor paging, Dhaka-day 90-day availability) and route `loading.tsx` fallbacks.
 - Vitest 312 tests (7 new); Playwright 56 passed (mock mode); live check against local Supabase.
+
+## B06-08 (slice 2) — Live guest checkout — 2026-12-13
+- `/checkout/[offerId]` runs the real guest flow when configured: server quote, email code (API-11/12), booking (API-15) and fake-gateway payment start (API-19); fictional preview otherwise.
+- New `src/lib/booking/checkout-driver.ts` (mock and live drivers, safe redirect allowlist); `loadCheckout` in `src/server/catalog/pages.ts`; route `loading.tsx`; `booking.live` messages in EN/BN.
+- Vitest 319 tests (7 new); Playwright 56 passed (mock mode); live browser run against local Supabase.
