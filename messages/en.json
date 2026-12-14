@@ -234,6 +234,30 @@
     "reference": "Preview reference",
     "track": "Track a booking",
     "notFound": "This service is not available.",
+    "result": {
+      "title": "Booking result",
+      "none": "We could not find a booking for this browser. Use your booking reference to track it.",
+      "states": {
+        "pending": "We are confirming your payment",
+        "allocated": "Advance received, booking confirmed",
+        "failed": "Payment did not complete",
+        "expired": "Payment attempt expired",
+        "review": "Our team is checking this payment",
+        "closed": "This booking is no longer awaiting payment"
+      },
+      "doNotPay": "Do not pay again while the payment is being checked.",
+      "note": "Only a payment verified by our server confirms the booking.",
+      "pay": "Pay advance",
+      "retry": "Try the payment again",
+      "check": "Check status again",
+      "started": "Payment started. Check the status again in a moment.",
+      "track": "Track a booking",
+      "errors": {
+        "expired_session": "Your session expired. Track the booking with its reference.",
+        "invalid_state": "A payment for this booking is already being checked.",
+        "unavailable": "Something went wrong. Please try again in a moment."
+      }
+    },
     "live": {
       "preview": "Local demo: a real booking is created and paid only through the fake gateway. No real money moves.",
       "eventType": "Event type",
@@ -310,7 +334,35 @@
     "date": "Event date",
     "paid": "Advance paid",
     "due": "Due on the event day",
-    "privacy": "Contact details are hidden. This view closes when you leave the page."
+    "privacy": "Contact details are hidden. This view closes when you leave the page.",
+    "live": {
+      "preview": "Enter the reference from your booking email. We send an 8-digit code to the email used for booking.",
+      "sent": "If these details match a booking, an 8-digit code has been sent to that email.",
+      "code": "8-digit code",
+      "payment": "See payment status",
+      "status": "Status",
+      "service": "Service",
+      "worker": "Worker",
+      "date": "Event date",
+      "total": "Total price",
+      "paid": "Verified advance",
+      "outstanding": "Outstanding",
+      "contact": "Contact (hidden)",
+      "statuses": {
+        "pending_payment": "Awaiting advance payment",
+        "confirmed": "Confirmed",
+        "cancellation_requested": "Cancellation requested",
+        "cancelled": "Cancelled",
+        "expired": "Expired",
+        "completed": "Completed"
+      },
+      "errors": {
+        "invalid_code": "The code is incorrect or has expired.",
+        "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
+        "expired_session": "Your session expired. Please reload the page and start again.",
+        "unavailable": "Something went wrong. Please try again in a moment."
+      }
+    }
   },
   "workerDashboard": {
     "preview": "Preview: fictional data, sign-in and permissions not active yet",
