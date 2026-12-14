@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
 import { getMessages, type Locale } from "@/lib/i18n/locale";
 import { formatBDT } from "@/lib/format/bdt";
 import { mockWorkersPage } from "@/lib/mocks/catalog";
@@ -29,7 +31,7 @@ export function CompareView({ locale, ids }: { locale: Locale; ids?: string | st
   return <main id="main" tabIndex={-1} lang={locale} className="mx-auto w-full max-w-[1200px] space-y-6 px-4 py-8 md:px-8">
     <p className="rounded-md border border-control-border bg-surface p-4 text-sm">{t.preview}</p>
     <h1 className="text-3xl font-semibold">{t.title}</h1><p>{t.intro}</p>
-    {ids !== undefined && !selected && <p role="alert" className="text-danger">{t.invalid}</p>}
+    {ids !== undefined && !selected && <ErrorState locale={locale} message={t.invalid} />}
     {selected && <div className="grid gap-4 md:grid-cols-3">{selected.map(({ worker, offer }) => <Card key={offer.id}>
       <p className="text-sm text-muted">{t.demo}</p>
       <h2 className="text-xl font-semibold">{Object.hasOwn(titles, offer.title) ? titles[offer.title] : t.offer}</h2>
@@ -43,6 +45,7 @@ export function CompareView({ locale, ids }: { locale: Locale; ids?: string | st
     </Card>)}</div>}
     <form action="/compare" method="get" className="space-y-4">
       <fieldset><legend className="text-xl font-semibold">{t.choose}</legend>
+        {comparisonOffers.length === 0 && <EmptyState id="compare-empty" locale={locale} title={getMessages(locale).states.empty} description={getMessages(locale).states.emptyHint} />}
         <div className="mt-3 grid gap-2 sm:grid-cols-2">{comparisonOffers.slice(0, 6).map(({ worker, offer }) => <label key={offer.id} className="flex min-h-11 items-center gap-3 rounded-sm border border-control-border p-3">
           <input type="checkbox" name="ids" value={offer.id} defaultChecked={selected?.some((item) => item.offer.id === offer.id)} className="h-5 w-5 shrink-0" />
           <span><span lang="en">{worker.displayName}</span> — {Object.hasOwn(titles, offer.title) ? titles[offer.title] : t.offer}</span>

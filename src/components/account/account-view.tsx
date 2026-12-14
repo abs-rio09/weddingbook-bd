@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { getMessages, type Locale } from "@/lib/i18n/locale";
 import { formatBDT } from "@/lib/format/bdt";
@@ -14,6 +15,7 @@ export type AccountScreen = keyof typeof accountRoutes;
 type Field = "name" | "email" | "password";
 export function AccountView({ locale, screen }: { locale: Locale; screen: AccountScreen }) {
   const t = getMessages(locale).account;
+  const bookings: ReadonlyArray<(typeof demoAccountBookings)[number]> = demoAccountBookings;
   const [values, setValues] = useState({ name: screen === "profile" ? demoAccount.name[locale] : "", email: screen === "profile" ? demoAccount.email : "", password: "" });
   const [errors, setErrors] = useState<Partial<Record<Field, boolean>>>({});
   const [notice, setNotice] = useState("");
@@ -28,7 +30,7 @@ export function AccountView({ locale, screen }: { locale: Locale; screen: Accoun
     </nav>
     <h1 className="text-3xl font-semibold">{t.titles[screen]}</h1>
     {screen === "bookings" ? <>
-      <p>{t.historyNote}</p><ul className="grid gap-4 sm:grid-cols-2">{demoAccountBookings.map((booking) => <li key={booking.id}><Card>
+      <p>{t.historyNote}</p>{bookings.length === 0 ? <EmptyState id="account-empty" locale={locale} title={getMessages(locale).states.empty} description={getMessages(locale).states.emptyHint} /> : <ul className="grid gap-4 sm:grid-cols-2">{demoAccountBookings.map((booking) => <li key={booking.id}><Card>
         <h2 className="text-xl font-semibold">{booking.service[locale]}</h2>
         <dl className="mt-3 space-y-2"><dt>{t.reference}</dt><dd className="break-words">{booking.id}</dd>
           <dt>{t.date}</dt><dd><time dateTime={booking.date}>{booking.date}</time></dd>
@@ -36,7 +38,7 @@ export function AccountView({ locale, screen }: { locale: Locale; screen: Accoun
           <dt>{t.total}</dt><dd>{formatBDT(booking.totalMinor, locale)}</dd>
           <dt>{t.advance}</dt><dd>{formatBDT(booking.advanceMinor, locale)}</dd>
         </dl>
-      </Card></li>)}</ul>
+      </Card></li>)}</ul>}
       <Link href="/booking/track" className="inline-flex min-h-11 items-center rounded-sm underline">{t.track}</Link>
     </> : <Card>
       <p id="account-guidance" className="mb-4 text-sm text-muted">{t.guidance}</p>
