@@ -123,3 +123,10 @@
 - `/dashboard/bookings` (API-16) and `/dashboard/profile` (API-24/25) for signed-in customers; signed-out users go to sign-in, staff see a customer-only notice; sign-out via API-08.
 - New `src/server/customer/pages.ts`, `src/lib/customer/account-api.ts`, `src/components/customer/*`; `customer` messages in EN/BN.
 - Vitest 346 tests (10 new); Playwright 64 passed (mock mode); live browser run: sign-in → bookings → profile edit → sign-out, worker blocked.
+
+## B06-08 (slice 5) — Customer checkout and cancellation UI — 2026-12-16
+- Signed-in customers book on `/checkout/[offerId]` without an email code (actor mode customer), with name and phone prefilled from their profile.
+- New `/dashboard/bookings/[id]`: booking status, pay/retry and cancel for the customer's own booking; the gateway return sends customers to My bookings.
+- Guest cancellation on `/booking/result` with a step-up email code (API-11 step_up, API-12, API-18); confirmed bookings become cancellation requests.
+- New `CancelBooking`, `LiveBookingPanel`, `bookingCanceller`, `startPayment` (guest or customer); `booking.result.cancel` and new `customer` messages in EN/BN.
+- Vitest 353 tests (7 new); Playwright 64 passed (mock mode); live browser run: customer checkout → fake pay → detail → cancellation request; guest checkout → result → step-up → cancelled.

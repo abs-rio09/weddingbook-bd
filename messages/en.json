@@ -251,6 +251,28 @@
       "retry": "Try the payment again",
       "check": "Check status again",
       "started": "Payment started. Check the status again in a moment.",
+      "cancel": {
+        "open": "Cancel this booking",
+        "reason": "Reason for cancelling",
+        "reasonError": "Please write a short reason (up to 1000 characters).",
+        "pendingNote": "No payment is verified yet, so the booking is cancelled and the date is released right away.",
+        "confirmedNote": "This booking is paid, so this sends a cancellation request. Our team reviews it under the cancellation policy.",
+        "sendCode": "Send a code to the booking email",
+        "codeSent": "We sent an 8-digit code to the email on this booking. It expires in 10 minutes.",
+        "code": "8-digit code",
+        "confirm": "Confirm cancellation",
+        "keep": "Keep the booking",
+        "cancelled": "The booking is cancelled.",
+        "requested": "Cancellation requested. We will contact you about the refund.",
+        "errors": {
+          "invalid_code": "That code is not correct.",
+          "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
+          "step_up": "Please verify again with a new code.",
+          "invalid_state": "This booking can no longer be cancelled.",
+          "expired_session": "Your session expired. Reload the page and try again.",
+          "unavailable": "Something went wrong. Please try again in a moment."
+        }
+      },
       "track": "Track a booking",
       "errors": {
         "expired_session": "Your session expired. Track the booking with its reference.",
@@ -279,6 +301,8 @@
       "doneTitle": "Booking created",
       "doneBody": "Your date is held while the payment is checked. It is confirmed only after the payment is verified.",
       "reference": "Booking reference",
+      "signedIn": "You are signed in, so no email code is needed. The booking is saved to your account.",
+      "myBookings": "Go to My bookings",
       "errors": {
         "address": "Please enter the event address.",
         "terms": "Please accept the terms to continue.",
@@ -459,6 +483,9 @@
       "expired": "Expired",
       "completed": "Completed"
     },
-    "guestNote": "Bookings made without signing in are found with Track a booking."
+    "guestNote": "Bookings made without signing in are found with Track a booking.",
+    "details": "View and manage",
+    "notFound": "This booking was not found in your account.",
+    "back": "Back to My bookings"
   }
 }

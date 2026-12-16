@@ -18,21 +18,25 @@ export type LiveBooking = {
 type Fetch = typeof fetch;
 export type PayOutcome = { ok: true; redirect: string | null } | { ok: false; error: "expired_session" | "unavailable" | "invalid_state" };
 
-/** API-19 for a guest booking; same redirect allowlist as checkout. */
-export async function startGuestPayment(bookingId: string, csrf: string, origin: string, fetcher: Fetch = fetch): Promise<PayOutcome> {
+/** Who acts on a live booking: a guest grant (with its CSRF token) or the signed-in customer. */
+export type BookingActor = { mode: "guest"; csrf: string } | { mode: "customer" };
+
+const actorHeaders = (actor: BookingActor): Record<string, string> => actor.mode === "guest"
+  ? { "X-WB-Actor-Mode": "guest", "X-CSRF-Token": actor.csrf }
+  : { "X-WB-Actor-Mode": "customer" };
+
+/** API-19 for a guest or customer booking; same redirect allowlist as checkout. */
+export async function startPayment(bookingId: string, actor: BookingActor, origin: string, fetcher: Fetch = fetch): Promise<PayOutcome> {
   try {
     const r = await fetcher(`/api/v1/bookings/${encodeURIComponent(bookingId)}/payment-attempts`, {
       method: "POST", credentials: "same-origin",
-      headers: {
-        "Content-Type": "application/json", "X-CSRF-Token": csrf, "X-WB-Actor-Mode": "guest",
-        "Idempotency-Key": `wb-${crypto.randomUUID()}`,
-      },
+      headers: { "Content-Type": "application/json", ...actorHeaders(actor), "Idempotency-Key": `wb-${crypto.randomUUID()}` },
       body: "{}",
     });
     const json = (await r.json().catch(() => ({}))) as { data?: { hostedCheckoutUrl?: unknown }; error?: { code?: string } };
     if (r.status === 200 || r.status === 202) return { ok: true, redirect: safeRedirect(json.data?.hostedCheckoutUrl, origin) };
     const code = json.error?.code;
-    if (code === "GUEST_PROOF_REQUIRED" || code === "CSRF_INVALID") return { ok: false, error: "expired_session" };
+    if (code === "GUEST_PROOF_REQUIRED" || code === "CSRF_INVALID" || code === "AUTH_REQUIRED") return { ok: false, error: "expired_session" };
     if (code === "INVALID_STATE" || code === "PAYMENT_UNRESOLVED") return { ok: false, error: "invalid_state" };
     return { ok: false, error: "unavailable" };
   } catch {
@@ -83,6 +87,61 @@ export function liveTracker(preCsrf: string, fetcher: Fetch = fetch) {
       } catch {
         return fail(null);
       }
+    },
+  };
+}
+
+export type CancelError = "invalid_code" | "rate_limited" | "step_up" | "invalid_state" | "expired_session" | "unavailable";
+export type CancelResult<T> = { ok: true; value: T } | { ok: false; error: CancelError };
+
+const CANCEL_ERRORS: Record<string, CancelError> = {
+  INVALID_PROOF: "invalid_code", RATE_LIMITED: "rate_limited", STEP_UP_REQUIRED: "step_up", INVALID_STATE: "invalid_state",
+  GUEST_PROOF_REQUIRED: "expired_session", CSRF_INVALID: "expired_session", AUTH_REQUIRED: "expired_session",
+};
+
+/**
+ * API-18 cancellation. Customers cancel directly. Guests first prove the booking email
+ * again (API-11 purpose step_up, API-12); the DB checks that fresh step-up. One
+ * Idempotency-Key per panel, so a retried click replays instead of failing.
+ */
+export function bookingCanceller(bookingId: string, actor: BookingActor, preCsrf: string | null, fetcher: Fetch = fetch) {
+  const key = `wb-${crypto.randomUUID()}`;
+  let challengeId: string | null = null;
+  let current = actor;
+  async function post(path: string, headers: Record<string, string>, body: unknown) {
+    try {
+      const r = await fetcher(path, {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body),
+      });
+      const json = (await r.json().catch(() => ({}))) as { data?: Record<string, unknown>; error?: { code?: string } };
+      return { status: r.status, data: json.data ?? null, code: json.error?.code ?? null };
+    } catch {
+      return { status: 0, data: null, code: null };
+    }
+  }
+  const fail = (code: string | null): { ok: false; error: CancelError } => ({ ok: false, error: (code && CANCEL_ERRORS[code]) || "unavailable" });
+  return {
+    needsCode: actor.mode === "guest",
+    async requestCode(): Promise<CancelResult<null>> {
+      if (!preCsrf) return { ok: false, error: "expired_session" };
+      const r = await post("/api/v1/guest/challenges", { "X-CSRF-Token": preCsrf }, { purpose: "step_up" });
+      if (r.status !== 202 || typeof r.data?.challengeId !== "string") return fail(r.code);
+      challengeId = r.data.challengeId;
+      return { ok: true, value: null };
+    },
+    async verify(code: string): Promise<CancelResult<null>> {
+      if (!challengeId || !preCsrf) return { ok: false, error: "expired_session" };
+      const r = await post(`/api/v1/guest/challenges/${encodeURIComponent(challengeId)}/verify`, { "X-CSRF-Token": preCsrf }, { code: code.trim() });
+      if (r.status !== 200 || typeof r.data?.csrfToken !== "string") return fail(r.code);
+      current = { mode: "guest", csrf: r.data.csrfToken };
+      return { ok: true, value: null };
+    },
+    async cancel(reason: string): Promise<CancelResult<"cancelled" | "cancellation_requested">> {
+      const r = await post(`/api/v1/bookings/${encodeURIComponent(bookingId)}/cancel`,
+        { ...actorHeaders(current), "Idempotency-Key": key }, { reason: reason.trim() });
+      const status = r.data?.status;
+      if ((r.status === 200 || r.status === 201) && (status === "cancelled" || status === "cancellation_requested")) return { ok: true, value: status };
+      return fail(r.code);
     },
   };
 }
