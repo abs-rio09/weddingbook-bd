@@ -117,3 +117,9 @@
 - `/booking/track` runs the real email-code lookup (API-11 track, API-12, API-17) and links to the result page.
 - New `src/lib/booking/live-booking.ts`, `src/server/history/pages.ts`, `LiveResult` and `LiveBookingSummary`; `booking.result` and `tracking.live` messages in EN/BN.
 - Vitest 326 tests (7 new); Playwright 56 passed (mock mode); live browser run: checkout → fake pay → result (confirmed) → tracking in a fresh browser.
+
+## B06-08 (slice 4) — Live customer account pages — 2026-12-16
+- `/login`, `/register`, `/forgot-password` use the real auth APIs (API-07/06/09) with generic answers; login lands on the role's real page.
+- `/dashboard/bookings` (API-16) and `/dashboard/profile` (API-24/25) for signed-in customers; signed-out users go to sign-in, staff see a customer-only notice; sign-out via API-08.
+- New `src/server/customer/pages.ts`, `src/lib/customer/account-api.ts`, `src/components/customer/*`; `customer` messages in EN/BN.
+- Vitest 346 tests (10 new); Playwright 64 passed (mock mode); live browser run: sign-in → bookings → profile edit → sign-out, worker blocked.

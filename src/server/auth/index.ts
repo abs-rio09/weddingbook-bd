@@ -20,7 +20,8 @@ function toResponse(outcome: Outcome) {
   return NextResponse.json({ data: outcome.body, meta: { requestId: randomUUID() } }, { status: outcome.status, headers: noStore });
 }
 
-async function buildService(origin: string): Promise<AuthService | null> {
+/** Auth service for routes and server pages; null when Supabase Auth or the read pool is not configured. */
+export async function buildService(origin: string): Promise<AuthService | null> {
   const read = getReadExecutor();
   if (!read || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return null;
   const supabase = await createClient();

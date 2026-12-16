@@ -36,7 +36,7 @@ describe("authorize", () => {
   });
   it("sends an AAL1 admin to MFA, never to the customer area", () => {
     expect(landingPath(actor({ role: "admin" }))).toBe("/auth/mfa");
-    expect(landingPath(actor({ role: "worker" }))).toBe("/worker");
+    expect(landingPath(actor({ role: "worker" }))).toBe("/worker/dashboard");
   });
 });
 
@@ -127,7 +127,7 @@ describe("auth service", () => {
     const { service, store } = setup();
     const out = await service.login({ email: "a@example.invalid", password: "pw" });
     expect(store.registerCustomer).toHaveBeenCalledWith(SUB, "Demo Customer");
-    expect(out).toEqual({ status: 200, body: { role: "customer", aal: "aal1", next: "/account" } });
+    expect(out).toEqual({ status: 200, body: { role: "customer", aal: "aal1", next: "/dashboard/bookings" } });
   });
 
   it("login of a suspended account signs out and is forbidden", async () => {
