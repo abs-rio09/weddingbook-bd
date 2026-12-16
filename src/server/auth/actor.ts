@@ -46,8 +46,8 @@ export function landingPath(actor: Actor): string {
     case "admin":
       return actor.aal === "aal2" ? "/admin" : "/auth/mfa";
     case "worker":
-      return "/worker";
+      return "/worker/dashboard";
     default:
-      return "/account";
+      return "/dashboard/bookings";
   }
 }

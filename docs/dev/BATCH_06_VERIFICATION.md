@@ -186,5 +186,23 @@ Note: `next start -H 127.0.0.1` builds request URLs with `localhost`, so a local
 Live run (headless Chrome): guest checkout for a Nusrat Sample offer → fake gateway "Pay (success)" → "Return to WeddingBook" (API-22) → `/booking/result` with no query string shows reference, status Confirmed, verified advance BDT 2,700.00, outstanding BDT 6,300.00 and masked contact. A fresh browser on `/booking/result` sees "no booking for this browser". The same fresh browser tracks the booking with reference + email + captured 8-digit code and sees the same confirmed booking; its "See payment status" link opens the result page for that grant.
 
 ### Not run / not applicable
-- Signed-in customer views (dashboard bookings/profile) and customer checkout: next slice.
+- Signed-in customer views: slice 4. Customer checkout: later slice.
 - Guest cancellation UI (API-18 with step-up): later slice.
+
+## B06-08 (slice 4) — Live customer account pages
+
+- Branch: `feat/B06-08-customer-account` (from main `c922939`). No schema, RLS, API, package or workflow change. Auth landing paths changed (owner review).
+
+### Local results (2026-12-16)
+| Command | Result |
+|---|---|
+| `npm run lint`, `typecheck`, `check:planning` | pass |
+| `npm test` | pass, 42 files / 346 tests (3 helper unit, 7 DOM: sign-in validation/success/wrong password, signup, profile changed-fields/409/phone) |
+| `npm run test:e2e` (mock mode, desktop + 360px) | pass, 64 passed, 2 skipped |
+| Live browser run (`next start` with `APP_ORIGIN`, local Supabase) | pass, see below |
+
+Live run (headless Chrome, seed users with a local-only password set in the local DB): signed-out `/dashboard/bookings` → `/login`. Wrong password shows the generic message. Correct password lands on `/dashboard/bookings` with the empty state. A customer booking created through API-15 (X-WB-Actor-Mode customer) then shows in the list with its reference and "Awaiting advance payment". Profile edit (name + phone) saves and survives a reload. Sign out → `/`, and `/dashboard/profile` then goes to `/login`. Register and forgot-password show the neutral confirmations. A worker signs in to `/worker/dashboard` and sees the customer-only notice on `/dashboard/bookings`.
+
+### Not run / not applicable
+- Email confirmation and password-reset completion links (local mail service not started); signup only checked for the neutral 202 answer.
+- Customer checkout from the checkout page (actor mode customer) and the guest cancellation UI: later slices.

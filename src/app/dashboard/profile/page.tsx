@@ -1,2 +1,2 @@
-import { AccountPage } from "@/components/account/account-screen";
-export default function Page() { return <AccountPage screen="profile" />; }
+import { DashboardPage } from "@/components/customer/dashboard-page";
+export default function Page() { return <DashboardPage screen="profile" />; }

@@ -115,7 +115,7 @@ export function createAuthService(provider: AuthProvider, store: IdentityStore, 
       }
       const { error } = await provider.updatePassword(body.newPassword);
       if (error) return fail(400, "INVALID_INPUT");
-      return { status: 200, body: { role: "worker", next: "/worker" } };
+      return { status: 200, body: { role: "worker", next: "/worker/dashboard" } };
     },
 
     /** API-71: staff only; never returns TOTP secrets. */

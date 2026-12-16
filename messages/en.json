@@ -390,5 +390,75 @@
     "empty": "No preview records to show",
     "emptyHint": "Only fictional preview data is available here.",
     "error": "This preview cannot show the requested information."
+  },
+  "customer": {
+    "titles": {
+      "login": "Sign in",
+      "register": "Create a customer account",
+      "forgot": "Reset password",
+      "bookings": "My bookings",
+      "profile": "My profile"
+    },
+    "navigation": "Account navigation",
+    "fields": {
+      "name": "Display name",
+      "email": "Email",
+      "password": "Password",
+      "phone": "Mobile number (optional)"
+    },
+    "hints": {
+      "password": "At least 10 characters.",
+      "phone": "Digits only, for example 01712345678. Leave empty to remove it."
+    },
+    "errors": {
+      "name": "Enter your name (1–100 characters).",
+      "email": "Enter a valid email address.",
+      "password": "Enter a password of 10 to 128 characters.",
+      "loginPassword": "Enter your password.",
+      "phone": "Enter 6 to 15 digits, optionally starting with +.",
+      "credentials": "The email or password is not correct, or the email is not confirmed yet.",
+      "inactive": "This account cannot sign in right now.",
+      "changed": "Your profile was changed somewhere else. Reload the page and try again.",
+      "signedOut": "Your session ended. Please sign in again.",
+      "unavailable": "Something went wrong. Please try again in a moment."
+    },
+    "submit": {
+      "login": "Sign in",
+      "register": "Create account",
+      "forgot": "Send reset link",
+      "profile": "Save profile"
+    },
+    "links": {
+      "register": "New here? Create an account",
+      "login": "Already have an account? Sign in",
+      "forgot": "Forgot your password?"
+    },
+    "accepted": {
+      "register": "If this email can be used, we have sent a confirmation link. Confirm it, then sign in.",
+      "forgot": "If an account exists for this email, we have sent a reset link."
+    },
+    "saved": "Profile saved.",
+    "logout": "Sign out",
+    "staffOnly": "This page is for customer accounts. Worker and admin accounts use their own dashboards.",
+    "empty": "You have no bookings yet.",
+    "browse": "Find a worker",
+    "more": "Show older bookings",
+    "booking": {
+      "reference": "Reference",
+      "date": "Event date",
+      "status": "Status",
+      "worker": "Worker",
+      "total": "Total",
+      "advance": "Advance"
+    },
+    "statuses": {
+      "pending_payment": "Awaiting advance payment",
+      "confirmed": "Confirmed",
+      "cancellation_requested": "Cancellation requested",
+      "cancelled": "Cancelled",
+      "expired": "Expired",
+      "completed": "Completed"
+    },
+    "guestNote": "Bookings made without signing in are found with Track a booking."
   }
 }
