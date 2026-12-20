@@ -6,6 +6,7 @@ import { createHistoryService } from "@/server/history/service";
 import { sqlHistoryStore } from "@/server/history/store";
 import { createProfileService, type Profile } from "@/server/profile/service";
 import { sqlProfileStore } from "@/server/profile/store";
+import type { LiveBooking } from "@/lib/booking/live-booking";
 
 /**
  * Signed-in customer pages (B06-08): verified Supabase claims plus the live account
@@ -43,4 +44,13 @@ export async function loadCustomerProfile(authUserId: string): Promise<Profile |
 /** Live account pages need Supabase Auth and the read pool; otherwise the preview stays. */
 export function authConfigured(): boolean {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY && getReadExecutor());
+}
+
+/** API-17 for one of this customer's bookings (ownership enforced in the DB); null when not theirs. */
+export async function loadCustomerBooking(authUserId: string, bookingId: string): Promise<LiveBooking | null> {
+  const read = getReadExecutor();
+  if (!read) return null;
+  const service = createHistoryService(sqlHistoryStore(read, getMutateExecutor()), loadGuestKeys(process.env));
+  const outcome = await service.detail(bookingId, { authUserId, grantDigest: null });
+  return outcome.status === 200 ? (outcome.body as LiveBooking) : null;
 }

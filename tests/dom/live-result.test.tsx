@@ -3,7 +3,7 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { LiveResult } from "@/components/booking/live-result";
+import { LiveBookingPanel, LiveResult } from "@/components/booking/live-result";
 import { TrackFlow } from "@/components/booking/track-flow";
 import type { LiveBooking } from "@/lib/booking/live-booking";
 import { formatBDT } from "@/lib/format/bdt";
@@ -48,6 +48,55 @@ describe("live booking result", () => {
     expect(screen.queryByRole("button", { name: "অগ্রিম দিন" })).not.toBeInTheDocument();
     expect(screen.getByText("নিশ্চিত")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "অগ্রিম পাওয়া গেছে, বুকিং নিশ্চিত" })).toBeInTheDocument();
+  });
+});
+
+describe("booking cancellation panel", () => {
+  it("guest: reason, step-up code, then cancels and refreshes", async () => {
+    const queue = [
+      new Response(JSON.stringify({ data: { challengeId: "s" } }), { status: 202 }),
+      new Response(JSON.stringify({ data: { scope: "booking", bookingId: booking.id, csrfToken: "fresh" } }), { status: 200 }),
+      new Response(JSON.stringify({ data: { bookingId: booking.id, status: "cancelled" } }), { status: 200 }),
+    ];
+    const fetcher = vi.fn(async () => queue.shift()!);
+    vi.stubGlobal("fetch", fetcher);
+    const user = userEvent.setup();
+    render(<LiveResult locale="en" booking={booking} csrf="g" preCsrf="pre" />);
+    await user.click(screen.getByRole("button", { name: "Cancel this booking" }));
+    expect(screen.getByText(/cancelled and the date is released/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Send a code to the booking email" }));
+    expect(screen.getByLabelText("Reason for cancelling")).toHaveFocus();
+    expect(fetcher).not.toHaveBeenCalled();
+    await user.type(screen.getByLabelText("Reason for cancelling"), "Date changed");
+    await user.click(screen.getByRole("button", { name: "Send a code to the booking email" }));
+    await user.type(await screen.findByLabelText("8-digit code"), "12345678");
+    await user.click(screen.getByRole("button", { name: "Confirm cancellation" }));
+    expect(await screen.findByText("The booking is cancelled.")).toBeInTheDocument();
+    expect(refresh).toHaveBeenCalled();
+    const last = (fetcher.mock.calls.at(-1) as unknown as [string, RequestInit]);
+    expect(last[0]).toBe(`/api/v1/bookings/${booking.id}/cancel`);
+    expect(last[1].headers).toMatchObject({ "X-CSRF-Token": "fresh", "X-WB-Actor-Mode": "guest" });
+  });
+
+  it("offers no cancellation for closed bookings or without a guest token", () => {
+    render(<LiveResult locale="en" booking={{ ...booking, status: "cancelled" }} csrf="g" preCsrf="pre" />);
+    expect(screen.queryByRole("button", { name: "Cancel this booking" })).not.toBeInTheDocument();
+    cleanup();
+    render(<LiveResult locale="en" booking={booking} csrf={null} />);
+    expect(screen.queryByRole("button", { name: "Cancel this booking" })).not.toBeInTheDocument();
+  });
+
+  it("customer: confirmed booking sends a cancellation request without a code", async () => {
+    const fetcher = vi.fn(async () => new Response(JSON.stringify({ data: { bookingId: booking.id, status: "cancellation_requested" } }), { status: 200 }));
+    vi.stubGlobal("fetch", fetcher);
+    const user = userEvent.setup();
+    render(<LiveBookingPanel locale="en" booking={{ ...booking, status: "confirmed" }} actor={{ mode: "customer" }} preCsrf={null} />);
+    await user.click(screen.getByRole("button", { name: "Cancel this booking" }));
+    expect(screen.getByText(/sends a cancellation request/)).toBeInTheDocument();
+    await user.type(screen.getByLabelText("Reason for cancelling"), "Venue closed");
+    await user.click(screen.getByRole("button", { name: "Confirm cancellation" }));
+    expect(await screen.findByText(/Cancellation requested/)).toBeInTheDocument();
+    expect(fetcher).toHaveBeenCalledTimes(1);
   });
 });
 

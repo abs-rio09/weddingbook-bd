@@ -205,4 +205,27 @@ Live run (headless Chrome, seed users with a local-only password set in the loca
 
 ### Not run / not applicable
 - Email confirmation and password-reset completion links (local mail service not started); signup only checked for the neutral 202 answer.
-- Customer checkout from the checkout page (actor mode customer) and the guest cancellation UI: later slices.
+- Customer checkout from the checkout page (actor mode customer) and the guest cancellation UI: slice 5.
+
+## B06-08 (slice 5) — Customer checkout and cancellation UI
+
+- Branch: `feat/B06-08-customer-checkout-cancel` (from main `a3636c9`). No schema, RLS, API, package or workflow change.
+
+### Local results (2026-12-16)
+| Command | Result |
+|---|---|
+| `npm run lint`, `typecheck`, `check:planning` | pass |
+| `npm test` | pass, 42 files / 353 tests (3 cancel client unit, 3 cancel panel DOM, 1 customer checkout DOM) |
+| `npm run test:e2e` (mock mode, desktop + 360px) | pass, 64 passed, 2 skipped |
+| Live browser run (`next start` with `APP_ORIGIN`, local Supabase, mail capture, fake gateway) | pass, see below |
+
+Live run (headless Chrome):
+1. Signed-in customer opens a checkout. Name and phone are prefilled, and the flow has no code step.
+2. Fake gateway "Pay (success)" → "Return to WeddingBook" lands on `/dashboard/bookings`.
+3. "View and manage" shows "Advance received, booking confirmed".
+4. Cancelling with a reason gives "Cancellation requested". After a reload the cancel action is gone.
+5. In a fresh browser, a guest checkout with an email code, left unpaid, then `/booking/result` with Cancel → reason → step-up code (captured mail) → confirm gives "The booking is cancelled".
+6. DB: the customer booking is `cancellation_requested` with 1 cancellation request row; the guest booking is `cancelled`.
+
+### Not run / not applicable
+- Refund processing for cancellation requests (admin side, later batch).

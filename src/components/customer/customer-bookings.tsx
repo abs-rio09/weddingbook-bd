@@ -33,6 +33,8 @@ export function CustomerBookings({ locale, items, nextCursor }: Props) {
                   <dt className="text-muted">{t.booking.total}</dt><dd>{formatBDT(b.totalMinor, locale)}</dd>
                   <dt className="text-muted">{t.booking.advance}</dt><dd>{formatBDT(b.advanceMinor, locale)}</dd>
                 </dl>
+                <Link href={`/dashboard/bookings/${encodeURIComponent(b.id)}`} aria-label={`${t.details}: ${b.reference}`}
+                  className="mt-3 inline-flex min-h-11 items-center text-primary underline">{t.details}</Link>
               </Card>
             </li>
           ))}

@@ -29,10 +29,15 @@ export function CheckoutFlow({ locale, context, live }: Props) {
   // Built on first use in the browser: the live driver needs the page origin.
   const driver = () => (driverRef.current ??= live ? liveDriver(live, window.location.origin) : mockDriver(context));
   const isLive = Boolean(live);
+  // Signed-in customers skip the email code step (index 2); indices stay the same.
+  const customer = live?.actor === "customer";
+  const flow = customer ? [0, 1, 3, 4] : [0, 1, 2, 3, 4];
   const codeLength = isLive ? 8 : 6;
   const [step, setStep] = useState(0);
+  const position = flow.indexOf(step);
   const [values, setValues] = useState<Values>({
-    date: "", eventType: EVENT_TYPES[0], notes: "", name: "", email: "", phone: "", address: "", code: "", terms: false,
+    date: "", eventType: EVENT_TYPES[0], notes: "", name: live?.prefill?.name ?? "", email: "", phone: live?.prefill?.phone ?? "",
+    address: "", code: "", terms: false,
   });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [failure, setFailure] = useState<CheckoutError | null>(null);
@@ -92,7 +97,7 @@ export function CheckoutFlow({ locale, context, live }: Props) {
     if (failed.length > 0) { document.getElementById(failed[0])?.focus(); return; }
     setBusy(true);
     try {
-      if (await act()) setStep(step + 1);
+      if (await act()) setStep(flow[position + 1]);
     } finally {
       setBusy(false);
     }
@@ -107,17 +112,18 @@ export function CheckoutFlow({ locale, context, live }: Props) {
     <main id="main" tabIndex={-1} lang={locale} className="mx-auto w-full max-w-[960px] px-4 py-12 md:px-8">
       <h1 className="text-3xl font-semibold">{text.title}</h1>
       <p role="note" className="mt-2 rounded-md border border-warning p-3 text-sm">{isLive ? text.live.preview : text.preview}</p>
+      {customer && <p className="mt-2 text-sm">{text.live.signedIn}</p>}
       <ol aria-label={text.progress} className="mt-6 flex flex-wrap gap-2 text-sm">
-        {STEPS.map((key, index) => (
-          <li key={key} aria-current={index === step ? "step" : undefined}
+        {flow.map((index) => (
+          <li key={STEPS[index]} aria-current={index === step ? "step" : undefined}
             className={`rounded-full border px-3 py-1 ${index === step ? "border-primary font-semibold text-primary" : "border-border text-muted"}`}>
-            {text.steps[key]}
+            {text.steps[STEPS[index]]}
           </li>
         ))}
       </ol>
       <div className="mt-6 grid gap-6 md:grid-cols-[1fr_300px]">
         <form noValidate onSubmit={submit} aria-labelledby="step-title" aria-busy={busy} className="space-y-4">
-          <p className="text-sm text-muted">{formatText(text.stepOf, { step: numbers.format(step + 1), count: numbers.format(STEPS.length) })}</p>
+          <p className="text-sm text-muted">{formatText(text.stepOf, { step: numbers.format(position + 1), count: numbers.format(flow.length) })}</p>
           <h2 id="step-title" ref={heading} tabIndex={-1} className="text-2xl font-semibold">{text.steps[STEPS[step]]}</h2>
           {failure && <p role="alert" className="rounded-md border border-danger p-3 text-sm text-danger">{text.live.errors[failure]}</p>}
           {step === 0 && (dates.length === 0 ? <p role="alert">{text.noDates}</p> : <>
@@ -156,11 +162,13 @@ export function CheckoutFlow({ locale, context, live }: Props) {
             <p className="text-xl font-semibold">{isLive ? text.live.doneTitle : text.doneTitle}</p>
             <p className="mt-2">{isLive ? text.live.doneBody : text.doneBody}</p>
             <p className="mt-2">{isLive ? text.live.reference : text.reference}: <strong>{reference}</strong></p>
-            <Link href="/booking/track" className="mt-4 inline-flex min-h-11 items-center text-primary underline">{text.track}</Link>
+            {customer
+              ? <Link href="/dashboard/bookings" className="mt-4 inline-flex min-h-11 items-center text-primary underline">{text.live.myBookings}</Link>
+              : <Link href="/booking/track" className="mt-4 inline-flex min-h-11 items-center text-primary underline">{text.track}</Link>}
           </div>}
           {step < 4 && (
             <div className="flex flex-wrap gap-3">
-              {step > 0 && !(isLive && step === 3) && <Button variant="secondary" disabled={busy} onClick={() => { setErrors({}); setFailure(null); setStep(step - 1); }}>{text.back}</Button>}
+              {step > 0 && !(isLive && !customer && step === 3) && <Button variant="secondary" disabled={busy} onClick={() => { setErrors({}); setFailure(null); setStep(flow[position - 1]); }}>{text.back}</Button>}
               {!(step === 0 && dates.length === 0) &&
                 <Button type="submit" disabled={!hydrated || busy}>
                   {step === 2 ? text.verifyButton : step === 3 ? (isLive ? text.live.pay : text.pay) : text.continue}

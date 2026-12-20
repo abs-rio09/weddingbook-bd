@@ -40,7 +40,14 @@ export function mockDriver(context: CheckoutContext): CheckoutDriver {
   };
 }
 
-export type LiveConfig = { preCsrf: string; eventCityId: string; offerId: string };
+/**
+ * actor "customer": a signed-in customer books with X-WB-Actor-Mode customer (verified
+ * session, Origin-checked, no email code); prefill comes from their own profile.
+ */
+export type LiveConfig = {
+  preCsrf: string; eventCityId: string; offerId: string;
+  actor?: "guest" | "customer"; prefill?: { name: string; phone: string };
+};
 type Fetch = typeof fetch;
 type Json = { data?: Record<string, unknown>; error?: { code?: string } };
 
@@ -65,6 +72,7 @@ export function safeRedirect(url: unknown, origin: string): string | null {
 const idemKey = () => `wb-${crypto.randomUUID()}`;
 
 export function liveDriver(config: LiveConfig, origin: string, fetcher: Fetch = fetch): CheckoutDriver {
+  const customer = config.actor === "customer";
   let challengeId: string | null = null;
   let guestCsrf: string | null = null;
   let quote: Record<string, unknown> | null = null;
@@ -104,12 +112,14 @@ export function liveDriver(config: LiveConfig, origin: string, fetcher: Fetch = 
       } };
     },
     async start(email) {
+      if (customer) return { ok: true, value: null }; // the verified session is the proof
       const r = await call("/api/v1/guest/challenges", config.preCsrf, { purpose: "checkout", email: email.trim() });
       if (r.status !== 202 || typeof r.data?.challengeId !== "string") return failure(r.code);
       challengeId = r.data.challengeId;
       return { ok: true, value: null };
     },
     async verify(code) {
+      if (customer) return { ok: true, value: null };
       if (!challengeId) return { ok: false, error: "expired_session" };
       const r = await call(`/api/v1/guest/challenges/${encodeURIComponent(challengeId)}/verify`, config.preCsrf,
         { code: code.trim() });
@@ -118,23 +128,24 @@ export function liveDriver(config: LiveConfig, origin: string, fetcher: Fetch = 
       return { ok: true, value: null };
     },
     async book(input) {
-      if (!guestCsrf || !quote) return { ok: false, error: "expired_session" };
-      const guest = { "X-WB-Actor-Mode": "guest" };
+      if ((!customer && !guestCsrf) || !quote) return { ok: false, error: "expired_session" };
+      const mode = { "X-WB-Actor-Mode": customer ? "customer" : "guest" };
+      const csrf = customer ? null : guestCsrf;
       if (!booking) {
-        const r = await call("/api/v1/bookings", guestCsrf, {
+        const r = await call("/api/v1/bookings", csrf, {
           offerId: config.offerId, offerVersion: quote.offerVersion, eventDate: input.date, eventCityId: config.eventCityId,
           eventType: input.eventType, policyId: quote.policyId, acceptedTerms: true,
           contact: {
             name: input.name.trim(), email: input.email.trim(), phone: input.phone.trim(), address: input.address.trim(),
             ...(input.notes.trim() ? { notes: input.notes.trim() } : {}),
           },
-        }, { ...guest, "Idempotency-Key": bookingKey });
+        }, { ...mode, "Idempotency-Key": bookingKey });
         if ((r.status !== 201 && r.status !== 200) || typeof r.data?.id !== "string") return failure(r.code);
         booking = { id: r.data.id, reference: String(r.data.reference) };
       }
-      const p = await call(`/api/v1/bookings/${encodeURIComponent(booking.id)}/payment-attempts`, guestCsrf, {},
-        { ...guest, "Idempotency-Key": paymentKey });
-      // The booking exists either way; without a checkout URL the guest tracks it later.
+      const p = await call(`/api/v1/bookings/${encodeURIComponent(booking.id)}/payment-attempts`, csrf, {},
+        { ...mode, "Idempotency-Key": paymentKey });
+      // The booking exists either way; without a checkout URL it is found later (track or My bookings).
       const redirect = p.status === 200 ? safeRedirect(p.data?.hostedCheckoutUrl, origin) : null;
       return { ok: true, value: { reference: booking.reference, redirect } };
     },

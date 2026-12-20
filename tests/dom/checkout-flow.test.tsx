@@ -121,4 +121,36 @@ describe("live checkout flow", () => {
     expect(await screen.findByText("This date is no longer available. Please choose another date.")).toBeInTheDocument();
     expect(fetcher).toHaveBeenCalledTimes(4);
   });
+
+  it("lets a signed-in customer book without an email code, prefilled from the profile", async () => {
+    const calls: Array<{ path: string; headers: Record<string, string> }> = [];
+    const fetcher = vi.fn(async (path: string, init: RequestInit) => {
+      calls.push({ path, headers: init.headers as Record<string, string> });
+      if (path === "/api/v1/checkout/quote") return json(200, { data: { available: true, offerVersion: 1, policyId: live.eventCityId, totalMinor: "1000000", advanceMinor: "300000", balanceMinor: "700000" } });
+      if (path === "/api/v1/bookings") return json(201, { data: { id: "33333333-3333-4333-8333-333333333333", reference: "WB-CUST" } });
+      return json(503, { error: { code: "SERVICE_UNAVAILABLE" } });
+    });
+    vi.stubGlobal("fetch", fetcher);
+    const user = userEvent.setup();
+    render(<CheckoutFlow locale="en" context={context} live={{ ...live, actor: "customer", prefill: { name: "Rahim", phone: "01712345678" } }} />);
+    expect(screen.getByText(/no email code is needed/)).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).not.toContain("Verify");
+    expect(screen.getByText(/Step 1 of 4/)).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText("Event date"), "2027-01-15");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(await screen.findByLabelText("Full name")).toHaveValue("Rahim");
+    expect(screen.getByLabelText("Mobile number")).toHaveValue("01712345678");
+    await user.type(screen.getByLabelText("Email"), "rahim@example.invalid");
+    await user.type(screen.getByLabelText("Event address"), "Dhaka");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(await screen.findByRole("button", { name: "Book and pay advance" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Back" })).toBeInTheDocument();
+    await user.click(screen.getByLabelText(/I accept the demo terms/));
+    await user.click(screen.getByRole("button", { name: "Book and pay advance" }));
+    expect(await screen.findByRole("link", { name: "Go to My bookings" })).toHaveAttribute("href", "/dashboard/bookings");
+    expect(calls.map((c) => c.path)).not.toContain("/api/v1/guest/challenges");
+    const book = calls.find((c) => c.path === "/api/v1/bookings")!;
+    expect(book.headers["X-WB-Actor-Mode"]).toBe("customer");
+    expect(book.headers["X-CSRF-Token"]).toBeUndefined();
+  });
 });
