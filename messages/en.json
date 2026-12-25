@@ -487,5 +487,52 @@
     "details": "View and manage",
     "notFound": "This booking was not found in your account.",
     "back": "Back to My bookings"
+  },
+  "homeV2": {
+    "searchTitle": "Find someone for your date",
+    "service": "Service",
+    "city": "City",
+    "any": "Any",
+    "search": "Search",
+    "howLink": "How booking works",
+    "pause": "Pause animation",
+    "play": "Play animation",
+    "servicesIntro": "Book one person for one job, or build the whole team yourself.",
+    "howTitle": "How booking works",
+    "steps": {
+      "choose": {
+        "title": "Choose a person",
+        "body": "Compare work, prices and open dates side by side."
+      },
+      "date": {
+        "title": "Pick your date",
+        "body": "Choose an open day. We check it again before you book."
+      },
+      "verify": {
+        "title": "Confirm your email",
+        "body": "Enter the code we send you. You don't need an account."
+      },
+      "pay": {
+        "title": "Pay the advance",
+        "body": "The booking is confirmed once our server verifies the payment."
+      }
+    },
+    "trustTitle": "Careful with your day",
+    "trust": {
+      "payment": {
+        "title": "Payments are verified",
+        "body": "A payment page saying “success” is not enough. We check with the gateway first."
+      },
+      "privacy": {
+        "title": "Your number stays private",
+        "body": "Contact details are masked wherever your booking is shown."
+      },
+      "cancel": {
+        "title": "Plans change",
+        "body": "Cancel online from your booking. You see what happens next before you confirm."
+      }
+    },
+    "closingTitle": "Start with one person you trust.",
+    "closingCta": "See all workers"
   }
 }

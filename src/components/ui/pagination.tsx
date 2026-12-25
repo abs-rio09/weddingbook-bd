@@ -1,5 +1,7 @@
 "use client";
 
+import { buttonClass } from "@/components/ui/button-class";
+
 type PaginationProps = {
   page: number;
   pageCount: number;
@@ -15,7 +17,7 @@ export function Pagination({ page, pageCount, label, previousLabel, nextLabel, c
     throw new RangeError("Invalid pagination bounds");
   }
   if (pageCount === 1) return null;
-  const classes = "min-h-11 rounded-sm border border-control-border bg-surface px-4 py-2 disabled:cursor-not-allowed disabled:text-muted";
+  const classes = buttonClass("secondary");
   return (
     <nav aria-label={label} className="flex flex-wrap items-center justify-center gap-3">
       <button type="button" className={classes} disabled={page === 1} onClick={() => onPageChange(page - 1)}>{previousLabel}</button>

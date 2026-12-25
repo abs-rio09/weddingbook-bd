@@ -30,7 +30,7 @@ export function AdminView({ locale, screen }: { locale: Locale; screen: AdminScr
       <p className="rounded-md border border-control-border bg-surface p-4 text-sm">{t.preview}</p>
       <nav aria-label={t.navigation} className="flex flex-wrap gap-2">
         {sections.map((key) => <Link key={key} href={key === "overview" ? "/admin" : `/admin/${key}`} aria-current={key === screen ? "page" : undefined}
-          className="inline-flex min-h-11 items-center rounded-sm border border-control-border px-3 underline">{t.titles[key]}</Link>)}
+          className="btn btn-secondary inline-flex min-h-11 items-center px-4">{t.titles[key]}</Link>)}
       </nav>
       <h1 className="text-3xl font-semibold">{t.titles[screen]}</h1>
       {screen === "overview" ? <>

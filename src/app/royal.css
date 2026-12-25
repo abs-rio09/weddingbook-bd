@@ -1,0 +1,158 @@
+/*
+ * Royal control system: velvet, silk and gold hairlines with a physical press.
+ * Every button, field, card and dialog takes its look from here, so pages stay consistent.
+ */
+@theme {
+  --color-velvet: #3A0F1C;
+  --color-velvet-light: #8A3350;
+  --color-gold-light: #EFD9A7;
+  --color-marigold: #E8912A;
+  --color-holud: #F3C04B;
+  --color-mehendi: #55703F;
+  --color-blush: #F3DCD8;
+}
+
+:root {
+  --press-scale: 0.965;
+  --ease-spring: linear(0, 0.34 12%, 0.82 26%, 1.05 40%, 1.07 48%, 1.01 66%, 0.995 80%, 1);
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gold-hairline: rgb(184 149 89 / 0.65);
+  --shadow-raised: 0 1px 1px rgb(58 15 28 / 0.12), 0 6px 14px -6px rgb(58 15 28 / 0.35);
+  --shadow-lifted: 0 2px 2px rgb(58 15 28 / 0.1), 0 16px 28px -12px rgb(58 15 28 / 0.45);
+  --shadow-pressed: inset 0 2px 6px rgb(0 0 0 / 0.32);
+}
+
+@layer components {
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--gold-hairline);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: var(--shadow-raised);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform 420ms var(--ease-spring), box-shadow 220ms ease, filter 160ms ease;
+  }
+  /* A single band of light that crosses the material on hover. */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 38%, rgb(255 240 205 / 0.42) 50%, transparent 62%);
+    transform: translateX(-110%);
+  }
+  .btn-primary {
+    color: var(--color-surface);
+    background: linear-gradient(180deg, var(--color-velvet-light), var(--color-primary) 46%, #571B2D);
+    box-shadow: inset 0 1px 0 rgb(255 225 200 / 0.35), var(--shadow-raised);
+  }
+  .btn-secondary {
+    color: var(--color-primary);
+    background: linear-gradient(180deg, #FFFFFF, #FBF6EC);
+    box-shadow: inset 0 1px 0 #FFFFFF, var(--shadow-raised);
+  }
+  .btn-secondary[aria-current="page"] {
+    color: var(--color-surface);
+    background: linear-gradient(180deg, var(--color-velvet-light), var(--color-primary) 46%, #571B2D);
+  }
+  .btn-danger {
+    color: var(--color-surface);
+    border-color: rgb(120 20 32 / 0.8);
+    background: linear-gradient(180deg, #B53A46, var(--color-danger) 50%, #86202A);
+    box-shadow: inset 0 1px 0 rgb(255 225 225 / 0.35), var(--shadow-raised);
+  }
+  .btn-gold {
+    color: var(--color-velvet);
+    border-color: #FBEFD0;
+    background: linear-gradient(180deg, #F8E8C0, #DDBD7C 55%, #C9A460);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), var(--shadow-raised);
+  }
+  @media (hover: hover) {
+    .btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--shadow-lifted); }
+    .btn:not(:disabled):hover::before { transform: translateX(110%); transition: transform 700ms var(--ease-out-soft); }
+  }
+  .btn:not(:disabled):active {
+    transform: scale(var(--press-scale));
+    box-shadow: var(--shadow-pressed);
+    filter: brightness(0.95);
+    transition-duration: 80ms;
+  }
+  .btn:disabled { filter: grayscale(0.5); opacity: 0.62; box-shadow: none; }
+  .btn-spinner {
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 999px;
+    animation: turn 800ms linear infinite;
+  }
+
+  .field {
+    border: 1px solid var(--color-control-border);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    box-shadow: inset 0 1px 3px rgb(58 15 28 / 0.1);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .field:hover:not(:disabled) { border-color: var(--color-primary); }
+  .field:focus-visible { border-color: var(--color-primary); box-shadow: 0 0 0 6px rgb(184 149 89 / 0.25); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  .field:disabled { background-color: var(--color-ivory); }
+  .field-select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2370283D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 0.75rem;
+  }
+
+  .panel {
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: var(--color-surface);
+    box-shadow: 0 1px 2px rgb(58 15 28 / 0.05), 0 14px 30px -22px rgb(58 15 28 / 0.35);
+  }
+
+  .nav-link {
+    border-radius: 12px;
+    transition: background-color 160ms ease, color 160ms ease, transform 420ms var(--ease-spring);
+  }
+  .nav-link:hover { color: var(--color-primary); background: var(--color-ivory); }
+  .nav-link:active { transform: scale(var(--press-scale)); transition-duration: 80ms; }
+  .nav-link[aria-current="page"] { color: var(--color-primary); font-weight: 600; background: var(--color-ivory); box-shadow: inset 0 0 0 1px var(--gold-hairline); }
+
+  /* Dialog: a bottom sheet on phones, a centred card on larger screens. */
+  .sheet {
+    border: 1px solid var(--gold-hairline);
+    border-radius: 24px;
+    box-shadow: 0 30px 80px -20px rgb(58 15 28 / 0.6);
+    transition: transform 460ms var(--ease-spring), opacity 180ms ease;
+  }
+  .sheet::backdrop { background: rgb(38 10 18 / 0.5); backdrop-filter: blur(6px); }
+  @starting-style { .sheet[open] { opacity: 0; transform: translateY(40px) scale(0.98); } }
+  @media (max-width: 640px) {
+    .sheet { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; }
+  }
+}
+
+/* The teal focus ring is unreadable on velvet, so dark areas use a gold one. */
+.on-velvet :focus-visible { outline-color: var(--color-gold-light); }
+.on-velvet .off-velvet :focus-visible { outline-color: var(--color-focus); }
+
+@keyframes turn { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:not(:disabled):hover, .btn:not(:disabled):active, .nav-link:active { transform: none; }
+  .btn::before { display: none; }
+}

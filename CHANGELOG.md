@@ -130,3 +130,8 @@
 - Guest cancellation on `/booking/result` with a step-up email code (API-11 step_up, API-12, API-18); confirmed bookings become cancellation requests.
 - New `CancelBooking`, `LiveBookingPanel`, `bookingCanceller`, `startPayment` (guest or customer); `booking.result.cancel` and new `customer` messages in EN/BN.
 - Vitest 353 tests (7 new); Playwright 64 passed (mock mode); live browser run: customer checkout → fake pay → detail → cancellation request; guest checkout → result → step-up → cancelled.
+
+## Royal design and animated home page
+- Shared royal styles for buttons, links that act as buttons, fields, cards, dialogs, navigation and the footer; press, hover, focus, disabled and loading states.
+- New home page: 3D shapla on an alpona floor with pointer parallax, marigold garlands, search form to `/workers`, tilting service and worker cards, booking steps, trust section and closing call to action, in EN and BN.
+- Pause control for the hero; motion stops off-screen and under reduced motion. Bundled web fonts through `next/font`.

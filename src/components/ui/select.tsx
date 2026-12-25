@@ -13,7 +13,7 @@ export function Select({ id, label, hint, error, children, className = "", "aria
     <div className="space-y-1">
       <label htmlFor={id} className="block text-sm font-medium">{label}</label>
       <select {...props} id={id} aria-invalid={error ? true : invalid} aria-describedby={description || undefined}
-        className={`min-h-11 w-full rounded-sm border border-control-border bg-surface px-3 py-2 text-text disabled:cursor-not-allowed ${className}`}>
+        className={`field field-select min-h-11 w-full px-3 py-2 text-text disabled:cursor-not-allowed ${className}`}>
         {children}
       </select>
       {hint && <p id={`${id}-hint`} className="text-sm text-muted">{hint}</p>}
