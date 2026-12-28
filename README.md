@@ -27,7 +27,8 @@ A wedding and event service booking platform for Bangladesh. Find, compare and h
 | Customer profile (server API) | Done |
 | Live guest checkout, payment result and tracking pages | Done |
 | Customer sign-in, bookings and profile pages | Done |
-| Customer checkout, booking detail and cancellation pages | In review |
+| Customer checkout, booking detail and cancellation pages | Done |
+| Royal design system and animated 3D home page | In review |
 
 Detailed task status: [docs/STATUS.md](docs/STATUS.md).
 

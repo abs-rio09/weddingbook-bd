@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonClass } from "@/components/ui/button-class";
 import { Suspense } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -44,8 +45,8 @@ export function WorkerSearchView({ locale, query, services, workers }: Props) {
             {(Object.keys(text.sorts) as (keyof typeof text.sorts)[]).map((key) => <option key={key} value={key}>{text.sorts[key]}</option>)}
           </Select>
           <div className="flex flex-wrap gap-3">
-            <button type="submit" className="inline-flex min-h-11 items-center rounded-sm bg-primary px-4 py-2 font-medium text-surface">{text.submit}</button>
-            <Link href="/workers" className="inline-flex min-h-11 items-center rounded-sm border border-control-border px-4 py-2">{text.reset}</Link>
+            <button type="submit" className={buttonClass()}>{text.submit}</button>
+            <Link href="/workers" className={buttonClass("secondary")}>{text.reset}</Link>
           </div>
         </form>
         <section aria-labelledby="results-title">

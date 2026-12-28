@@ -1,5 +1,7 @@
 "use client";
 
+import { buttonClass } from "@/components/ui/button-class";
+
 type ToastProps = {
   message: string;
   tone?: "info" | "success" | "error";
@@ -13,7 +15,7 @@ export function Toast({ message, tone = "info", onDismiss, dismissLabel }: Toast
     <div role={tone === "error" ? "alert" : "status"} aria-atomic="true"
       className={`flex items-center justify-between gap-4 rounded-md border-l-4 bg-surface p-4 text-text shadow-sm ${tones[tone]}`}>
       <p>{message}</p>
-      {onDismiss && <button type="button" onClick={onDismiss} className="min-h-11 rounded-sm border border-control-border px-3 text-sm">{dismissLabel}</button>}
+      {onDismiss && <button type="button" onClick={onDismiss} className={buttonClass("secondary", "text-sm")}>{dismissLabel}</button>}
     </div>
   );
 }

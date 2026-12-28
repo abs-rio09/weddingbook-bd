@@ -11,7 +11,7 @@ const routes = [
   "/admin/payments", "/admin/reviews", "/admin/audit",
 ] as const;
 
-const untranslatedKey = /(?:^|[\s([{"'])(?:shell|home|catalog|workers|profile|booking|tracking|workerDashboard|adminDashboard|result|services|compare|legal|account)\.[A-Za-z][A-Za-z0-9_.]*/;
+const untranslatedKey = /(?:^|[\s([{"'])(?:shell|homeV2|home|catalog|workers|profile|booking|tracking|workerDashboard|adminDashboard|result|services|compare|legal|account)\.[A-Za-z][A-Za-z0-9_.]*/;
 
 for (const locale of ["en", "bn"] as const) {
   test("full-route accessibility regression (" + locale + ")", async ({ page, context, baseURL }, info) => {

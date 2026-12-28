@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { buttonClass } from "@/components/ui/button-class";
 
 type ModalProps = {
   id: string;
@@ -35,12 +36,12 @@ export function Modal({ id, open, title, description, closeLabel, onDismiss, chi
 
   return (
     <dialog ref={ref} id={id} aria-labelledby={`${id}-title`} aria-describedby={description ? `${id}-description` : undefined}
-      className="m-auto max-h-[90dvh] w-[calc(100vw_-_2rem)] max-w-lg overflow-y-auto rounded-lg border border-border bg-surface p-6 text-text backdrop:bg-text/50"
+      className="sheet m-auto max-h-[90dvh] w-[calc(100vw_-_2rem)] max-w-lg overflow-y-auto bg-surface p-6 text-text"
       onCancel={(event) => { event.preventDefault(); onDismiss(); }}
       onClose={() => { if (open && ref.current && !ref.current.open) onDismiss(); }}>
       <div className="flex items-start justify-between gap-4">
         <h2 id={`${id}-title`} className="text-xl font-semibold">{title}</h2>
-        <button type="button" onClick={onDismiss} className="min-h-11 rounded-sm border border-control-border px-3 text-sm">
+        <button type="button" onClick={onDismiss} className={buttonClass("secondary", "text-sm")}>
           {closeLabel}
         </button>
       </div>

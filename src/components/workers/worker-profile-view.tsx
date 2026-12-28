@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonClass } from "@/components/ui/button-class";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { labelText } from "@/lib/catalog/present";
@@ -60,7 +61,7 @@ export function WorkerProfileView({ locale, profile }: { locale: Locale; profile
                 <p className="mt-auto text-xl font-semibold text-primary">{formatBDT(offer.priceMinor, locale)}</p>
                 <p className="text-sm">{text.advance}: {formatBDT(offer.estimatedAdvanceMinor, locale)}</p>
                 <Link href={`/checkout/${encodeURIComponent(offer.id)}`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-sm bg-primary px-4 py-2 font-medium text-surface">
+                  className={buttonClass()}>
                   {text.book}<span className="sr-only"> — {offer.title}</span>
                 </Link>
               </Card>

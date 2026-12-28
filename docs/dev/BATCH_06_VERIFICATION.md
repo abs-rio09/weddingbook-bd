@@ -229,3 +229,19 @@ Live run (headless Chrome):
 
 ### Not run / not applicable
 - Refund processing for cancellation requests (admin side, later batch).
+
+## Royal design and animated home page (D-60)
+
+- Branch: `feat/royal-home` (from main `ae798be`). No schema, RLS, API, package or workflow change.
+
+### Local results (2026-12-25)
+| Command | Result |
+|---|---|
+| `npm run lint`, `typecheck`, `check:planning` | pass |
+| `npm test` | pass, 43 files / 358 tests (5 new DOM tests: pause, off-screen stop, tilt, touch and reduced motion, loading button) |
+| `npm run test:e2e` (mock mode, desktop + 360px) | pass, 70 passed, 2 skipped (new: home search, pause control, reduced motion) |
+| Screenshots in EN and BN at 1280px and 360px | reviewed, no horizontal scroll |
+
+### Not run / not applicable
+- Safari, Firefox and real phones; only headless Chrome was used. Frame rate on low-end phones was not measured.
+- Scroll-linked entrances need `animation-timeline`; browsers without it show the content without the effect.

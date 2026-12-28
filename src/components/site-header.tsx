@@ -12,23 +12,29 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const toggle = useRef<HTMLButtonElement>(null);
-  const linkClass = "inline-flex min-h-11 items-center rounded-sm px-3 hover:text-primary hover:underline";
+  const linkClass = "nav-link inline-flex min-h-11 items-center px-2.5";
+  const link = ({ href, label }: { href: string; label: string }) => (
+    <li key={href}>
+      <Link href={href} onClick={() => setOpen(false)} aria-current={href === pathname ? "page" : undefined}
+        className={linkClass}>{label}</Link>
+    </li>
+  );
   return (
-    <header className="border-b border-border bg-surface" lang={locale}
+    <header className="relative z-10 border-b border-gold bg-surface" lang={locale}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);
           toggle.current?.focus();
         }
       }}>
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
-        <Link href="/" className="inline-flex min-h-11 items-center font-display text-2xl font-semibold text-primary">
+      <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-3 px-4 py-2 md:px-8">
+        <Link href="/" className="inline-flex min-h-11 items-center font-display text-2xl font-semibold text-primary md:text-3xl">
           {text.brand}
         </Link>
         <div className="flex items-center gap-2">
           <label className="flex items-center gap-2 text-sm">
             <span className="sr-only">{text.language}</span>
-            <select value={locale} className="min-h-11 rounded-sm border border-control-border bg-surface px-2"
+            <select value={locale} className="field field-select min-h-11 pl-3 pr-10"
               onChange={(event) => {
                 document.cookie = localeCookie(parseLocale(event.target.value), location.protocol === "https:");
                 location.reload();
@@ -38,31 +44,20 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
             </select>
           </label>
           <button ref={toggle} type="button" aria-expanded={open} aria-controls="primary-navigation"
-            className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-control-border px-3 md:hidden"
+            className="btn btn-secondary inline-flex min-h-11 items-center gap-2 px-4 md:hidden"
             onClick={() => setOpen(!open)}>
             <span aria-hidden="true">☰</span>{open ? text.closeMenu : text.menu}
           </button>
         </div>
         <nav id="primary-navigation" aria-label={text.navigation}
           className={(open ? "block" : "hidden") + " w-full md:block"}>
-          <ul className="flex flex-col gap-1 md:flex-row md:flex-wrap">
-            {[...links.primary, ...links.policies].map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href} onClick={() => setOpen(false)} aria-current={href === pathname ? "page" : undefined}
-                  className={linkClass}>{label}</Link>
-              </li>
-            ))}
-          </ul>
-          <div role="group" aria-label={links.previewLabel}
-            className="mt-2 flex flex-wrap items-center gap-2 border-t border-border pt-2">
-            <span className="text-sm font-semibold text-muted">{links.previewLabel}</span>
-            <ul className="flex flex-wrap gap-1">
-              {links.previews.map(({ href, label }) => (
-                <li key={href}><Link href={href} onClick={() => setOpen(false)}
-                  aria-current={href === pathname ? "page" : undefined}
-                  className={linkClass + " border border-control-border"}>{label}</Link></li>
-              ))}
-            </ul>
+          <ul className="-mx-3 flex flex-col md:flex-row md:flex-wrap lg:absolute lg:right-40 lg:top-2 lg:mx-0">{links.primary.map(link)}</ul>
+          <div className="-mx-3 mt-1 border-t border-border pt-1 text-sm text-muted md:flex md:flex-wrap md:items-center md:justify-between">
+            <ul className="flex flex-col md:flex-row md:flex-wrap">{links.policies.map(link)}</ul>
+            <div role="group" aria-label={links.previewLabel} className="flex flex-wrap items-center">
+              <span className="px-3 font-semibold">{links.previewLabel}</span>
+              <ul className="flex flex-wrap">{links.previews.map(link)}</ul>
+            </div>
           </div>
         </nav>
       </div>

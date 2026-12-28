@@ -29,7 +29,7 @@ export function WorkerView({ locale, screen, today, jobId }: { locale: Locale; s
       <p className="rounded-md border border-control-border bg-surface p-4 text-sm">{t.preview}</p>
       <nav aria-label={t.navigation} className="flex flex-wrap gap-2">
         {nav.map((key) => <Link key={key} href={`/worker/${key}`} aria-current={screen === key || screen === "job" && key === "jobs" ? "page" : undefined}
-          className="inline-flex min-h-11 items-center rounded-sm border border-control-border px-4 underline">{t.titles[key]}</Link>)}
+          className="btn btn-secondary inline-flex min-h-11 items-center px-4">{t.titles[key]}</Link>)}
       </nav>
       <h1 className="text-3xl font-semibold">{t.titles[screen]}</h1>
       {screen === "dashboard" && <Card><h2 className="text-xl font-semibold">{demoWorker.name[locale]}</h2><p>{t.overview}</p></Card>}
