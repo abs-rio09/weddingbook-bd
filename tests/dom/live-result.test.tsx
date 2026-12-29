@@ -16,7 +16,7 @@ const booking: LiveBooking = {
   id: "33333333-3333-4333-8333-333333333333", reference: "WB-ABC123", status: "pending_payment", eventDate: "2027-03-01",
   eventType: "holud", eventCity: { nameEn: "Dhaka", nameBn: "ঢাকা" }, worker: { slug: "demo", displayName: "Demo Worker" },
   offer: { title: "Demo package" }, amounts: { totalMinor: "850000", advanceMinor: "255000", balanceMinor: "595000" },
-  holdExpiresAt: null, contact: { name: "D***", email: "g***@example.invalid", phone: "***42" },
+  holdExpiresAt: "2027-01-01T00:15:00Z", contact: { name: "D***", email: "g***@example.invalid", phone: "***42" },
   payment: { captureStatus: "failed", allocationStatus: "none", refundStatus: "none", reviewRequired: false,
     verifiedAdvanceMinor: "0", outstandingMinor: "850000", allowedActions: ["retry_payment", "check_status"],
     attempts: [{ id: "44444444-4444-4444-8444-444444444444", status: "failed", createdAt: "2027-01-01T00:00:00Z", verifiedAt: null }] },
@@ -48,6 +48,27 @@ describe("live booking result", () => {
     expect(screen.queryByRole("button", { name: "অগ্রিম দিন" })).not.toBeInTheDocument();
     expect(screen.getByText("নিশ্চিত")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "অগ্রিম পাওয়া গেছে, বুকিং নিশ্চিত" })).toBeInTheDocument();
+  });
+
+  it("shows the server hold deadline and does not offer payment during review", () => {
+    render(<LiveResult locale="en" booking={{
+      ...booking, payment: { ...booking.payment!, reviewRequired: true, allowedActions: ["check_status"] },
+    }} csrf="g" />);
+    expect(screen.getByText("Date held until:")).toBeInTheDocument();
+    expect(screen.getByText("Jan 1, 2027, 6:15 AM")).toHaveAttribute("datetime", "2027-01-01T00:15:00Z");
+    expect(screen.getByRole("heading", { name: "Our team is checking this payment" })).toBeInTheDocument();
+    expect(screen.getByText("Do not pay again while the payment is being checked.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try the payment again" })).not.toBeInTheDocument();
+  });
+
+  it("explains an expired booking and offers no payment or cancellation action", () => {
+    render(<LiveResult locale="en" booking={{
+      ...booking, status: "expired", payment: { ...booking.payment!, captureStatus: "expired", allowedActions: [] },
+    }} csrf="g" />);
+    expect(screen.getByRole("heading", { name: "This reservation expired" })).toBeInTheDocument();
+    expect(screen.getByText("This reservation is no longer active. Start a new booking if you still need the service.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Pay advance" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Cancel this booking" })).not.toBeInTheDocument();
   });
 });
 

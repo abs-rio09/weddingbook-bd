@@ -30,6 +30,9 @@ export function LiveBookingPanel({ locale, booking, actor, preCsrf }: PanelProps
   const state = payment ? resultState(payment) : "pending";
   const canPay = booking.status === "pending_payment" && state !== "review" && state !== "allocated"
     && (payment?.allowedActions.includes("pay_advance") || payment?.allowedActions.includes("retry_payment"));
+  const heading = state === "review" ? text.states.review
+    : booking.status === "expired" ? text.expiredBooking
+      : booking.status === "pending_payment" || state === "allocated" ? text.states[state] : text.states.closed;
 
   async function pay() {
     if (!actor) { setNotice(text.errors.expired_session); return; }
@@ -44,8 +47,9 @@ export function LiveBookingPanel({ locale, booking, actor, preCsrf }: PanelProps
   return (
     <>
       <Card className="space-y-3">
-        <h2 className="text-xl font-semibold">{text.states[booking.status === "pending_payment" || state === "allocated" || state === "review" ? state : "closed"]}</h2>
-        <p>{state === "pending" || state === "review" ? text.doNotPay : text.note}</p>
+        <h2 className="text-xl font-semibold">{heading}</h2>
+        <p>{state === "pending" || state === "review" ? text.doNotPay
+          : booking.status === "expired" ? text.expiredBookingNote : text.note}</p>
         <div className="flex flex-wrap gap-3">
           {canPay && <Button onClick={pay} disabled={!hydrated || busy}>{state === "failed" || state === "expired" ? text.retry : text.pay}</Button>}
           <Button variant="secondary" disabled={!hydrated || busy} onClick={() => { setNotice(""); router.refresh(); }}>{text.check}</Button>
