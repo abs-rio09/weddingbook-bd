@@ -21,3 +21,21 @@ Keep the root README concise and public-facing: project purpose, key features/us
 
 ## Owner-directed MVP automation (2026-12-11)
 The owner has authorized local/fake-only B06–B08 implementation, routine task PR publication and verified squash integration, superseding earlier batch-by-batch/local-only publication gates. The approval list remains binding: paid services, production deployment, live payment keys, auth/RLS/security policy changes, deleting data and changing product scope require explicit owner approval. Real sandbox/hosted preview B08-07 remains blocked until separately approved; never fake that acceptance. The GitHub-hosted queue uses the canonical issue manifest, one task/branch/PR, fresh refs, actual CI, conservative approval gates and separate credentials; other agents must honor claims. Never expose credentials, execute proposed code in a privileged publisher, change automation without review, or force-push. Daily reporting goes to Issue #36. See [runner setup](docs/dev/AGENT_SETUP.md). Historical approval and handoff records retain their original scope/date; this later owner authorization governs routine local work only.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
