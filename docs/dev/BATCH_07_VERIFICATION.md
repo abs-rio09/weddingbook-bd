@@ -125,3 +125,22 @@ pgTAP checks: EXECUTE only for app_mutate; pending → cancelled with hold relea
 End-to-end run: profile without a session → 401; customer → 200 `{displayName, phone, updatedAt}`; PATCH without Origin → 403; PATCH with `email` → 400; PATCH name (Bangla) + phone → 200; the same stale `expectedUpdatedAt` again → 409 `PROFILE_CHANGED`; clearing the phone → 200; admin → 403.
 
 pgTAP checks: EXECUTE per pool; own profile without internal ids or role; admin and worker refused (42501); trimmed name, phone set and cleared, one audit row per change with field names only; bad phone, long name, empty change and stale version refused.
+
+## B07-04 (UI follow-up) — Hold deadline and expired-reservation UX
+
+- Branch: `copilot/agentb07-04`, PR #109. Code source SHA: `891ce570826330b861ebac19c7f280c699ce57c3` (`Clarify booking expiry and hold deadline`), based on `main` at `dfcff8a5d9687b59962f37cc53b813dfe6a70daf`.
+- Scope: show the API-provided hold expiry for pending bookings; distinguish an expired reservation from a closed payment state; retain review messaging and suppress payment actions while review is required. EN/BN copy and focused UI tests only; no API, DB, security policy, payment or dependency changes.
+
+### Local results (2026-12-29)
+| Command / check | Result |
+|---|---|
+| `npm ci` | pass; existing ESLint peer-range warnings; zero vulnerabilities reported |
+| `npx vitest run tests/dom/live-result.test.tsx` | pass, 9 tests |
+| `npm test` | pass, 43 files / 360 tests |
+| `npm run lint`, `npm run typecheck`, `npm run check:planning` | pass |
+| `npm run test:db` | pass, 11 pgTAP files / 290 tests; calendar, booking and payment concurrency checks pass. Includes exact guest-grant binding, cross-booking denial and expired-grant denial. |
+| `npm run db:stop` | pass; disposable local Supabase stack stopped |
+| Secret scan / CodeQL | no secrets detected; 0 CodeQL alerts |
+| `npm run build` | blocked: Next.js could not reach `fonts.googleapis.com` for existing `next/font` imports; no build pass claimed |
+
+Acceptance evidence: DOM tests verify the pending hold deadline, payment-review messaging with no retry, and explicit expired-reservation messaging with no pay/cancel action. Existing pgTAP/API tests cover exact booking-grant scope, guest cancellation step-up, customer history and profile ownership. No live payment, hosted service or real data was used. Handoff: owner review of PR #109; rebuilding requires access to the already configured Google Fonts fetch or a separately reviewed font-hosting change.

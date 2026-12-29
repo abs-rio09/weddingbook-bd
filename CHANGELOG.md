@@ -135,3 +135,7 @@
 - Shared royal styles for buttons, links that act as buttons, fields, cards, dialogs, navigation and the footer; press, hover, focus, disabled and loading states.
 - New home page: 3D shapla on an alpona floor with pointer parallax, marigold garlands, search form to `/workers`, tilting service and worker cards, booking steps, trust section and closing call to action, in EN and BN.
 - Pause control for the hero; motion stops off-screen and under reduced motion. Bundled web fonts through `next/font`.
+
+## B07-04 — Booking expiry and hold deadline — 2026-12-29
+- Added localized display of the server hold deadline for pending bookings and a distinct expired-reservation state on the live result page; review-required payments continue to suppress retry actions.
+- Added focused pending/review/expiry tests. Local unit, DB, lint, typecheck and planning checks passed; production build was blocked by unavailable Google Fonts network access. See [B07 verification](docs/dev/BATCH_07_VERIFICATION.md).
