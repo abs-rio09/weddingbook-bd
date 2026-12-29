@@ -135,3 +135,8 @@
 - Shared royal styles for buttons, links that act as buttons, fields, cards, dialogs, navigation and the footer; press, hover, focus, disabled and loading states.
 - New home page: 3D shapla on an alpona floor with pointer parallax, marigold garlands, search form to `/workers`, tilting service and worker cards, booking steps, trust section and closing call to action, in EN and BN.
 - Pause control for the hero; motion stops off-screen and under reduced motion. Bundled web fonts through `next/font`.
+
+## B08-08 — Final defect repair and release-gate handoff — 2026-12-29
+- Fixed the full-route accessibility test's render-timing race by waiting for the main CTA to become visible before keyboard checks.
+- Replaced remote Google Font fetching with the D-44 system fallbacks so production builds do not require Google Fonts network access.
+- Recorded local quality, database, production E2E and dependency-check results, known limitations, owner authorization and the blocked demo/production release gates in `docs/dev/BATCH_08_VERIFICATION.md`.
