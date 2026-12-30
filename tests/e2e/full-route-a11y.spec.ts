@@ -37,10 +37,8 @@ for (const locale of ["en", "bn"] as const) {
         }
 
         const cta = page.locator("main a[href]:visible, main button:not([disabled]):visible, main input[type=submit]:visible").first();
-        if ((await cta.count()) === 0) {
-          expect.soft(false, route + " needs a keyboard-reachable main CTA").toBe(true);
-          return;
-        }
+        await expect.soft(cta, route + " needs a keyboard-reachable main CTA").toBeVisible();
+        if (!(await cta.isVisible())) return;
         await cta.focus();
         await page.keyboard.press("Shift+Tab");
         await page.keyboard.press("Tab");

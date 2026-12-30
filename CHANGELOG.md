@@ -139,3 +139,7 @@
 ## B07-04 — Booking expiry and hold deadline — 2026-12-29
 - Added localized display of the server hold deadline for pending bookings and a distinct expired-reservation state on the live result page; review-required payments continue to suppress retry actions.
 - Added focused pending/review/expiry tests. Local unit, DB, lint, typecheck and planning checks passed; production build was blocked by unavailable Google Fonts network access. See [B07 verification](docs/dev/BATCH_07_VERIFICATION.md).
+## B08-08 — Final defect repair and release-gate handoff — 2026-12-29
+- Fixed the full-route accessibility test's render-timing race by waiting for the main CTA to become visible before keyboard checks.
+- Replaced remote Google Font fetching with the D-44 system fallbacks so production builds do not require Google Fonts network access.
+- Recorded local quality, database, production E2E and dependency-check results, known limitations, owner authorization and the blocked demo/production release gates in `docs/dev/BATCH_08_VERIFICATION.md`.

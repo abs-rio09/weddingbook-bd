@@ -51,3 +51,6 @@ Owner approved this reviewed baseline and local-demo defaults on 2026-12-08. PR 
 
 ## 7. Current local/fake implementation review — 2026-12-29
 The B07-04 backend and customer/guest page wiring are present on `main`. PR #109 adds localized display of the server hold deadline and an explicit expired-reservation state, with pending/review/expiry tests. Exact guest-grant isolation, cancellation step-up, history and profile behavior are covered by the existing local database and application tests; see [Batch 07 verification](dev/BATCH_07_VERIFICATION.md). Owner review is pending. The production build could not fetch the existing Google Fonts in the sandbox; no font, schema, security policy, dependency or payment behavior was changed. Hosted preview and real payment remain separately gated.
+## B08-08 review — 2026-12-29
+
+The issue-linked draft PR records two local defects repaired and the verification evidence in [B08 verification](dev/BATCH_08_VERIFICATION.md). Local unit, DB, build and production-browser checks pass. The required GitHub CI run is `action_required` with zero jobs, and real sandbox/hosted-preview B08-07 evidence is separately blocked. No demo-release owner approval is recorded; this is not a release recommendation. Production remains separately unauthorized.
