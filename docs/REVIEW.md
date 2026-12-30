@@ -48,3 +48,7 @@ No installed package/lockfile, application source, database migration, active CI
 
 ## 6. Approval and handoff
 Owner approved this reviewed baseline and local-demo defaults on 2026-12-08. PR #1 → #2 → #3 → #4 integrated into main in order; each resulting tree matched the reviewed source. Approved design commit: `4f85f958f81e869b89f6ffc79c3070a544fc7724`. See [immutable approval record](dev/BASELINE_APPROVAL.md) for full authorization and merge evidence. No application coding started. Launch [Batch 06 handoff](dev/BATCH_06_HANDOFF.md) in Codex from main containing approval record; verify actual checkout, baseline ancestry, model/runner access and local dependencies. Only local implementation B06-01–08; no external email, hosted/paid services, live payments, deployment or automatic next batch. Actual runtime tests remain pending. Real production decisions remain separate.
+
+## B08-08 review — 2026-12-29
+
+The issue-linked draft PR records two local defects repaired and the verification evidence in [B08 verification](dev/BATCH_08_VERIFICATION.md). Local unit, DB, build and production-browser checks pass. The required GitHub CI run is `action_required` with zero jobs, and real sandbox/hosted-preview B08-07 evidence is separately blocked. No demo-release owner approval is recorded; this is not a release recommendation. Production remains separately unauthorized.
