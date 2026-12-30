@@ -136,6 +136,9 @@
 - New home page: 3D shapla on an alpona floor with pointer parallax, marigold garlands, search form to `/workers`, tilting service and worker cards, booking steps, trust section and closing call to action, in EN and BN.
 - Pause control for the hero; motion stops off-screen and under reduced motion. Bundled web fonts through `next/font`.
 
+## B07-04 — Booking expiry and hold deadline — 2026-12-29
+- Added localized display of the server hold deadline for pending bookings and a distinct expired-reservation state on the live result page; review-required payments continue to suppress retry actions.
+- Added focused pending/review/expiry tests. Local unit, DB, lint, typecheck and planning checks passed; production build was blocked by unavailable Google Fonts network access. See [B07 verification](docs/dev/BATCH_07_VERIFICATION.md).
 ## B08-08 — Final defect repair and release-gate handoff — 2026-12-29
 - Fixed the full-route accessibility test's render-timing race by waiting for the main CTA to become visible before keyboard checks.
 - Replaced remote Google Font fetching with the D-44 system fallbacks so production builds do not require Google Fonts network access.

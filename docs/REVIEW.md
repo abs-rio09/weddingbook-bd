@@ -1,5 +1,5 @@
 # WeddingBook BD — Consolidated owner review (Batch 01–05)
-**Status: owner-approved local-demo baseline; planning PRs #1–4 merged; Batch 06 local-only handoff authorized; application implementation not started.** Date: 2026-12-08. Approved integrated design SHA: 4f85f958f81e869b89f6ffc79c3070a544fc7724. [Approval evidence](dev/BASELINE_APPROVAL.md) · [Batch 06 handoff](dev/BATCH_06_HANDOFF.md).
+**Baseline status as of 2026-12-08: owner-approved local-demo design; planning PRs #1–4 merged; application implementation not started.** Approved integrated design SHA: 4f85f958f81e869b89f6ffc79c3070a544fc7724. [Approval evidence](dev/BASELINE_APPROVAL.md) · [Batch 06 handoff](dev/BATCH_06_HANDOFF.md). Current implementation review is recorded in section 7.
 
 ## 1. Confirmed owner requirements — no reconfirmation needed
 - Hire an individual photographer, designer, decorator or other available worker without buying a full wedding package.
@@ -43,12 +43,14 @@ Proposed palette burgundy #70283D, ivory #F8F4ED, gold #B89559 decorative, charc
 - [x] Approve reviewed commit SHA as planning baseline and authorize Batch 06 local implementation only; authorize planning PR integration separately or explicitly together.
 Real production policy, worker consent, reviewed legal/merchant agreement, support contacts, provider accounts, hosted spend and deployment remain separately gated. Confirmed role/guest/standalone requirements already recorded. Owner can review by saying what to change; no manual file edits necessary.
 
-## 5. What is not done
+## 5. What was not done at baseline approval
 No installed package/lockfile, application source, database migration, active CI, actual runtime test, Codex execution, external email/payment, hosted project or deployment. Static source/ID/reference checks only; full OpenAPI validator/codegen, SVG rendering, actual accessibility/security and usability tests remain. See [validation](dev/VALIDATION.md) and [decisions](DECISIONS.md). No actual real provider or payment verified. Exact stack patches and runner access must be checked at bootstrap.
 
-## 6. Approval and handoff
+## 6. Baseline approval and handoff
 Owner approved this reviewed baseline and local-demo defaults on 2026-12-08. PR #1 → #2 → #3 → #4 integrated into main in order; each resulting tree matched the reviewed source. Approved design commit: `4f85f958f81e869b89f6ffc79c3070a544fc7724`. See [immutable approval record](dev/BASELINE_APPROVAL.md) for full authorization and merge evidence. No application coding started. Launch [Batch 06 handoff](dev/BATCH_06_HANDOFF.md) in Codex from main containing approval record; verify actual checkout, baseline ancestry, model/runner access and local dependencies. Only local implementation B06-01–08; no external email, hosted/paid services, live payments, deployment or automatic next batch. Actual runtime tests remain pending. Real production decisions remain separate.
 
+## 7. Current local/fake implementation review — 2026-12-29
+The B07-04 backend and customer/guest page wiring are present on `main`. PR #109 adds localized display of the server hold deadline and an explicit expired-reservation state, with pending/review/expiry tests. Exact guest-grant isolation, cancellation step-up, history and profile behavior are covered by the existing local database and application tests; see [Batch 07 verification](dev/BATCH_07_VERIFICATION.md). Owner review is pending. The production build could not fetch the existing Google Fonts in the sandbox; no font, schema, security policy, dependency or payment behavior was changed. Hosted preview and real payment remain separately gated.
 ## B08-08 review — 2026-12-29
 
 The issue-linked draft PR records two local defects repaired and the verification evidence in [B08 verification](dev/BATCH_08_VERIFICATION.md). Local unit, DB, build and production-browser checks pass. The required GitHub CI run is `action_required` with zero jobs, and real sandbox/hosted-preview B08-07 evidence is separately blocked. No demo-release owner approval is recorded; this is not a release recommendation. Production remains separately unauthorized.

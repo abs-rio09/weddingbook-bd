@@ -13,6 +13,12 @@ export function LiveBookingSummary({ locale, booking, headingId }: { locale: Loc
   const text = getMessages(locale).tracking.live;
   const day = new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-BD", { dateStyle: "full", timeZone: "Asia/Dhaka" })
     .format(new Date(`${booking.eventDate}T12:00:00+06:00`));
+  const holdExpiry = booking.holdExpiresAt ? new Date(booking.holdExpiresAt) : null;
+  const holdExpiryText = holdExpiry && !Number.isNaN(holdExpiry.getTime())
+    ? new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-BD", {
+      dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka",
+    }).format(holdExpiry)
+    : null;
   const paid = booking.payment?.verifiedAdvanceMinor ?? "0";
   const outstanding = booking.payment?.outstandingMinor ?? booking.amounts.totalMinor;
   const title = typeof booking.offer.title === "string" ? booking.offer.title : null;
@@ -24,6 +30,9 @@ export function LiveBookingSummary({ locale, booking, headingId }: { locale: Loc
       {title && <p>{text.service}: {title}</p>}
       <p>{text.worker}: {booking.worker.displayName}</p>
       <p>{text.date}: <time dateTime={booking.eventDate}>{day}</time> · {city}</p>
+      {booking.status === "pending_payment" && holdExpiryText && (
+        <p>{text.holdExpires}: <time dateTime={booking.holdExpiresAt!}>{holdExpiryText}</time></p>
+      )}
       <p>{text.total}: {formatBDT(booking.amounts.totalMinor, locale)}</p>
       <p>{text.paid}: {formatBDT(paid, locale)}</p>
       <p>{text.outstanding}: {formatBDT(outstanding, locale)}</p>
